@@ -45,11 +45,13 @@
 .st-dot { width: 14px; height: 14px; border-radius: 50%; background: #9a948e; display: inline-block; flex: none; }
 .st-dot[data-s="up"] { background: #1f9d4c; }
 .st-dot[data-s="down"] { background: var(--red); }
+.st-dot[data-s="degraded"], .st-dot[data-s="maint"] { background: #d08a12; }
 .st-dot[data-s="wait"] { animation: st-pulse 1s ease-in-out infinite alternate; }
 @keyframes st-pulse { to { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .st-dot[data-s="wait"] { animation: none; } }
 .st-state[data-s="up"] { color: #17713a; }
 .st-state[data-s="down"] { color: var(--red); }
+.st-state[data-s="degraded"], .st-state[data-s="maint"] { color: #8f5c00; }
 .st-note { color: var(--dim); font-size: .875rem; margin-top: 40px; }
 @media (max-width: 480px) {
   .st-row { grid-template-columns: 22px 1fr; }
@@ -76,7 +78,7 @@
   </div>
   <p class="st-meta"><span id="checked"></span><button type="button" id="recheck">Check again</button></p>
   <div id="groups"></div>
-  <p class="st-note">Each service is pinged from your browser. A service shows <b>Outage</b> if it cannot be reached, does not answer within 10 seconds, or returns a server error.</p>
+  <p class="st-note">Each service is pinged from your browser. A service shows <b>Outage</b> if it cannot be reached, does not answer within 10 seconds, or returns a server error. Payment Processing statuses come from <a href="https://status.mollie.com/">Mollie</a> and <a href="https://www.paypal-status.com/paypal-status/api/production">PayPal</a>'s own status pages; PayPal's is refreshed every 15 minutes.</p>
 </main>
 
 <footer class="foot">
@@ -93,13 +95,41 @@
 
   // Add or remove services here. Every URL is requested with GET.
   var GROUPS = [
-    { title: "Vercel", items: [
+    { title: "Our APIs", items: [
       { name: "Feedback API", url: "https://fider-feedback-api.vercel.app/api/feedback" },
       { name: "Maestro Pro - Marketplace", url: "https://maestro-marketplace-api.vercel.app/api/marketplace" },
-      { name: "Docket", url: "https://placemyorder.online/" },
-      { name: "Docket - customer app", url: "https://app.placemyorder.online/" },
-      { name: "Docket - merchant", url: "https://merchant.placemyorder.online/" },
-      { name: "Docket - demo", url: "https://demo.placemyorder.online/" }
+      { name: "Docket - Landing", url: "https://placemyorder.online/" },
+      { name: "Docket - Customer", url: "https://app.placemyorder.online/" },
+      { name: "Docket - Merchant", url: "https://merchant.placemyorder.online/" },
+      { name: "Docket - Demo", url: "https://demo.placemyorder.online/" }
+    ]},
+    // Read from the providers' own status pages rather than pinged.
+    // mollie: component name on status.mollie.com. paypal: component id on paypal-status.com
+    // (snapshotted into data/paypal.json by the paypal-status workflow, as PayPal blocks browser reads).
+    { title: "Payment Processing", items: [
+      { name: "Mollie - API", mollie: "Mollie API" },
+      { name: "Mollie - Connect", mollie: "Mollie Connect" },
+      { name: "Mollie - Hosted checkout", mollie: "Hosted checkout" },
+      { name: "Mollie - Components", mollie: "Mollie components" },
+      { name: "Mollie - Webhooks", mollie: "Webhook" },
+      { name: "Mollie - Payment links", mollie: "Mollie payment links" },
+      { name: "Mollie - Settlements", mollie: "Settlement" },
+      { name: "Mollie - Cards (Visa)", mollie: "Cards - VISA" },
+      { name: "Mollie - Cards (Mastercard)", mollie: "Cards - Mastercard" },
+      { name: "Mollie - Apple Pay", mollie: "Apple Pay" },
+      { name: "Mollie - Google Pay", mollie: "Google Pay" },
+      { name: "Mollie - PayPal", mollie: "PayPal" },
+      { name: "PayPal - REST APIs", paypal: 7 },
+      { name: "PayPal - Payments API", paypal: 17 },
+      { name: "PayPal - Orders API", paypal: 29 },
+      { name: "PayPal - Captures API", paypal: 27 },
+      { name: "PayPal - Refunds API", paypal: 16 },
+      { name: "PayPal - Authorizations API", paypal: 19 },
+      { name: "PayPal - Vault API", paypal: 23 },
+      { name: "PayPal - Webhooks", paypal: 30 },
+      { name: "PayPal - Complete Payments (payment service)", paypal: 31006 },
+      { name: "PayPal - Complete Payments (checkout service)", paypal: 31007 },
+      { name: "PayPal - Seller onboarding", paypal: 28005 }
     ]},
     { title: "FSA Food Hygiene Ratings", items: [
       { name: "FSA ratings API (UK)", url: "https://api.ratings.food.gov.uk/Authorities/basic" },
@@ -137,7 +167,8 @@
         var li = el("li", "st-row");
         var dot = el("span", "st-dot"); dot.dataset.s = "wait"; dot.setAttribute("aria-hidden", "true");
         var label = el("div", "st-name", it.name);
-        label.appendChild(el("span", "st-url", it.url.replace(/^https:\/\//, "").replace(/\?.*$/, "")));
+        var src = it.mollie ? "status.mollie.com" : it.paypal ? "paypal-status.com" : it.url.replace(/^https:\/\//, "").replace(/\?.*$/, "");
+        label.appendChild(el("span", "st-url", src));
         var state = el("span", "st-state", "Checking"); state.dataset.s = "wait";
         li.appendChild(dot); li.appendChild(label); li.appendChild(state);
         ul.appendChild(li);
@@ -167,10 +198,50 @@
       });
   }
 
-  function set(row, up) {
-    var s = up ? "up" : "down";
+  function getJSON(url) {
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, TIMEOUT);
+    return fetch(url, { cache: "no-store", signal: ctl.signal, credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // Map a provider's status wording onto up / degraded / maint / down / unknown.
+  function norm(s) {
+    s = String(s || "").toLowerCase();
+    if (!s || s === "unknown" || s === "none") return "unknown";
+    if (s.indexOf("operational") === 0 && s.indexOf("non") === -1) return "up";
+    if (/maint/.test(s)) return "maint";
+    if (/degrad|partial|minor|slow|latency|limited/.test(s)) return "degraded";
+    return "down";
+  }
+
+  // One request per provider per run, shared by its rows.
+  function loadMollie() {
+    return getJSON("https://status.mollie.com/api/v2/components.json").then(function (d) {
+      var map = {};
+      (function walk(cs) { cs.forEach(function (c) { map[c.name.replace(/[\u2013\u2014]/g, "-").trim()] = c.status; walk(c.children || []); }); })(d.components || []);
+      return map;
+    });
+  }
+  function loadPaypal() {
+    return getJSON("data/paypal.json").then(function (d) {
+      var map = {};
+      (d.components || []).forEach(function (c) { map[c.id] = c.status; });
+      return map;
+    });
+  }
+
+  function check(it, feeds) {
+    if (it.mollie) return feeds.mollie.then(function (m) { return norm(m[it.mollie]); }, function () { return "unknown"; });
+    if (it.paypal) return feeds.paypal.then(function (m) { return norm(m[it.paypal]); }, function () { return "unknown"; });
+    return ping(it.url).then(function (up) { return up ? "up" : "down"; });
+  }
+
+  var LABEL = { up: "Operational", degraded: "Degraded", maint: "Maintenance", down: "Outage", unknown: "Unknown" };
+  function set(row, s) {
     row.dot.dataset.s = s; row.state.dataset.s = s;
-    row.state.textContent = up ? "Operational" : "Outage";
+    row.state.textContent = LABEL[s];
   }
 
   function run() {
@@ -178,14 +249,18 @@
     btn.disabled = true;
     rows.forEach(function (r) { r.dot.dataset.s = "wait"; r.state.dataset.s = "wait"; r.state.textContent = "Checking"; });
     setBanner("wait", "Checking services...");
-    var down = 0, finished = 0;
+    var down = 0, degraded = 0, finished = 0;
+    var feeds = { mollie: loadMollie(), paypal: loadPaypal() };
     rows.forEach(function (r) {
-      ping(r.item.url).then(function (up) {
-        set(r, up);
-        if (!up) down++;
+      check(r.item, feeds).then(function (s) {
+        set(r, s);
+        if (s === "down") down++;
+        if (s === "degraded") degraded++;
         if (++finished === rows.length) {
-          setBanner(down ? "down" : "up",
-            down ? down + (down === 1 ? " service is" : " services are") + " experiencing an outage" : "All systems operational");
+          var n = down + degraded;
+          setBanner(down ? "down" : degraded ? "degraded" : "up",
+            down ? down + (down === 1 ? " service is" : " services are") + " experiencing an outage"
+              : degraded ? n + (n === 1 ? " service is" : " services are") + " degraded" : "All systems operational");
           document.getElementById("checked").textContent = "Last checked " + new Date().toLocaleTimeString("en-GB");
           btn.disabled = false;
         }
