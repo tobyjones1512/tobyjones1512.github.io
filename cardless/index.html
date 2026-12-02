@@ -26,7 +26,8 @@
 <meta name="twitter:image" content="https://thecaffeinemediacompany.com/cardless/assets/app-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 <style>
-  .hero__icon--inv { box-shadow: 0 0 0 2px var(--ink); }
+  .store--alt { background: transparent; color: var(--ink); }
+  a.store--alt:hover { background: var(--ink); color: var(--field); }
   .feature-list + .feature-list { border-top: 0; }
   .feature-group li { flex-wrap: wrap; column-gap: 10px; }
   .pill { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px 1px; border: 2px solid currentColor; line-height: 1.4; vertical-align: .15em; }
@@ -124,7 +125,6 @@
   <a class="nav__back" href="../apps/index.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to Apps &amp; Games</a>
   <nav class="nav__links" aria-label="Primary">
     <a href="index.html#features">Features</a>
-    <a href="index.html#new">What's New</a>
     <a href="index.html#screenshots">Screenshots</a>
     <a href="support.html" target="_blank" rel="noopener">Support</a>
     <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
@@ -136,7 +136,7 @@
 <section class="hero wrap">
   <div class="hero__grid">
     <div>
-      <img width="160" height="160" src="assets/app-icon-inverted-160.webp" alt="Cardless" class="hero__icon hero__icon--inv">
+      <img width="160" height="160" src="assets/app-icon-inverted-160.webp" alt="Cardless" class="hero__icon">
       <h1>Get paid on time.</h1>
       <p class="hero__sub">
         Cardless is a clean, fast Direct Debit app that works with your GoCardless account. See your revenue at a glance, know what is coming in and what is overdue, email pay-by-bank invoices, charge customers and send payment links and QR codes in seconds. Works on iPhone, iPad, iPhone Duo and Mac.
@@ -145,6 +145,9 @@
         <a href="https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721" class="store">
           <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141 8 184.8 8 273.5c0 26.2 4.8 53.3 14.4 81.2 12.8 37.6 59 129.3 107.2 127.8 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-84.1 102.6-121.8-65.2-30.7-65.7-90-65.7-91.9zM255.1 90.7c26.9-32 24.5-61.2 23.7-71.7-23.8 1.4-51.4 16.4-67.1 34.8-17.3 19.6-27.5 44-25.3 71.4 25.9 2 49.5-11 68.7-34.5z"/></svg>
           <span class="store__text"><small>Download on the</small><span>App Store</span></span>
+        </a>
+        <a href="https://manage.gocardless.com/refer/gb/toby/xqxmwspk-act" class="store store--alt" target="_blank" rel="noopener">
+          <span class="store__text"><small>New to GoCardless?</small><span>Sign up</span></span>
         </a>
       </div>
       <p class="hero__sub" style="font-size:.9em;opacity:.75">Cardless is an independent app. It is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p>
@@ -158,50 +161,15 @@
   <div class="wrap">
     <header class="head">
       <h2>Everything about your Direct Debit payments, in one place.</h2>
-      <p>Connect your own live API key and Cardless shows your real payments, customers and subscriptions. Nothing passes through our servers.</p>
-    </header>
-
-    <div class="bento">
-      <article class="tile tile--wide tile--dark">
-        <h3>Revenue at a glance</h3>
-        <p class="tile__body">Tap the revenue card to switch between week, month, quarter and year, with a chart and a comparison against the previous period.</p>
-      </article>
-      <article class="tile tile--p1">
-        <h3>Upcoming &amp; overdue</h3>
-        <p class="tile__body">See what is due next, including the next month's subscription and instalment payments, and tap an overdue payment for the full details.</p>
-      </article>
-      <article class="tile tile--p2">
-        <h3>Customers</h3>
-        <p class="tile__body">Every customer with their payments, subscriptions and history. Remove customers one at a time or in bulk.</p>
-      </article>
-      <article class="tile tile--p3">
-        <h3>Payment links &amp; QR codes</h3>
-        <p class="tile__body">Create one-off payments, subscriptions, instalments and invoices. Copy the link, share it, or show the QR code, and save them for later.</p>
-      </article>
-      <article class="tile tile--p4">
-        <h3>Edit subscriptions &amp; templates</h3>
-        <p class="tile__body">Change a subscription or a billing template without leaving the app.</p>
-      </article>
-      <article class="tile tile--p1">
-        <h3>Widgets</h3>
-        <p class="tile__body">Revenue, upcoming and overdue widgets for your Home Screen and Lock Screen.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="new">
-  <div class="wrap">
-    <header class="head">
-      <h2>New in Cardless.</h2>
-      <p>The biggest update yet: emailed invoices, charging customers, refunds, forecasts, Excel export, Face ID and a Mac app. <span class="pill">Free</span> features are in every version, <span class="pill pill--pro">Premium</span> features need a subscription.</p>
+      <p>Connect your own live API key and Cardless shows your real payments, customers and subscriptions. Nothing passes through our servers. <span class="pill">Free</span> features are in every version, <span class="pill pill--pro">Premium</span> features need a subscription.</p>
     </header>
 
     <div class="feature-list">
       <div class="feature-group">
         <h3>Getting paid</h3>
         <ul>
-          <li><b>Email invoices</b> <span class="pill">Free</span> Creating an invoice emails it to the customer through GoCardless with a pay-by-bank link. Works in GBP and EUR, and the link and QR code are still there as a backup.</li>
+          <li><b>Email invoices</b> <span class="pill">Free</span> Creating an invoice emails it to the customer through GoCardless with a pay-by-bank link. Works in GBP and EUR, with the link and QR code as a backup.</li>
+          <li><b>Payment links &amp; QR codes</b> <span class="pill pill--pro">Premium</span> Create one-off payments, subscriptions, instalments and invoices. Copy the link, share it or show the QR code, and save them for later.</li>
           <li><b>Charge customers</b> <span class="pill pill--pro">Premium</span> Take a payment from customers who already have a Direct Debit mandate, with no link or QR code. Pick several customers, set a charge date and see a result for each.</li>
           <li><b>Custom instalments</b> <span class="pill pill--pro">Premium</span> Set your own amount and date for each instalment, instead of equal monthly ones.</li>
           <li><b>Retry all failed</b> <span class="pill pill--pro">Premium</span> Retry every failed payment in one tap, with a confirmation.</li>
@@ -211,45 +179,48 @@
       <div class="feature-group">
         <h3>Customers &amp; subscriptions</h3>
         <ul>
-          <li><b>CSV import</b> <span class="pill pill--pro">Premium</span> Import up to 1,000 customers at a time from a CSV, with optional Direct Debit setup links for each. Duplicates and bad rows are skipped.</li>
-          <li><b>Pause and resume subscriptions</b> <span class="pill pill--pro">Premium</span></li>
+          <li><b>Customers</b> <span class="pill">Free</span> Every customer with their payments, subscriptions and history. Tap a payment to open the details and refund from there.</li>
+          <li><b>Upcoming &amp; overdue</b> <span class="pill">Free</span> See what is due next, including next month's subscription and instalment payments, and tap an overdue payment for the full details.</li>
           <li><b>Hide overdue payments</b> <span class="pill">Free</span> Dismiss an overdue payment from the Overdue list and totals. It stays in Payments, and you can bring it back.</li>
-          <li><b>Customer history</b> Payments under a customer are now tappable, so you can open the details and refund from there.</li>
+          <li><b>Edit subscriptions &amp; templates</b> <span class="pill pill--pro">Premium</span> Change a subscription or billing template without leaving the app.</li>
+          <li><b>Pause and resume subscriptions</b> <span class="pill pill--pro">Premium</span></li>
+          <li><b>CSV import</b> <span class="pill pill--pro">Premium</span> Import up to 1,000 customers at a time from a CSV, with optional Direct Debit setup links for each. Duplicates and bad rows are skipped.</li>
         </ul>
       </div>
       <div class="feature-group">
         <h3>Insights</h3>
         <ul>
+          <li><b>Revenue at a glance</b> <span class="pill">Free</span> Switch between week, month, quarter and year, with a chart and a comparison against the previous period.</li>
           <li><b>Currency choice</b> <span class="pill">Free</span> Pick a currency on Home and see revenue, upcoming, overdue, forecast, payouts and widgets converted, using indicative European Central Bank rates.</li>
           <li><b>Forecast</b> <span class="pill">Free</span> The next six months of expected income.</li>
           <li><b>Payouts</b> <span class="pill">Free</span> What has been paid into your bank, with fees.</li>
           <li><b>Export to Excel</b> <span class="pill pill--pro">Premium</span> Choose data sets, columns and a date range, and get a real .xlsx file.</li>
-          <li><b>Rearrange Home</b> <span class="pill">Free</span> Hold and drag the panels into your own order.</li>
         </ul>
       </div>
     </div>
     <div class="feature-list">
       <div class="feature-group">
+        <h3>Your way</h3>
+        <ul>
+          <li><b>Rearrange Home</b> <span class="pill">Free</span> Hold and drag the panels into your own order.</li>
+          <li><b>Widgets</b> <span class="pill pill--pro">Premium</span> Revenue, upcoming and overdue widgets for your Home Screen and Lock Screen.</li>
+          <li><b>15 languages</b> <span class="pill">Free</span> English, Arabic, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Simplified Chinese.</li>
+        </ul>
+      </div>
+      <div class="feature-group">
         <h3>Accounts &amp; security</h3>
         <ul>
-          <li><b>Multiple accounts</b> <span class="pill pill--pro">Premium</span> Connect several GoCardless accounts and switch between them. Your first account is free.</li>
           <li><b>Face ID lock</b> <span class="pill">Free</span> Face ID, Touch ID or passcode each time the app opens, covering open sheets and the app switcher too.</li>
+          <li><b>Multiple accounts</b> <span class="pill pill--pro">Premium</span> Connect several GoCardless accounts and switch between them. Your first account is free.</li>
         </ul>
       </div>
       <div class="feature-group">
-        <h3>Cardless on Mac</h3>
+        <h3>iPhone, iPad and Mac</h3>
         <ul>
-          <li><b>Runs on your Mac</b> <span class="pill pill--pro">Premium</span> Cardless now runs on Mac as a "Designed for iPad" app, so you can manage your Direct Debits from your desk.</li>
-        </ul>
-      </div>
-      <div class="feature-group">
-        <h3>And more</h3>
-        <ul>
-          <li><b>Feedback</b> Tap "Provide Feedback" at the top of Settings to post ideas to our public feedback board.</li>
-          <li><b>Give a friend 50% off</b> Share a link that gives 50% off the first 8 weeks of Premium.</li>
-          <li><b>What's New</b> A short tour of new features after you update.</li>
-          <li><b>Simpler setup</b> A clearer setup flow, with a big "New to GoCardless? Sign up" button.</li>
-          <li><b>15 languages</b> Every screen is translated into Arabic, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Simplified Chinese.</li>
+          <li><b>iPhone, iPad &amp; iPhone Duo</b> <span class="pill">Free</span> A tab bar on iPhone and a sidebar on iPad and iPhone Duo.</li>
+          <li><b>Mac</b> <span class="pill pill--pro">Premium</span> Runs on your Mac as a "Designed for iPad" app, so you can manage your Direct Debits from your desk.</li>
+          <li><b>Feedback</b> Tap "Provide Feedback" in Settings to share ideas on our public feedback board.</li>
+          <li><b>Give a friend 50% off</b> Share a link that gives a friend 50% off their first 8 weeks of Premium.</li>
         </ul>
       </div>
     </div>
@@ -331,7 +302,7 @@
       <div><h3>Direct Debit</h3><p>Your customer authorises you once with a mandate, then you collect what they owe when it is due. Amounts and dates can change, which makes it ideal for subscriptions, memberships, instalments and invoices. UK payments are protected by the Direct Debit Guarantee.</p></div>
       <div><h3>Standing order</h3><p>Set up and controlled by the customer, for a fixed amount on a fixed date. Simple, but you cannot change the amount, retry a missed payment or see it coming. Many businesses move from standing orders to Direct Debit for that reason.</p></div>
       <div><h3>Pay by bank &amp; open banking</h3><p>The customer pays straight from their banking app, with no card details. Invoices sent from Cardless include a pay-by-bank link, so customers can settle one-off bills instantly.</p></div>
-      <div><h3>GoCardless</h3><p>A payment provider that collects Direct Debit and bank payments. Cardless works with your own GoCardless account through your API key, giving you a fast dashboard on iPhone, iPad and Mac.</p></div>
+      <div><h3>GoCardless</h3><p>A payment provider that collects Direct Debit and bank payments. Cardless works with your own GoCardless account through your API key, giving you a fast dashboard on iPhone, iPad and Mac. New to GoCardless? <a class="inline" href="https://manage.gocardless.com/refer/gb/toby/xqxmwspk-act" target="_blank" rel="noopener">Sign up here</a>.</p></div>
     </div>
   </div>
 </section>
