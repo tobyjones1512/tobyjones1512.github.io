@@ -1,51 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardless - Your Direct Debit Dashboard</title>
-<meta name="description" content="Cardless is an independent dashboard for your direct debit payments: revenue, customers, upcoming and overdue payments, payment links, QR codes and widgets.">
+<title>Cardless - Direct Debit &amp; GoCardless Payments App for iPhone, iPad and Mac</title>
+<meta name="description" content="Cardless is a Direct Debit app for iPhone, iPad and Mac that works with your GoCardless account. Track revenue and overdue payments, email pay-by-bank invoices, charge customers, take instalments, refund and export to Excel.">
+<meta name="keywords" content="Direct Debit app, GoCardless app, GoCardless dashboard, payment system, payment collection app, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking payments, bank payments, invoice app, overdue payments, payment links, QR code payments, small business payments, iPhone, iPad, Mac">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFD83A">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="canonical" href="https://thecaffeinemediacompany.com/cardless/">
+<meta name="apple-itunes-app" content="app-id=6831774721">
 <meta property="og:site_name" content="Caffeine Media">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecaffeinemediacompany.com/cardless/">
-<meta property="og:title" content="Cardless - Your Direct Debit Dashboard">
-<meta property="og:description" content="Cardless is an independent dashboard for your direct debit payments: revenue, customers, upcoming and overdue payments, payment links, QR codes and widgets.">
+<meta property="og:title" content="Cardless - Direct Debit &amp; GoCardless Payments App">
+<meta property="og:description" content="Track Direct Debit revenue, chase overdue payments, email pay-by-bank invoices, charge customers and refund, all from your iPhone, iPad or Mac.">
 <meta property="og:image" content="https://thecaffeinemediacompany.com/cardless/assets/app-icon.png">
+<meta property="og:image:alt" content="Cardless app icon">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Cardless - Your Direct Debit Dashboard">
-<meta name="twitter:description" content="Cardless is an independent dashboard for your direct debit payments: revenue, customers, upcoming and overdue payments, payment links, QR codes and widgets.">
+<meta name="twitter:title" content="Cardless - Direct Debit &amp; GoCardless Payments App">
+<meta name="twitter:description" content="Track Direct Debit revenue, chase overdue payments, email pay-by-bank invoices, charge customers and refund, all from your iPhone, iPad or Mac.">
 <meta name="twitter:image" content="https://thecaffeinemediacompany.com/cardless/assets/app-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .hero__icon--inv { box-shadow: 0 0 0 2px var(--ink); }
+  .feature-list + .feature-list { border-top: 0; }
+  .feature-group li { flex-wrap: wrap; column-gap: 10px; }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px 1px; border: 2px solid currentColor; line-height: 1.4; vertical-align: .15em; }
+  .pill--pro { background: var(--ink); color: var(--field); border-color: var(--ink); }
+  .feature-group li b { font-weight: 800; }
+  .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .glossary h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .glossary p { color: var(--dim); }
+  .made-in { margin-top: 44px; border-radius: 16px; padding: 26px 18px; text-align: center; font-weight: 800; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .9), 0 0 8px rgb(0 0 0 / .7); background: linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)), url("../remy/assets/union-flag.svg") center / 100% 100%; }
+  .made-in a { color: #fff; text-decoration: underline; }
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "Cardless",
- "applicationCategory": "BusinessApplication",
- "operatingSystem": "iOS",
- "description": "Cardless is an independent dashboard for your direct debit payments. Revenue, customers, upcoming and overdue payments, payment links and QR codes, and widgets.",
+ "alternateName": "Cardless - Direct Debit System",
+ "applicationCategory": "FinanceApplication",
+ "applicationSubCategory": "Direct Debit and payment collection",
+ "operatingSystem": "iOS, iPadOS, macOS",
+ "description": "Cardless is a Direct Debit app for iPhone, iPad and Mac that works with your GoCardless account. Track revenue, upcoming and overdue payments, email pay-by-bank invoices, charge customers with a mandate, set custom instalments, refund payments, import customers from CSV and export to Excel.",
  "url": "https://thecaffeinemediacompany.com/cardless/",
  "installUrl": "https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721",
+ "downloadUrl": "https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721",
  "image": "https://thecaffeinemediacompany.com/cardless/assets/app-icon.png",
+ "screenshot": [
+  "https://thecaffeinemediacompany.com/cardless/assets/screenshots/Overview.webp",
+  "https://thecaffeinemediacompany.com/cardless/assets/screenshots/Payments.webp",
+  "https://thecaffeinemediacompany.com/cardless/assets/screenshots/Customers.webp",
+  "https://thecaffeinemediacompany.com/cardless/assets/screenshots/Create.webp"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP",
+  "description": "Free with ads. Premium available as an in-app subscription."
+ },
  "author": {
+  "@type": "Person",
+  "name": "Toby Jones",
+  "url": "https://thecaffeinemediacompany.com/"
+ },
+ "publisher": {
   "@type": "Organization",
   "name": "Caffeine Media",
   "url": "https://thecaffeinemediacompany.com/"
  },
- "keywords": "direct debit dashboard, direct debit payments tracker, overdue payments, payment links, QR code payments, recurring payments app, iPhone",
+ "keywords": "Direct Debit app, GoCardless app, payment system, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking, invoices, overdue payments, payment links, QR code payments, refunds, Excel export",
  "featureList": [
-  "Revenue overview",
-  "Customer list",
-  "Upcoming and overdue payments",
+  "Revenue overview in your chosen currency",
+  "Upcoming and overdue Direct Debit payments",
+  "Six-month income forecast",
+  "Payouts with fees",
+  "Emailed invoices with a pay-by-bank link",
+  "Charge customers with an existing mandate",
+  "Custom instalment plans",
+  "Retry all failed payments",
+  "Full and partial refunds",
+  "CSV customer import",
+  "Pause and resume subscriptions",
+  "Export to Excel (.xlsx)",
+  "Multiple GoCardless accounts",
+  "Face ID lock",
   "Payment links and QR codes",
-  "Home Screen widgets"
+  "Home Screen and Lock Screen widgets",
+  "Runs on Mac"
  ],
- "inLanguage": "en-GB"
+ "inLanguage": ["en-GB", "ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "sv", "tr", "zh-Hans"]
 }
 </script>
 <script type="application/ld+json">
@@ -53,46 +102,13 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "What is Cardless?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Cardless is an independent iPhone and iPad dashboard for your direct debit payments: revenue, customers, upcoming and overdue payments, payment links and QR codes."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is Cardless affiliated with GoCardless?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Do my payment details pass through your servers?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. You connect your own live API key and the app talks to your account directly. Nothing passes through our servers."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is Cardless free?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "There is a free tier with ads, where payment details can be unlocked by watching a short ad. Premium removes ads and adds creating and editing payments, subscriptions, instalments, invoices and widgets. Current prices are shown in the App Store."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Which devices does it work on?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "iPhone, iPad and iPhone Duo, in 15 languages."
-   }
-  }
+  {"@type": "Question", "name": "What is Cardless?", "acceptedAnswer": {"@type": "Answer", "text": "Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund."}},
+  {"@type": "Question", "name": "Is Cardless affiliated with GoCardless?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key."}},
+  {"@type": "Question", "name": "What is the difference between a Direct Debit and a standing order?", "acceptedAnswer": {"@type": "Answer", "text": "A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee."}},
+  {"@type": "Question", "name": "Can customers pay by bank or open banking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR."}},
+  {"@type": "Question", "name": "Do my payment details pass through your servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect your own live API key and the app talks to your account directly. Nothing passes through our servers."}},
+  {"@type": "Question", "name": "Is Cardless free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Premium removes ads and adds creating payments, charging customers, custom instalments, retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app."}},
+  {"@type": "Question", "name": "Which devices and languages does it support?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone, iPad, iPhone Duo and Mac (Mac is Premium only). Cardless is available in 15 languages: English, Arabic, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Simplified Chinese."}}
  ]
 }
 </script>
@@ -108,6 +124,7 @@
   <a class="nav__back" href="../apps/index.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to Apps &amp; Games</a>
   <nav class="nav__links" aria-label="Primary">
     <a href="index.html#features">Features</a>
+    <a href="index.html#new">What's New</a>
     <a href="index.html#screenshots">Screenshots</a>
     <a href="support.html" target="_blank" rel="noopener">Support</a>
     <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
@@ -119,10 +136,10 @@
 <section class="hero wrap">
   <div class="hero__grid">
     <div>
-      <img width="160" height="160" src="assets/app-icon-160.webp" alt="" class="hero__icon">
+      <img width="160" height="160" src="assets/app-icon-inverted-160.webp" alt="Cardless" class="hero__icon hero__icon--inv">
       <h1>Get paid on time.</h1>
       <p class="hero__sub">
-        Cardless is a clean, fast dashboard for your direct debit payments. See your revenue at a glance, know what is coming in and what is overdue, and create payment links and QR codes in seconds. Works on iPhone, iPad and iPhone Duo.
+        Cardless is a clean, fast Direct Debit app that works with your GoCardless account. See your revenue at a glance, know what is coming in and what is overdue, email pay-by-bank invoices, charge customers and send payment links and QR codes in seconds. Works on iPhone, iPad, iPhone Duo and Mac.
       </p>
       <div class="hero__actions">
         <a href="https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721" class="store">
@@ -140,7 +157,7 @@
 <section class="section" id="features">
   <div class="wrap">
     <header class="head">
-      <h2>Everything about your payments, in one place.</h2>
+      <h2>Everything about your Direct Debit payments, in one place.</h2>
       <p>Connect your own live API key and Cardless shows your real payments, customers and subscriptions. Nothing passes through our servers.</p>
     </header>
 
@@ -173,11 +190,77 @@
   </div>
 </section>
 
+<section class="section" id="new">
+  <div class="wrap">
+    <header class="head">
+      <h2>New in Cardless.</h2>
+      <p>The biggest update yet: emailed invoices, charging customers, refunds, forecasts, Excel export, Face ID and a Mac app. <span class="pill">Free</span> features are in every version, <span class="pill pill--pro">Premium</span> features need a subscription.</p>
+    </header>
+
+    <div class="feature-list">
+      <div class="feature-group">
+        <h3>Getting paid</h3>
+        <ul>
+          <li><b>Email invoices</b> <span class="pill">Free</span> Creating an invoice emails it to the customer through GoCardless with a pay-by-bank link. Works in GBP and EUR, and the link and QR code are still there as a backup.</li>
+          <li><b>Charge customers</b> <span class="pill pill--pro">Premium</span> Take a payment from customers who already have a Direct Debit mandate, with no link or QR code. Pick several customers, set a charge date and see a result for each.</li>
+          <li><b>Custom instalments</b> <span class="pill pill--pro">Premium</span> Set your own amount and date for each instalment, instead of equal monthly ones.</li>
+          <li><b>Retry all failed</b> <span class="pill pill--pro">Premium</span> Retry every failed payment in one tap, with a confirmation.</li>
+          <li><b>Refunds</b> <span class="pill pill--pro">Premium</span> Refund all or part of a paid payment. Refunds need to be switched on in your GoCardless account.</li>
+        </ul>
+      </div>
+      <div class="feature-group">
+        <h3>Customers &amp; subscriptions</h3>
+        <ul>
+          <li><b>CSV import</b> <span class="pill pill--pro">Premium</span> Import up to 1,000 customers at a time from a CSV, with optional Direct Debit setup links for each. Duplicates and bad rows are skipped.</li>
+          <li><b>Pause and resume subscriptions</b> <span class="pill pill--pro">Premium</span></li>
+          <li><b>Hide overdue payments</b> <span class="pill">Free</span> Dismiss an overdue payment from the Overdue list and totals. It stays in Payments, and you can bring it back.</li>
+          <li><b>Customer history</b> Payments under a customer are now tappable, so you can open the details and refund from there.</li>
+        </ul>
+      </div>
+      <div class="feature-group">
+        <h3>Insights</h3>
+        <ul>
+          <li><b>Currency choice</b> <span class="pill">Free</span> Pick a currency on Home and see revenue, upcoming, overdue, forecast, payouts and widgets converted, using indicative European Central Bank rates.</li>
+          <li><b>Forecast</b> <span class="pill">Free</span> The next six months of expected income.</li>
+          <li><b>Payouts</b> <span class="pill">Free</span> What has been paid into your bank, with fees.</li>
+          <li><b>Export to Excel</b> <span class="pill pill--pro">Premium</span> Choose data sets, columns and a date range, and get a real .xlsx file.</li>
+          <li><b>Rearrange Home</b> <span class="pill">Free</span> Hold and drag the panels into your own order.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature-list">
+      <div class="feature-group">
+        <h3>Accounts &amp; security</h3>
+        <ul>
+          <li><b>Multiple accounts</b> <span class="pill pill--pro">Premium</span> Connect several GoCardless accounts and switch between them. Your first account is free.</li>
+          <li><b>Face ID lock</b> <span class="pill">Free</span> Face ID, Touch ID or passcode each time the app opens, covering open sheets and the app switcher too.</li>
+        </ul>
+      </div>
+      <div class="feature-group">
+        <h3>Cardless on Mac</h3>
+        <ul>
+          <li><b>Runs on your Mac</b> <span class="pill pill--pro">Premium</span> Cardless now runs on Mac as a "Designed for iPad" app, so you can manage your Direct Debits from your desk.</li>
+        </ul>
+      </div>
+      <div class="feature-group">
+        <h3>And more</h3>
+        <ul>
+          <li><b>Feedback</b> Tap "Provide Feedback" at the top of Settings to post ideas to our public feedback board.</li>
+          <li><b>Give a friend 50% off</b> Share a link that gives 50% off the first 8 weeks of Premium.</li>
+          <li><b>What's New</b> A short tour of new features after you update.</li>
+          <li><b>Simpler setup</b> A clearer setup flow, with a big "New to GoCardless? Sign up" button.</li>
+          <li><b>15 languages</b> Every screen is translated into Arabic, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Simplified Chinese.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tint" id="screenshots">
   <div class="wrap">
     <header class="head">
       <h2>Minimal, adaptive, quick.</h2>
-      <p>A tab bar on iPhone, a sidebar on iPad and iPhone Duo, and customisable tabs everywhere. Available in 15 languages.</p>
+      <p>A tab bar on iPhone, a sidebar on iPad, iPhone Duo and Mac, and customisable tabs everywhere. Available in 15 languages.</p>
     </header>
 
     <div class="gallery">
@@ -210,11 +293,11 @@
     <div class="personas">
       <div class="persona">
         <h3>Free with ads</h3>
-        <p>View your payment stats. Payment details can be unlocked by watching a short ad.</p>
+        <p>The dashboard with ads, plus forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Payment details can be unlocked by watching a short ad.</p>
       </div>
       <div class="persona">
         <h3>Premium - £5 a week</h3>
-        <p>No ads, plus creating payments, subscriptions, instalments and invoices, editing, and widgets.</p>
+        <p>No ads, plus creating payments, subscriptions, instalments and invoices, charging customers, custom instalments, retry all, refunds, CSV import, pause and resume, Excel export, multiple accounts, widgets and the Mac app.</p>
       </div>
       <div class="persona">
         <h3>Premium - £25 a year</h3>
@@ -238,18 +321,37 @@
   </div>
 </section>
 
+<section class="section" id="direct-debit-explained">
+  <div class="wrap">
+    <header class="head">
+      <h2>Direct Debit, pay by bank and standing orders, explained.</h2>
+      <p>Not sure which payment system suits your business? Here is the short version.</p>
+    </header>
+    <div class="glossary">
+      <div><h3>Direct Debit</h3><p>Your customer authorises you once with a mandate, then you collect what they owe when it is due. Amounts and dates can change, which makes it ideal for subscriptions, memberships, instalments and invoices. UK payments are protected by the Direct Debit Guarantee.</p></div>
+      <div><h3>Standing order</h3><p>Set up and controlled by the customer, for a fixed amount on a fixed date. Simple, but you cannot change the amount, retry a missed payment or see it coming. Many businesses move from standing orders to Direct Debit for that reason.</p></div>
+      <div><h3>Pay by bank &amp; open banking</h3><p>The customer pays straight from their banking app, with no card details. Invoices sent from Cardless include a pay-by-bank link, so customers can settle one-off bills instantly.</p></div>
+      <div><h3>GoCardless</h3><p>A payment provider that collects Direct Debit and bank payments. Cardless works with your own GoCardless account through your API key, giving you a fast dashboard on iPhone, iPad and Mac.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section faq-section" id="faq">
   <div class="wrap">
     <header class="head">
       <h2>Questions, answered.</h2>
     </header>
     <div class="faqlist">
-      <details class="faqlist__item"><summary>What is Cardless?</summary><p>Cardless is an independent iPhone and iPad dashboard for your direct debit payments: revenue, customers, upcoming and overdue payments, payment links and QR codes.</p></details>
-      <details class="faqlist__item"><summary>Is Cardless affiliated with GoCardless?</summary><p>No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p></details>
+      <details class="faqlist__item"><summary>What is Cardless?</summary><p>Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund.</p></details>
+      <details class="faqlist__item"><summary>Is Cardless affiliated with GoCardless?</summary><p>No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key.</p></details>
+      <details class="faqlist__item"><summary>What is the difference between a Direct Debit and a standing order?</summary><p>A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee.</p></details>
+      <details class="faqlist__item"><summary>Can customers pay by bank or open banking?</summary><p>Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR.</p></details>
       <details class="faqlist__item"><summary>Do my payment details pass through your servers?</summary><p>No. You connect your own live API key and the app talks to your account directly. Nothing passes through our servers.</p></details>
-      <details class="faqlist__item"><summary>Is Cardless free?</summary><p>There is a free tier with ads, where payment details can be unlocked by watching a short ad. Premium removes ads and adds creating and editing payments, subscriptions, instalments, invoices and widgets. Current prices are shown in the App Store.</p></details>
-      <details class="faqlist__item"><summary>Which devices does it work on?</summary><p>iPhone, iPad and iPhone Duo, in 15 languages.</p></details>
+      <details class="faqlist__item"><summary>Is Cardless free?</summary><p>Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Premium removes ads and adds creating payments, charging customers, custom instalments, retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app. Current prices are shown in the App Store.</p></details>
+      <details class="faqlist__item"><summary>Which devices and languages does it support?</summary><p>iPhone, iPad, iPhone Duo and Mac (Mac is Premium only), in 15 languages.</p></details>
     </div>
+
+    <p class="made-in">Created by <a href="https://thecaffeinemediacompany.com">Toby Jones</a> in England, UK</p>
   </div>
 </section>
 
