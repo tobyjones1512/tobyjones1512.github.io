@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cardless - Direct Debit &amp; GoCardless Payments App for iPhone, iPad and Mac</title>
-<meta name="description" content="Cardless is a Direct Debit app for iPhone, iPad and Mac that works with your GoCardless account. Track revenue and overdue payments, email pay-by-bank invoices, charge customers, take instalments, refund and export to Excel.">
-<meta name="keywords" content="Direct Debit app, GoCardless app, GoCardless dashboard, payment system, payment collection app, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking payments, bank payments, invoice app, overdue payments, payment links, QR code payments, small business payments, iPhone, iPad, Mac">
+<title>Cardless - GoCardless App for iPhone, iPad &amp; Mac (iOS Direct Debit App)</title>
+<meta name="description" content="Cardless is the iOS app for GoCardless (Go Cardless) on iPhone, iPad and Mac. Connect your GoCardless account and track revenue and overdue payments, email pay-by-bank invoices, charge customers, take instalments, refund and export to Excel.">
+<meta name="keywords" content="GoCardless app, Go Cardless app, GoCardless iOS app, GoCardless iPhone app, GoCardless iPad app, GoCardless Mac app, GoCardless mobile app, Go Cardless iOS, Go Cardless iPhone, GoCardless dashboard, Direct Debit app, payment system, payment collection app, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking payments, bank payments, invoice app, overdue payments, payment links, QR code payments, small business payments, iPhone, iPad, Mac">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFD83A">
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -16,12 +16,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecaffeinemediacompany.com/cardless/">
-<meta property="og:title" content="Cardless - Direct Debit &amp; GoCardless Payments App">
+<meta property="og:title" content="Cardless - The GoCardless App for iPhone, iPad &amp; Mac">
 <meta property="og:description" content="Track Direct Debit revenue, chase overdue payments, email pay-by-bank invoices, charge customers and refund, all from your iPhone, iPad or Mac.">
 <meta property="og:image" content="https://thecaffeinemediacompany.com/cardless/assets/app-icon.png">
 <meta property="og:image:alt" content="Cardless app icon">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Cardless - Direct Debit &amp; GoCardless Payments App">
+<meta name="twitter:title" content="Cardless - The GoCardless App for iPhone, iPad &amp; Mac">
 <meta name="twitter:description" content="Track Direct Debit revenue, chase overdue payments, email pay-by-bank invoices, charge customers and refund, all from your iPhone, iPad or Mac.">
 <meta name="twitter:image" content="https://thecaffeinemediacompany.com/cardless/assets/app-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
@@ -36,6 +36,8 @@
   .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .glossary h3 { font-size: 1.35rem; margin-bottom: 8px; }
   .glossary p { color: var(--dim); }
+  .section--tint .glossary p { color: #CFC8C1; }
+  .hero__kicker { display: block; font-size: clamp(.95rem, 2.2vw, 1.15rem); line-height: 1.25; font-stretch: 75%; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 16px; }
   .made-in { margin-top: 44px; border-radius: 16px; padding: 26px 18px; text-align: center; font-weight: 800; color: #fff; text-shadow: 0 1px 1px rgb(0 0 0 / .9), 0 0 8px rgb(0 0 0 / .7); background: linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)), url("../remy/assets/union-flag.svg") center / 100% 100%; }
   .made-in a { color: #fff; text-decoration: underline; }
 </style>
@@ -44,10 +46,11 @@
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "Cardless",
- "alternateName": "Cardless - Direct Debit System",
+ "alternateName": ["Cardless - Direct Debit System", "Cardless for GoCardless", "GoCardless app for iPhone", "Go Cardless iOS app"],
  "applicationCategory": "FinanceApplication",
  "applicationSubCategory": "Direct Debit and payment collection",
  "operatingSystem": "iOS, iPadOS, macOS",
+ "availableOnDevice": "iPhone, iPad, Mac",
  "description": "Cardless is a Direct Debit app for iPhone, iPad and Mac that works with your GoCardless account. Track revenue, upcoming and overdue payments, email pay-by-bank invoices, charge customers with a mandate, set custom instalments, refund payments, import customers from CSV and export to Excel.",
  "url": "https://thecaffeinemediacompany.com/cardless/",
  "installUrl": "https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721",
@@ -75,7 +78,7 @@
   "name": "Caffeine Media",
   "url": "https://thecaffeinemediacompany.com/"
  },
- "keywords": "Direct Debit app, GoCardless app, payment system, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking, invoices, overdue payments, payment links, QR code payments, refunds, Excel export",
+ "keywords": "GoCardless app, Go Cardless app, GoCardless iOS app, GoCardless iPhone app, GoCardless iPad app, GoCardless Mac app, Direct Debit app, payment system, recurring payments, subscriptions, instalments, standing order alternative, pay by bank, open banking, invoices, overdue payments, payment links, QR code payments, refunds, Excel export",
  "featureList": [
   "Revenue overview in your chosen currency",
   "Upcoming and overdue Direct Debit payments",
@@ -104,6 +107,8 @@
  "@type": "FAQPage",
  "mainEntity": [
   {"@type": "Question", "name": "What is Cardless?", "acceptedAnswer": {"@type": "Answer", "text": "Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund."}},
+  {"@type": "Question", "name": "Is there a GoCardless app for iPhone and iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account with your live API key and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone."}},
+  {"@type": "Question", "name": "How do I use GoCardless on my iPhone or iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Install Cardless from the App Store, create a live access token in your GoCardless dashboard under Developers, and paste it into the app. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen."}},
   {"@type": "Question", "name": "Is Cardless affiliated with GoCardless?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key."}},
   {"@type": "Question", "name": "What is the difference between a Direct Debit and a standing order?", "acceptedAnswer": {"@type": "Answer", "text": "A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee."}},
   {"@type": "Question", "name": "Can customers pay by bank or open banking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR."}},
@@ -126,6 +131,7 @@
   <nav class="nav__links" aria-label="Primary">
     <a href="index.html#features">Features</a>
     <a href="index.html#screenshots">Screenshots</a>
+    <a href="index.html#faq">FAQ</a>
     <a href="support.html" target="_blank" rel="noopener">Support</a>
     <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
   </nav>
@@ -137,9 +143,9 @@
   <div class="hero__grid">
     <div>
       <img width="160" height="160" src="assets/app-icon-inverted-160.webp" alt="Cardless" class="hero__icon">
-      <h1>Get paid on time.</h1>
+      <h1><span class="hero__kicker">The GoCardless app for iPhone, iPad &amp; Mac</span>Get paid on time.</h1>
       <p class="hero__sub">
-        Cardless is a clean, fast Direct Debit app that works with your GoCardless account. See your revenue at a glance, know what is coming in and what is overdue, email pay-by-bank invoices, charge customers and send payment links and QR codes in seconds. Works on iPhone, iPad, iPhone Duo and Mac.
+        Cardless is a clean, fast iOS app for your GoCardless account, so you can run your Direct Debits from your iPhone. See your revenue at a glance, know what is coming in and what is overdue, email pay-by-bank invoices, charge customers and send payment links and QR codes in seconds. Works on iPhone, iPad, iPhone Duo and Mac.
       </p>
       <div class="hero__actions">
         <a href="https://apps.apple.com/us/app/cardless-direct-debit-system/id6831774721" class="store">
@@ -153,7 +159,7 @@
       <p class="hero__sub" style="font-size:.9em;opacity:.75">Cardless is an independent app. It is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p>
     </div>
 
-    <img fetchpriority="high" width="600" height="1304" src="assets/screenshots/Overview.webp" srcset="assets/screenshots/Overview-400.webp 400w, assets/screenshots/Overview.webp 600w" sizes="(max-width: 760px) 220px, 300px" alt="Cardless revenue overview on iPhone" class="hero__shot">
+    <img fetchpriority="high" width="600" height="1304" src="assets/screenshots/Overview.webp" srcset="assets/screenshots/Overview-400.webp 400w, assets/screenshots/Overview.webp 600w" sizes="(max-width: 760px) 220px, 300px" alt="Cardless GoCardless app showing the revenue overview on iPhone" class="hero__shot">
   </div>
 </section>
 
@@ -235,19 +241,19 @@
 
     <div class="gallery">
       <figure>
-        <img width="600" height="1304" src="assets/screenshots/Overview.webp" srcset="assets/screenshots/Overview-400.webp 400w, assets/screenshots/Overview.webp 600w" sizes="220px" alt="Cardless revenue overview with chart and upcoming payments" loading="lazy">
+        <img width="600" height="1304" src="assets/screenshots/Overview.webp" srcset="assets/screenshots/Overview-400.webp 400w, assets/screenshots/Overview.webp 600w" sizes="220px" alt="Cardless GoCardless iPhone app revenue overview with chart and upcoming payments" loading="lazy">
         <figcaption>Overview</figcaption>
       </figure>
       <figure>
-        <img width="600" height="1304" src="assets/screenshots/Payments.webp" srcset="assets/screenshots/Payments-400.webp 400w, assets/screenshots/Payments.webp 600w" sizes="220px" alt="Cardless payments list with upcoming, overdue and paid filters" loading="lazy">
+        <img width="600" height="1304" src="assets/screenshots/Payments.webp" srcset="assets/screenshots/Payments-400.webp 400w, assets/screenshots/Payments.webp 600w" sizes="220px" alt="GoCardless payments list in the Cardless iOS app with upcoming, overdue and paid filters" loading="lazy">
         <figcaption>Payments</figcaption>
       </figure>
       <figure>
-        <img width="600" height="1304" src="assets/screenshots/Customers.webp" srcset="assets/screenshots/Customers-400.webp 400w, assets/screenshots/Customers.webp 600w" sizes="220px" alt="Cardless customers list" loading="lazy">
+        <img width="600" height="1304" src="assets/screenshots/Customers.webp" srcset="assets/screenshots/Customers-400.webp 400w, assets/screenshots/Customers.webp 600w" sizes="220px" alt="GoCardless customers list in the Cardless iOS app" loading="lazy">
         <figcaption>Customers</figcaption>
       </figure>
       <figure>
-        <img width="600" height="1304" src="assets/screenshots/Create.webp" srcset="assets/screenshots/Create-400.webp 400w, assets/screenshots/Create.webp 600w" sizes="220px" alt="Cardless create payment screen" loading="lazy">
+        <img width="600" height="1304" src="assets/screenshots/Create.webp" srcset="assets/screenshots/Create-400.webp 400w, assets/screenshots/Create.webp 600w" sizes="220px" alt="Create a GoCardless payment link or QR code in the Cardless iOS app" loading="lazy">
         <figcaption>Create</figcaption>
       </figure>
     </div>
@@ -291,6 +297,20 @@
   </div>
 </section>
 
+<section class="section section--tint" id="gocardless-ios-app">
+  <div class="wrap">
+    <header class="head">
+      <h2>A GoCardless app for iOS.</h2>
+      <p>Looking for a GoCardless app for your iPhone? Cardless brings your Go Cardless account to iPhone, iPad and Mac with a native iOS app, so you can check payments and get paid without opening a laptop.</p>
+    </header>
+    <div class="glossary">
+      <div><h3>GoCardless on iPhone</h3><p>See revenue, upcoming and overdue Direct Debits, customers and payouts in a fast native app, with Face ID and Home Screen widgets.</p></div>
+      <div><h3>GoCardless on iPad &amp; Mac</h3><p>A sidebar layout on iPad, iPhone Duo and Mac, so you can manage your GoCardless payments from your desk or the sofa.</p></div>
+      <div><h3>Set up in a minute</h3><p>Create a live access token in your GoCardless dashboard under Developers, paste it into Cardless and your account appears straight away. Nothing passes through our servers.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="direct-debit-explained">
   <div class="wrap">
     <header class="head">
@@ -313,6 +333,8 @@
     </header>
     <div class="faqlist">
       <details class="faqlist__item"><summary>What is Cardless?</summary><p>Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund.</p></details>
+      <details class="faqlist__item"><summary>Is there a GoCardless app for iPhone and iOS?</summary><p>Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account with your live API key and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone.</p></details>
+      <details class="faqlist__item"><summary>How do I use GoCardless on my iPhone or iPad?</summary><p>Install Cardless from the App Store, create a live access token in your GoCardless dashboard under Developers, and paste it into the app. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen.</p></details>
       <details class="faqlist__item"><summary>Is Cardless affiliated with GoCardless?</summary><p>No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key.</p></details>
       <details class="faqlist__item"><summary>What is the difference between a Direct Debit and a standing order?</summary><p>A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee.</p></details>
       <details class="faqlist__item"><summary>Can customers pay by bank or open banking?</summary><p>Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR.</p></details>
