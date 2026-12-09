@@ -1,0 +1,66 @@
+/* 16-in-1 Mini Games: the app's comic-book look on top of the shared Caffeine Media stylesheet.
+   Thick ink outlines, hard drop shadows, halftone dots, chunky rounded italic lettering. */
+.mg {
+  --ink: #140F1A; --paper: #FFF7E0; --field: #FFD60D; --red: #E82E33; --dim: #4A4150;
+  --blue: #2178EB; --purple: #8C4CD9; --green: #2EB85C; --orange: #FF8F1A;
+  --rule: 3px solid var(--ink);
+  --dots: radial-gradient(rgba(255,143,26,.45) 22%, transparent 24%) 0 0 / 22px 22px;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700; background: var(--paper);
+}
+.mg h1, .mg h2, .mg h3, .mg .store__text span, .mg .nav__brand {
+  font-family: inherit; font-stretch: 100%; font-weight: 900; font-style: italic;
+  text-transform: none; letter-spacing: -.01em;
+}
+.mg .nav__links a, .mg .nav__back { font-family: inherit; font-stretch: 100%; text-transform: none; letter-spacing: 0; font-weight: 800; }
+.mg .nav { background: var(--ink); }
+.mg .nav__brand img { border-radius: 10px; }
+.mg .hero__icon { border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+
+/* hero: yellow halftone like the app icon */
+.mg.app .hero { background: var(--dots), var(--field); box-shadow: 0 0 0 100vmax var(--field); }
+.mg.app .hero::after { background: var(--paper); height: 18px; border-top: 4px solid var(--ink); }
+.mg.app .hero h1 { font-size: clamp(2.75rem, 7.4vw, 5.75rem); line-height: .9; }
+.mg.app .hero h1 em { background: var(--red); color: var(--paper); padding: 0 .12em; }
+.mg .hero__shot { border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--ink); }
+.mg .hero__free { max-width: 36ch; }
+.mg .hero__tag {
+  display: inline-block; margin-top: 18px; background: var(--paper); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); padding: 8px 14px; font-weight: 800; transform: rotate(-1.2deg);
+}
+.mg span.store { background: var(--paper); border: 3px dashed var(--ink); }
+.mg .store { border-width: 3px; }
+
+.mg .section .head h2 { font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: .95; }
+.mg .section--tint { background: var(--ink) var(--dots); }
+.mg .section--tint .head > p, .mg .section--tint .tile__body, .mg .section--tint .rule p { color: #E6DDEA; }
+.mg .rule__no { color: var(--red); -webkit-text-stroke: 0; }
+.mg .section--tint .rule__no { color: var(--field); }
+
+/* mode chips */
+.mg .modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mg .mode { border: 2px solid var(--ink); padding: 3px 9px; font-size: .8125rem; font-weight: 800; background: var(--paper); color: var(--ink); border-radius: 999px; }
+.mg .mode--pp { background: var(--blue); color: #fff; }
+.mg .mode--2p { background: var(--purple); color: #fff; }
+.mg .mode--solo { background: var(--green); color: var(--ink); }
+.mg .mode--global { background: var(--orange); color: var(--ink); }
+
+/* games grid */
+.mg .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+.mg .game {
+  background: #fff; color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; border-radius: 14px;
+}
+.mg .game h3 { font-size: 1.375rem; line-height: 1.05; }
+.mg .game p { color: var(--dim); font-weight: 600; }
+.mg .game--exp { background: var(--field); }
+.mg .game--exp p { color: var(--ink); }
+.mg .section--tint .game { box-shadow: 5px 5px 0 var(--field); }
+
+.mg .plan--lit { background: var(--field); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--field); }
+.mg .section--tint .plan--lit { border-color: var(--field); }
+.mg .plan__tag { border-radius: 999px; }
+.mg .faqlist__item { border-width: 3px; }
+.mg .section--tint .tile--dark .tile__body { color: var(--ink); }
+.mg .section--tint .game p { color: var(--dim); }
+.mg .section--tint .game--exp p { color: var(--ink); }
