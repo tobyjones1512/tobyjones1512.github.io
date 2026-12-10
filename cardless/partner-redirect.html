@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connecting - Cardless</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFD83A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>
+  // GoCardless sends merchants here after they link their account to Cardless (OAuth redirect URL).
+  // Hand the one-time code (or the error) straight back to the app, which swaps it for an access token
+  // through its token server. Nothing is stored or sent anywhere else from this page.
+  (function () {
+    var q = new URLSearchParams(location.search), out = new URLSearchParams();
+    ['code', 'state', 'error', 'error_description'].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); });
+    if (!out.has('code') && !out.has('error')) return;
+    var url = 'cardless://oauth?' + out.toString();
+    document.addEventListener('DOMContentLoaded', function () { document.getElementById('back').href = url; });
+    location.replace(url);
+  })();
+</script>
+</head>
+<body class="app" style="--field: #FFD83A">
+<main id="main" class="doc">
+  <div class="doc__header">
+    <img width="160" height="160" src="assets/app-icon-160.webp" alt="">
+    <h1>Connecting to Cardless</h1>
+  </div>
+  <p>If Cardless doesn't open by itself, <a id="back" href="https://thecaffeinemediacompany.com/cardless/">return to Cardless</a>.</p>
+</main>
+</body>
+</html>
