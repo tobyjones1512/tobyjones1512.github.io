@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Using GoCardless with Cardless - User guide</title>
+<meta name="description" content="How to connect your GoCardless account to Cardless, and how Cardless uses it to take payments, subscriptions, instalments and invoices.">
+<meta name="theme-color" content="#FFD83A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<link rel="canonical" href="https://thecaffeinemediacompany.com/cardless/gocardless-guide.html">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .fee-table { border-collapse: collapse; max-width: 68ch; width: 100%; }
+  .fee-table th, .fee-table td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(22, 17, 14, .2); vertical-align: top; }
+  .fee-table th { font-weight: 800; }
+  .guide-pdf { font-weight: 700; }
+  @media print {
+    .skip, .nav, .foot, .guide-pdf, #cookie-consent, [class*="cookie"] { display: none !important; }
+    .doc { padding: 0; max-width: none; }
+    .doc-part { break-inside: avoid-page; }
+    a.inline::after { content: " (" attr(href) ")"; font-size: .85em; font-weight: 400; }
+  }
+</style>
+</head>
+<body class="app" style="--field: #FFD83A">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav__brand" href="index.html">
+    <img width="160" height="160" src="assets/app-icon-160.webp" alt="">
+    Cardless
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="index.html#features">Features</a>
+    <a href="gocardless-guide.html" aria-current="page">GoCardless guide</a>
+    <a href="support.html" target="_blank" rel="noopener">Support</a>
+    <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>
+  </nav>
+</header>
+
+<main id="main" class="doc guide-doc">
+  <div class="doc__header">
+    <img width="160" height="160" src="assets/app-icon-160.webp" alt="">
+    <h1>Using GoCardless with Cardless</h1>
+  </div>
+  <p class="doc__updated">User guide · Updated 10 December 2026<span class="guide-pdf"> · <a class="inline" href="cardless-gocardless-user-guide.pdf" download>Download as PDF</a></span></p>
+
+  <div class="doc-part">
+    <h2>What Cardless does</h2>
+    <p>Cardless is an app for iPhone, iPad and Mac for running your GoCardless account on the go. Once you connect your GoCardless account, you can:</p>
+    <ul>
+      <li>see your revenue, upcoming and overdue payments, customers, subscriptions and payouts;</li>
+      <li>create one-off payments, subscriptions, instalment plans and invoices, each with a payment link and QR code to share;</li>
+      <li>charge customers who already have a Direct Debit mandate, without sending a link;</li>
+      <li>retry failed payments, refund, pause, resume and cancel.</li>
+    </ul>
+    <p>Some features, such as refunds, exporting and widgets, need Cardless Premium.</p>
+    <p>Everything Cardless creates is made in your own GoCardless account. Your customers pay through GoCardless's own secure payment pages, and the money is paid out to your bank by GoCardless as usual.</p>
+    <p class="callout">Cardless is an independent app by Toby Jones (The Caffeine Media Company). It is a GoCardless partner integration, but it is not made by GoCardless Ltd.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Before you start</h2>
+    <ul>
+      <li><strong>A GoCardless account.</strong> If you don't have one, tap <em>New to GoCardless? Sign up</em> in Cardless, create your account, then come back to the app to connect it.</li>
+      <li><strong>The Cardless app</strong> from the App Store.</li>
+      <li><strong>Permission to connect apps</strong> to your GoCardless account. If someone else in your business manages GoCardless, ask them to connect it.</li>
+    </ul>
+  </div>
+
+  <div class="doc-part">
+    <h2>Connecting your GoCardless account</h2>
+    <ol>
+      <li>Open Cardless and tap <strong>Connect with GoCardless</strong>. You'll find it during setup, at the top of Home, and in Settings under <em>GoCardless connection</em>.</li>
+      <li>A secure GoCardless sign-in page opens inside the app. Sign in with your usual GoCardless email and password. Cardless never sees your password.</li>
+      <li>GoCardless asks you to allow Cardless to access your account. Cardless asks for <strong>read and write access</strong>, so it can show your data and create payments for you. Choose to allow it.</li>
+      <li>You're taken back to Cardless, which loads your real payments. Until you connect, the app shows sample data.</li>
+    </ol>
+    <p>The sign-in page always starts fresh, so when you add a second account you won't be signed in to the first one by mistake.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Finishing your GoCardless setup</h2>
+    <p>GoCardless needs to verify new accounts before they can collect payments. If it still needs details from you, Cardless shows <strong>Finish setting up GoCardless</strong> on Home. Tap <strong>Continue setup</strong> to go to GoCardless and finish it there.</p>
+    <p>While GoCardless is checking your details, Home shows <strong>Account under review</strong>. You can still look around the app, and you can collect payments once the review is done.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Taking payments</h2>
+    <p>Open the <strong>Create</strong> tab, choose a type, enter the amount and a description, and tap <strong>Create link &amp; QR code</strong>. Share the link or QR code with your customer.</p>
+    <ul>
+      <li><strong>One-off:</strong> a single payment. In GBP and EUR your customer pays straight from their bank (Instant Bank Pay). In other currencies they set up a Direct Debit and the payment is taken from it.</li>
+      <li><strong>Subscription:</strong> a payment that repeats weekly, monthly or yearly.</li>
+      <li><strong>Instalments:</strong> a total split into monthly payments, or your own amounts and dates.</li>
+      <li><strong>Invoice:</strong> GoCardless emails your customer a link to pay by bank (GBP and EUR).</li>
+    </ul>
+    <p>For subscriptions, instalments and non-GBP/EUR one-off payments, your customer first sets up a Direct Debit through the link. Cardless then creates the subscription, instalment plan or payment the next time you open the app. Until then it shows under <em>Saved links</em> as waiting.</p>
+    <p>To charge customers who already have an active mandate, open <strong>Customers</strong> and choose <strong>Charge customer</strong> (or <strong>Charge customers</strong> from the menu to charge several at once). Before any money is taken, Cardless asks you to confirm the total.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Fees</h2>
+    <p><strong>GoCardless's own fees don't change.</strong> GoCardless charges you its usual transaction fees for every payment, as set out in your GoCardless pricing.</p>
+    <p><strong>On the free plan, Cardless also takes a fee</strong> on payments it creates for you. GoCardless takes it out of the payment and passes it to Cardless. The fee is:</p>
+    <ul>
+      <li><strong>5% plus a small fixed amount</strong> on your account's first 5 payments made through Cardless;</li>
+      <li><strong>7.5% plus a small fixed amount</strong> on payments after that.</li>
+    </ul>
+    <table class="fee-table">
+      <thead><tr><th>Currency</th><th>Fixed amount per payment</th></tr></thead>
+      <tbody>
+        <tr><td>GBP</td><td>£0.10</td></tr>
+        <tr><td>EUR</td><td>€0.10</td></tr>
+        <tr><td>USD</td><td>$0.15</td></tr>
+        <tr><td>AUD, CAD, NZD</td><td>$0.20</td></tr>
+        <tr><td>SEK</td><td>1.50 kr</td></tr>
+        <tr><td>DKK</td><td>1.00 kr</td></tr>
+      </tbody>
+    </table>
+    <p>For example, a £45.00 payment carries a £2.35 Cardless fee at 5% + £0.10, or £3.47 at 7.5% + £0.10. Cardless always shows the fee before you create a payment or charge a customer.</p>
+    <p>For subscriptions and instalment plans, the fee applies to each payment and stays at the rate in place when the subscription or plan was created.</p>
+    <p><strong>With Cardless Premium there is no Cardless fee.</strong> When you upgrade, Cardless asks GoCardless to remove its fee from your active subscriptions. Instalment plans can't be changed after they're created, so any that already have a fee keep it.</p>
+    <p>Payments you create anywhere other than Cardless, such as in the GoCardless dashboard, never carry a Cardless fee.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Several GoCardless accounts</h2>
+    <p>With Premium, you can connect more than one GoCardless account. Go to Settings, then <em>GoCardless accounts</em>, then <strong>Add another account</strong>, and sign in to the other account. Tap an account to switch to it. Each account's data is kept separate.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Your data and security</h2>
+    <ul>
+      <li>You sign in on GoCardless's own page. Cardless never sees or stores your GoCardless password.</li>
+      <li>After you sign in, Cardless's token service swaps GoCardless's one-time sign-in code for an access key and passes it to the app. The service doesn't keep it. The access key is stored only in your device's Keychain.</li>
+      <li>Your payments and customer details go straight from GoCardless to your device. They aren't sent to Cardless or anyone else.</li>
+      <li>You can turn on a Face ID, Touch ID or passcode lock in Settings.</li>
+      <li>See the <a class="inline" href="https://thecaffeinemediacompany.com/cardless/privacy.html">Cardless Privacy Policy</a> for full details.</li>
+    </ul>
+  </div>
+
+  <div class="doc-part">
+    <h2>Disconnecting</h2>
+    <p>In Cardless, go to Settings, then <em>GoCardless connection</em>, then <strong>Unlink account</strong>. You can also swipe an account in <em>GoCardless accounts</em> and tap <strong>Remove</strong>. Either way, Cardless asks GoCardless to remove its access and deletes the access key from your device.</p>
+    <p>Disconnecting doesn't delete anything in GoCardless. Your customers, mandates, payments and subscriptions stay in your GoCardless account and keep running. To stop them, cancel them in Cardless before you disconnect, or in your GoCardless dashboard.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>If you used an API key before</h2>
+    <p>Earlier versions of Cardless asked you to paste an API key. Cardless now connects by signing in to GoCardless instead. If your account was added with an API key, Home shows <strong>Reconnect your GoCardless account</strong>. Tap <strong>Sign in to GoCardless</strong> within 3 days. Your account is upgraded in place and nothing in GoCardless changes.</p>
+    <p>After 3 days, Cardless won't open that account until you sign in or unlink it. Once you've reconnected, you can delete the old API key in your GoCardless dashboard under Developers.</p>
+  </div>
+
+  <div class="doc-part">
+    <h2>Troubleshooting</h2>
+    <div class="faq-item">
+      <h3>The sign-in page closed and nothing happened.</h3>
+      <p>The connection was cancelled. Tap <strong>Connect with GoCardless</strong> again.</p>
+    </div>
+    <div class="faq-item">
+      <h3>"The sign-in couldn't be verified."</h3>
+      <p>Something interrupted the sign-in. Start again from <strong>Connect with GoCardless</strong>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I can't create payments yet.</h3>
+      <p>Check Home for <strong>Finish setting up GoCardless</strong> or <strong>Account under review</strong>. GoCardless needs to verify your account first.</p>
+    </div>
+    <div class="faq-item">
+      <h3>A subscription or instalment plan I created isn't showing.</h3>
+      <p>Your customer needs to set up their Direct Debit through the link first. Once they have, open Cardless and pull down on Home to refresh, and it will be created.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I connected the wrong account.</h3>
+      <p>Unlink it in Settings, then tap <strong>Connect with GoCardless</strong> again and sign in to the right account.</p>
+    </div>
+  </div>
+
+  <div class="doc-part">
+    <h2>Getting help</h2>
+    <p>For help with Cardless, email <a class="inline" href="mailto:hello@thecaffeinemediacompany.com?subject=Cardless%20GoCardless%20help">hello@thecaffeinemediacompany.com</a> or visit <a class="inline" href="https://thecaffeinemediacompany.com/cardless/support.html">Cardless Support</a>. For questions about your GoCardless account, verification, payouts or GoCardless's fees, contact GoCardless support.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__links">
+    <a href="index.html">Cardless</a>
+    <a href="support.html" target="_blank" rel="noopener">Support</a>
+    <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+  </div>
+  <p>© <span id="yr">2026</span> Toby Jones T/A The Caffeine Media Company.</p>
+  <p style="margin:.5rem 0 0;text-align:center;opacity:.7;font-size:.85em">Cardless is an independent app. It is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script src="/assets/cookie-consent.js" defer></script>
+</body>
+</html>
