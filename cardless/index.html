@@ -107,13 +107,13 @@
  "@type": "FAQPage",
  "mainEntity": [
   {"@type": "Question", "name": "What is Cardless?", "acceptedAnswer": {"@type": "Answer", "text": "Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund."}},
-  {"@type": "Question", "name": "Is there a GoCardless app for iPhone and iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account with your live API key and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone."}},
-  {"@type": "Question", "name": "How do I use GoCardless on my iPhone or iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Install Cardless from the App Store, create a live access token in your GoCardless dashboard under Developers, and paste it into the app. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen."}},
-  {"@type": "Question", "name": "Is Cardless affiliated with GoCardless?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key."}},
+  {"@type": "Question", "name": "Is there a GoCardless app for iPhone and iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account by signing in and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone."}},
+  {"@type": "Question", "name": "How do I use GoCardless on my iPhone or iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Install Cardless from the App Store, tap Connect with GoCardless and sign in. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen."}},
+  {"@type": "Question", "name": "Is Cardless affiliated with GoCardless?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account by signing in to GoCardless."}},
   {"@type": "Question", "name": "What is the difference between a Direct Debit and a standing order?", "acceptedAnswer": {"@type": "Answer", "text": "A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee."}},
   {"@type": "Question", "name": "Can customers pay by bank or open banking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR."}},
-  {"@type": "Question", "name": "Do my payment details pass through your servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect your own live API key and the app talks to your account directly. Nothing passes through our servers."}},
-  {"@type": "Question", "name": "Is Cardless free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Premium removes ads and adds creating payments, charging customers, custom instalments, retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app."}},
+  {"@type": "Question", "name": "Do my payment details pass through your servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. You sign in to your own GoCardless account and the app talks to it directly. Your payments and customers never pass through our servers; the only step that does is the one-time exchange of the sign-in code for your access key."}},
+  {"@type": "Question", "name": "Is Cardless free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Creating payments, charging customers and custom instalments are also free, with a small Cardless fee on payments you create (none with Premium). Premium removes ads and the Cardless fee and adds retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app."}},
   {"@type": "Question", "name": "Which devices and languages does it support?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone, iPad, iPhone Duo and Mac (Mac is Premium only). Cardless is available in 15 languages: English, Arabic, German, Spanish, French, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Simplified Chinese."}}
  ]
 }
@@ -167,7 +167,7 @@
   <div class="wrap">
     <header class="head">
       <h2>Everything about your Direct Debit payments, in one place.</h2>
-      <p>Connect your own live API key and Cardless shows your real payments, customers and subscriptions. Nothing passes through our servers. <span class="pill">Free</span> features are in every version, <span class="pill pill--pro">Premium</span> features need a subscription.</p>
+      <p>Sign in to your GoCardless account and Cardless shows your real payments, customers and subscriptions. Your payment data never passes through our servers. <span class="pill">Free</span> features are in every version, <span class="pill pill--pro">Premium</span> features need a subscription.</p>
     </header>
 
     <div class="feature-list">
@@ -175,9 +175,9 @@
         <h3>Getting paid</h3>
         <ul>
           <li><b>Email invoices</b> <span class="pill">Free</span> Creating an invoice emails it to the customer through GoCardless with a pay-by-bank link. Works in GBP and EUR, with the link and QR code as a backup.</li>
-          <li><b>Payment links &amp; QR codes</b> <span class="pill pill--pro">Premium</span> Create one-off payments, subscriptions, instalments and invoices. Copy the link, share it or show the QR code, and save them for later.</li>
-          <li><b>Charge customers</b> <span class="pill pill--pro">Premium</span> Take a payment from customers who already have a Direct Debit mandate, with no link or QR code. Pick several customers, set a charge date and see a result for each.</li>
-          <li><b>Custom instalments</b> <span class="pill pill--pro">Premium</span> Set your own amount and date for each instalment, instead of equal monthly ones.</li>
+          <li><b>Payment links &amp; QR codes</b> <span class="pill">Free</span> Create one-off payments, subscriptions, instalments and invoices. Copy the link, share it or show the QR code, and save them for later.</li>
+          <li><b>Charge customers</b> <span class="pill">Free</span> Take a payment from customers who already have a Direct Debit mandate, with no link or QR code. Pick several customers, set a charge date and see a result for each.</li>
+          <li><b>Custom instalments</b> <span class="pill">Free</span> Set your own amount and date for each instalment, instead of equal monthly ones.</li>
           <li><b>Retry all failed</b> <span class="pill pill--pro">Premium</span> Retry every failed payment in one tap, with a confirmation.</li>
           <li><b>Refunds</b> <span class="pill pill--pro">Premium</span> Refund all or part of a paid payment. Refunds need to be switched on in your GoCardless account.</li>
         </ul>
@@ -269,11 +269,11 @@
     <div class="personas">
       <div class="persona">
         <h3>Free with ads</h3>
-        <p>The dashboard with ads, plus forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Payment details can be unlocked by watching a short ad.</p>
+        <p>The dashboard with ads, plus forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices, plus creating payments, subscriptions, instalments and invoices and charging customers. Cardless keeps a small fee on payments you create: 5% + a fixed amount (10p in GBP) on your first 5, then 7.5% + the fixed amount.</p>
       </div>
       <div class="persona">
         <h3>Premium - £5 a week</h3>
-        <p>No ads, plus creating payments, subscriptions, instalments and invoices, charging customers, custom instalments, retry all, refunds, CSV import, pause and resume, Excel export, multiple accounts, widgets and the Mac app.</p>
+        <p>No ads and no Cardless fee on your payments, plus retry all, refunds, CSV import, pause and resume, Excel export, multiple accounts, widgets and the Mac app.</p>
       </div>
       <div class="persona">
         <h3>Premium - £25 a year</h3>
@@ -289,7 +289,7 @@
       <h2>How it works.</h2>
     </header>
     <ol class="hiw">
-      <li><span class="hiw__num">1</span><h3>Connect</h3><p>Add your own live API key. Cardless shows your real payments, customers and subscriptions, and nothing passes through our servers.</p></li>
+      <li><span class="hiw__num">1</span><h3>Connect</h3><p>Sign in to your GoCardless account. Cardless shows your real payments, customers and subscriptions, and your payment data never passes through our servers.</p></li>
       <li><span class="hiw__num">2</span><h3>Check your numbers</h3><p>Switch the revenue card between week, month, quarter and year, and see what is upcoming or overdue.</p></li>
       <li><span class="hiw__num">3</span><h3>Create a payment</h3><p>Make a one-off payment, subscription, instalment plan or invoice, then copy the link, share it or show the QR code.</p></li>
       <li><span class="hiw__num">4</span><h3>Keep it on your Home Screen</h3><p>Add revenue, upcoming and overdue widgets to your Home Screen and Lock Screen.</p></li>
@@ -306,7 +306,7 @@
     <div class="glossary">
       <div><h3>GoCardless on iPhone</h3><p>See revenue, upcoming and overdue Direct Debits, customers and payouts in a fast native app, with Face ID and Home Screen widgets.</p></div>
       <div><h3>GoCardless on iPad &amp; Mac</h3><p>A sidebar layout on iPad, iPhone Duo and Mac, so you can manage your GoCardless payments from your desk or the sofa.</p></div>
-      <div><h3>Set up in a minute</h3><p>Create a live access token in your GoCardless dashboard under Developers, paste it into Cardless and your account appears straight away. Nothing passes through our servers.</p></div>
+      <div><h3>Set up in a minute</h3><p>Tap Connect with GoCardless, sign in and your account appears straight away. Your payment data never passes through our servers.</p></div>
     </div>
   </div>
 </section>
@@ -321,7 +321,7 @@
       <div><h3>Direct Debit</h3><p>Your customer authorises you once with a mandate, then you collect what they owe when it is due. Amounts and dates can change, which makes it ideal for subscriptions, memberships, instalments and invoices. UK payments are protected by the Direct Debit Guarantee.</p></div>
       <div><h3>Standing order</h3><p>Set up and controlled by the customer, for a fixed amount on a fixed date. Simple, but you cannot change the amount, retry a missed payment or see it coming. Many businesses move from standing orders to Direct Debit for that reason.</p></div>
       <div><h3>Pay by bank &amp; open banking</h3><p>The customer pays straight from their banking app, with no card details. Invoices sent from Cardless include a pay-by-bank link, so customers can settle one-off bills instantly.</p></div>
-      <div><h3>GoCardless</h3><p>A payment provider that collects Direct Debit and bank payments. Cardless works with your own GoCardless account through your API key, giving you a fast dashboard on iPhone, iPad and Mac. New to GoCardless? <a class="inline" href="https://manage.gocardless.com/refer/gb/toby/xqxmwspk-act" target="_blank" rel="noopener">Sign up here</a>.</p></div>
+      <div><h3>GoCardless</h3><p>A payment provider that collects Direct Debit and bank payments. Cardless works with your own GoCardless account by signing in, giving you a fast dashboard on iPhone, iPad and Mac. New to GoCardless? <a class="inline" href="https://manage.gocardless.com/refer/gb/toby/xqxmwspk-act" target="_blank" rel="noopener">Sign up here</a>.</p></div>
     </div>
   </div>
 </section>
@@ -333,13 +333,13 @@
     </header>
     <div class="faqlist">
       <details class="faqlist__item"><summary>What is Cardless?</summary><p>Cardless is an independent Direct Debit app for iPhone, iPad and Mac. It works with your GoCardless account to show revenue, customers, upcoming and overdue payments, and lets you send invoices, take payments, set up instalments and refund.</p></details>
-      <details class="faqlist__item"><summary>Is there a GoCardless app for iPhone and iOS?</summary><p>Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account with your live API key and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone.</p></details>
-      <details class="faqlist__item"><summary>How do I use GoCardless on my iPhone or iPad?</summary><p>Install Cardless from the App Store, create a live access token in your GoCardless dashboard under Developers, and paste it into the app. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen.</p></details>
-      <details class="faqlist__item"><summary>Is Cardless affiliated with GoCardless?</summary><p>No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account with your own API key.</p></details>
+      <details class="faqlist__item"><summary>Is there a GoCardless app for iPhone and iOS?</summary><p>Yes. Cardless is an independent iOS app for GoCardless (sometimes written Go Cardless) on iPhone, iPad and Mac. Download it from the App Store, connect your GoCardless account by signing in and manage your Direct Debit payments, customers, subscriptions, invoices and refunds from your phone.</p></details>
+      <details class="faqlist__item"><summary>How do I use GoCardless on my iPhone or iPad?</summary><p>Install Cardless from the App Store, tap Connect with GoCardless and sign in. Your GoCardless payments, customers, subscriptions and payouts appear straight away, with widgets for your Home Screen and Lock Screen.</p></details>
+      <details class="faqlist__item"><summary>Is Cardless affiliated with GoCardless?</summary><p>No. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd. You connect your own GoCardless account by signing in to GoCardless.</p></details>
       <details class="faqlist__item"><summary>What is the difference between a Direct Debit and a standing order?</summary><p>A standing order is set up by the customer and pays a fixed amount on a fixed date. A Direct Debit is authorised once by the customer and then collected by the business, so the amount and date can change, which suits subscriptions, instalments and variable invoices. Direct Debits in the UK are protected by the Direct Debit Guarantee.</p></details>
       <details class="faqlist__item"><summary>Can customers pay by bank or open banking?</summary><p>Yes. Invoices created in Cardless are emailed to the customer through GoCardless with a pay-by-bank link, and you can also share a payment link or QR code. Emailed invoices work in GBP and EUR.</p></details>
-      <details class="faqlist__item"><summary>Do my payment details pass through your servers?</summary><p>No. You connect your own live API key and the app talks to your account directly. Nothing passes through our servers.</p></details>
-      <details class="faqlist__item"><summary>Is Cardless free?</summary><p>Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Premium removes ads and adds creating payments, charging customers, custom instalments, retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app. Current prices are shown in the App Store.</p></details>
+      <details class="faqlist__item"><summary>Do my payment details pass through your servers?</summary><p>No. You sign in to your own GoCardless account and the app talks to it directly. Your payments and customers never pass through our servers; the only step that does is the one-time exchange of the sign-in code for your access key.</p></details>
+      <details class="faqlist__item"><summary>Is Cardless free?</summary><p>Yes, there is a free version with ads that includes the dashboard, forecast, payouts, currency choice, hiding overdue payments, rearranging Home, Face ID lock and emailed invoices. Creating payments, charging customers and custom instalments are also free, with a small Cardless fee on payments you create (none with Premium). Premium removes ads and the Cardless fee and adds retry all, refunds, CSV import, pausing subscriptions, Excel export, multiple accounts, widgets and the Mac app. Current prices are shown in the App Store.</p></details>
       <details class="faqlist__item"><summary>Which devices and languages does it support?</summary><p>iPhone, iPad, iPhone Duo and Mac (Mac is Premium only), in 15 languages.</p></details>
     </div>
 

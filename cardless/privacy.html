@@ -33,21 +33,23 @@
     <img width="160" height="160" src="assets/app-icon-160.webp" alt="">
     <h1>Privacy Policy</h1>
   </div>
-  <p class="doc__updated">Last updated 2 December 2026</p>
+  <p class="doc__updated">Last updated 10 December 2026</p>
 
   <div class="doc-part">
     <h2>Overview</h2>
-    <p>Cardless is developed by Toby Jones. This policy explains what happens to your information when you use Cardless on your Apple devices. In short: Cardless has no servers and no accounts, and Toby Jones does not collect your personal or payment data. The app sends only anonymous usage events, described below. The app talks directly from your device to your payment provider. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p>
+    <p>Cardless is developed by Toby Jones. This policy explains what happens to your information when you use Cardless on your Apple devices. In short: Cardless has no user accounts and Toby Jones does not collect or store your personal or payment data. The app sends only anonymous usage events, described below. The app talks directly from your device to your payment provider. The only thing that passes through a Cardless service is the one-time step that connects your GoCardless account, described below. Cardless is an independent app and is not affiliated with, endorsed by or sponsored by GoCardless Ltd.</p>
   </div>
 
   <div class="doc-part">
-    <h2>Your API key</h2>
-    <p>To show your real payments you can enter a live API access token from your GoCardless dashboard. The token is stored only in the iOS Keychain on your device and is sent only to GoCardless (api.gocardless.com) to make the requests you ask for. We never see it, and you can remove it at any time in Settings.</p>
+    <h2>Connecting your GoCardless account</h2>
+    <p>You connect GoCardless by signing in on GoCardless's own sign-in page (a GoCardless partner integration). Cardless never sees your GoCardless password. When you approve the connection, GoCardless sends a one-time code to a page on thecaffeinemediacompany.com, which passes it to the app. The app then sends the code to a small token service run by Toby Jones (a Cloudflare Worker), which exchanges it with GoCardless for an access key and returns it straight to your device. The service does not store the access key, your payments or your customer data. It is also used when you unlink an account, to revoke the key.</p>
+    <p>The access key is stored only in the iOS Keychain on your device and is sent only to GoCardless (api.gocardless.com) to make the requests you ask for. You can unlink your account at any time in Settings, which revokes Cardless's access. Older versions of Cardless used a pasted API key; those keys are also stored only in the Keychain.</p>
+    <p>On the free plan, payments, subscriptions and instalments Cardless creates for you carry a Cardless fee, which GoCardless deducts and pays to Toby Jones. See the <a class="inline" href="gocardless-guide.html">GoCardless user guide</a>.</p>
   </div>
 
   <div class="doc-part">
     <h2>Your payment data</h2>
-    <p>Payments, customers, subscriptions and mandates are fetched from GoCardless directly to your device and are shown in the app. They are not sent to us or to anyone else. A small summary (revenue and counts) is shared with the Cardless widgets through an App Group on your device. Links and QR codes you save are stored on your device only. If you do not add a key, the app shows sample data. If you connect more than one GoCardless account, each key is stored in the Keychain in the same way.</p>
+    <p>Payments, customers, subscriptions and mandates are fetched from GoCardless directly to your device and are shown in the app. They are not sent to us or to anyone else. A small summary (revenue and counts) is shared with the Cardless widgets through an App Group on your device. Links and QR codes you save are stored on your device only. If you do not connect an account, the app shows sample data. If you connect more than one GoCardless account, each access key is stored in the Keychain in the same way.</p>
   </div>
 
   <div class="doc-part">
@@ -57,7 +59,7 @@
 
   <div class="doc-part">
     <h2>Anonymous analytics</h2>
-    <p>Cardless sends anonymous usage events to <a class="inline" href="https://aptabase.com/legal/privacy">Aptabase</a>, hosted in the EU. These cover which screens are opened, which features are used and steps in the Premium purchase screen. They never include names, email addresses, payment amounts, customer details or API keys, and they are not linked to your identity or used for tracking.</p>
+    <p>Cardless sends anonymous usage events to <a class="inline" href="https://aptabase.com/legal/privacy">Aptabase</a>, hosted in the EU. These cover which screens are opened, which features are used and steps in the Premium purchase screen. They never include names, email addresses, payment amounts, customer details or access keys, and they are not linked to your identity or used for tracking.</p>
   </div>
 
   <div class="doc-part">
