@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 
 # Public config only. Secrets (PAYPAL_CLIENT_SECRET) are set with `wrangler secret put`.
 [vars]
-PAYPAL_ENV = "sandbox"              # change to "live" when you go live
+PAYPAL_ENV = "live"              # change to "live" when you go live
 PAYPAL_CLIENT_ID = "BAAx4LN335TZAroETN4DlZlR0ZUrNkSPqlGobHMhswXB9xAs5FtcvdQPVCMSXoyIiji_EeR9_RKYiKbQLQ"
 PAYPAL_PLAN_IGROUP = "P-52S52660MG4626156NMOGY3Y"   # from scripts/create-plan.mjs
 SITE_ORIGINS = "https://thecaffeinemediacompany.com"
