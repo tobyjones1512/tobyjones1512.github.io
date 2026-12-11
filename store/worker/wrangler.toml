@@ -6,6 +6,7 @@ compatibility_date = "2025-01-01"
 [vars]
 PAYPAL_ENV = "sandbox"              # change to "live" when you go live
 PAYPAL_CLIENT_ID = "REPLACE_WITH_PAYPAL_CLIENT_ID"
+PAYPAL_PLAN_IGROUP = "REPLACE_WITH_PLAN_ID"   # from scripts/create-plan.mjs
 SITE_ORIGINS = "https://thecaffeinemediacompany.com"
 
 [[d1_databases]]

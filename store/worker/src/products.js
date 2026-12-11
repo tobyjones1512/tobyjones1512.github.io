@@ -5,6 +5,7 @@ export const PRODUCTS = {
     price: '10.00',
     currency: 'GBP',
     interval: 'year',
+    planEnv: 'PAYPAL_PLAN_IGROUP',   // PayPal billing plan id, created with scripts/create-plan.mjs
     file: 'igroup/iGroup.dmg',
     filename: 'iGroup.dmg',
   },

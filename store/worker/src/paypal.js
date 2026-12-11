@@ -1,5 +1,5 @@
-// Thin PayPal REST client (plain fetch, no SDK). Card details never touch this Worker:
-// the browser sends them straight to PayPal's hosted card fields.
+// Thin PayPal REST client (plain fetch, no SDK). Payment details never touch this Worker:
+// buyers pay inside PayPal's own buttons.
 import { HttpError, randomToken } from './util.js';
 
 export function baseUrl(env) {
@@ -50,71 +50,33 @@ export async function pp(env, method, path, body, requestId) {
 
 function declineMessage(issue) {
   if (/INSTRUMENT_DECLINED|CARD_|DECLINED|PAYER_ACTION|3D/i.test(issue)) {
-    return 'Your card was declined. Please check the details or try another card.';
+    return 'Your payment method was declined. Please try another one.';
   }
-  return 'The payment could not be completed. You have not been charged.';
+  return 'The request could not be completed. You have not been charged.';
 }
 
-const card = (extra = {}) => ({
-  attributes: { verification: { method: 'SCA_WHEN_REQUIRED' }, ...extra },
-});
-
-// First purchase: capture and save the card in PayPal's vault so we can bill renewals.
-export function createPurchaseOrder(env, { product, price, currency, ref }) {
-  return pp(env, 'POST', '/v2/checkout/orders', {
-    intent: 'CAPTURE',
-    purchase_units: [{
-      reference_id: ref,
-      custom_id: ref,
-      description: `${product} - 1 year`,
-      amount: { currency_code: currency, value: price },
-    }],
-    payment_source: { card: card({ vault: { store_in_vault: 'ON_SUCCESS' } }) },
-  });
-}
-
-export const capture = (env, orderId) => pp(env, 'POST', `/v2/checkout/orders/${orderId}/capture`, {}, `cap-${orderId}`);
+// Yearly subscription (PayPal bills and retries; we read its status once a day).
+export const getSubscription = (env, id) => pp(env, 'GET', `/v1/billing/subscriptions/${encodeURIComponent(id)}`);
+export const suspendSubscription = (env, id) => pp(env, 'POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/suspend`, { reason: 'Customer stopped renewal' });
+export const activateSubscription = (env, id) => pp(env, 'POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/activate`, { reason: 'Customer resumed renewal' });
 
 // £1 identity check: authorise only, never capture.
 export function createVerifyOrder(env, { value, currency, ref }) {
   return pp(env, 'POST', '/v2/checkout/orders', {
     intent: 'AUTHORIZE',
-    purchase_units: [{ reference_id: ref, description: 'Card check (not charged)', amount: { currency_code: currency, value } }],
-    payment_source: { card: card() },
+    purchase_units: [{ reference_id: ref, description: 'Identity check (not charged)', amount: { currency_code: currency, value } }],
+    application_context: { shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW', brand_name: 'Caffeine Media' },
   });
 }
 
 export const authorize = (env, orderId) => pp(env, 'POST', `/v2/checkout/orders/${orderId}/authorize`, {}, `auth-${orderId}`);
 export const voidAuthorization = (env, authId) => pp(env, 'POST', `/v2/payments/authorizations/${authId}/void`, undefined, `void-${authId}`);
 
-// Merchant-initiated yearly renewal against the vaulted card.
-export function chargeVaulted(env, { vaultId, price, currency, ref, requestId, network }) {
-  const stored = {
-    payment_initiator: 'MERCHANT', payment_type: 'RECURRING', usage: 'SUBSEQUENT',
-  };
-  if (network?.id) stored.previous_network_transaction_reference = { id: network.id, network: network.network };
-  return pp(env, 'POST', '/v2/checkout/orders', {
-    intent: 'CAPTURE',
-    purchase_units: [{ reference_id: ref, custom_id: ref, description: 'Annual renewal', amount: { currency_code: currency, value: price } }],
-    payment_source: { card: { vault_id: vaultId, stored_credential: stored } },
-  }, requestId);
-}
+const join = (n) => (n ? (n.full_name || [n.given_name, n.surname].filter(Boolean).join(' ')) : '');
 
-// Pull the bits we keep out of an order response.
-export function readCard(order) {
-  const c = order?.payment_source?.card || {};
-  const vault = c.attributes?.vault || {};
-  const cap = order?.purchase_units?.[0]?.payments?.captures?.[0];
-  const auth = order?.purchase_units?.[0]?.payments?.authorizations?.[0];
-  return {
-    name: c.name || '',
-    brand: c.brand || null,
-    last4: c.last_digits || null,
-    vaultId: vault.id || null,
-    customerId: vault.customer?.id || null,
-    captureId: cap?.id || null,
-    captureStatus: cap?.status || null,
-    authId: auth?.id || null,
-    network: cap?.network_transaction_reference || null,
-  };
+// The buyer's name as PayPal reports it: the PayPal account holder, or the name given for a guest card payment.
+export function payerName(order) {
+  return join(order?.payer?.name) || join(order?.payment_source?.paypal?.name) || order?.payment_source?.card?.name || '';
 }
+export const subscriberName = (sub) => join(sub?.subscriber?.name);
+export const authorizationId = (order) => order?.purchase_units?.[0]?.payments?.authorizations?.[0]?.id || null;

@@ -1,21 +1,22 @@
 # Caffeine Media store backend
 
-Cloudflare Worker + D1 (SQLite) + R2 (app downloads). Sells Mac apps through PayPal Advanced
-Checkout card fields. The static pages are in `/store/`. Card numbers only ever go to PayPal's
-hosted fields, so this Worker and the site stay out of PCI card-data scope.
+Cloudflare Worker + D1 (SQLite) + R2 (app downloads). Sells Mac apps through PayPal's standard
+buttons and PayPal Subscriptions. The static pages are in `/store/`. Buyers pay inside PayPal (PayPal account
+or guest card), so this Worker and the site never see payment details.
 
 ## What it does
 
 | Flow | How |
 | --- | --- |
-| Buy iGroup (£10/year) | Card fields on `/store/checkout/`. The Worker creates an order (capture, card saved to PayPal's vault), captures it, stores the licence and a 12 character download code (`ABCD-EFGH-JKMN`). |
-| Renewals | A daily cron charges the vaulted card (merchant initiated, `stored_credential` RECURRING). A failed renewal keeps the app working for 7 days while retrying daily, then the licence expires. |
-| Re-download | `/store/redownload/`: enter code or email, card fields, Worker makes a £1 `AUTHORIZE` order, authorises it, **voids it (never captured)**, and compares the cardholder name with the one saved at purchase. Match = single use 10 minute download link. |
+| Buy iGroup (£10/year) | PayPal subscription buttons on `/store/checkout/`. After the buyer approves, the page tells the Worker, which reads the subscription from PayPal, records the licence and a 12 character download code (`ABCD-EFGH-JKMN`). |
+| Renewals | PayPal charges and retries the yearly payment itself. A daily cron reads each subscription: a new payment extends the paid-until date, a failed one keeps the app working for 7 days, then the licence expires. Cancellations made inside PayPal are picked up the same way (within a day). |
+| Re-download | `/store/redownload/`: enter code or email, pay-with-PayPal button, Worker makes a £1 `AUTHORIZE` order, authorises it, **voids it (never captured)**, and compares the buyer's name with the one saved at purchase. Match = single use 10 minute download link. |
 | App activation | The app opens `/store/activate/?app=igroup&session=<random 16-128 chars>`. Same £1 check. Match = a 6 digit code, valid 10 minutes, 5 tries, bound to that session. The app posts it to `/api/activate/redeem` and gets a device token. |
 | Subscription check | `GET /api/status?token=...` returns `{"active": true}` or `{"active": false}`. |
-| Cancel / resume | `/store/manage/` (same £1 check). Cancelling stops renewal; the app works to the end of the paid year. |
+| Cancel / resume | `/store/manage/` (same £1 check). Cancelling pauses the PayPal subscription; the app works to the end of the paid year. |
 
-Name matching ignores case, accents, order, titles (Mr, Dr...), middle names and initials
+The name compared is the PayPal account holder's name (verified by PayPal) or, for a guest card payment,
+the name entered at checkout. Name matching ignores case, accents, order, titles (Mr, Dr...), middle names and initials
 ("J Smith" = "John Smith"), but needs at least two words and every word to line up.
 
 Safeguards: 5 failed checks per licence per 24h locks it, 20 check attempts per IP per hour, activation
@@ -42,17 +43,21 @@ npm install
 npx wrangler login
 npx wrangler d1 create caffeine-store        # copy database_id into wrangler.toml
 npx wrangler r2 bucket create caffeine-downloads
-npx wrangler r2 object put caffeine-downloads/igroup/iGroup.dmg --file ./iGroup.dmg
+npx wrangler r2 object put caffeine-downloads/igroup/iGroup.dmg --file ./iGroup.dmg --remote
 npm run db:init
+# Already ran an older schema.sql? Also run: npx wrangler d1 execute caffeine-store --remote --file=migrations/002_subscriptions.sql
+
+# Create the £10/year PayPal plan (once per environment) and copy the P-... id it prints
+PAYPAL_CLIENT_ID=... PAYPAL_CLIENT_SECRET=... PAYPAL_ENV=sandbox node scripts/create-plan.mjs
+
+# edit wrangler.toml: PAYPAL_CLIENT_ID, PAYPAL_PLAN_IGROUP, PAYPAL_ENV, SITE_ORIGINS
 npx wrangler secret put PAYPAL_CLIENT_SECRET
 npx wrangler secret put RESEND_API_KEY
-# edit wrangler.toml: PAYPAL_CLIENT_ID, PAYPAL_ENV, SITE_ORIGINS (and a custom domain/route)
 npm run deploy
 ```
 
-Then in `/store/config.js` set `enabled: true` and `api` to the Worker URL. That also reveals the
-"Buy direct" button on the iGroup page. In the PayPal dashboard enable **Advanced Credit and Debit
-Card Payments** and **Save payment methods** for the live app.
+Then in `/store/config.js` set `enabled: true` and `api` to the Worker URL. Going live means a live PayPal
+app (client id and secret), a new plan from `create-plan.mjs` with `PAYPAL_ENV=live`, and `PAYPAL_ENV = "live"`.
 
 Add another app by adding an entry in `src/products.js` and a checkout page.
 
@@ -74,15 +79,13 @@ to add), then `wrangler secret put RESEND_API_KEY`. Without the key the Worker j
 ## Things to know before going live
 
 - **Not yet run against real PayPal.** The mock follows PayPal's documented shapes, but sandbox testing is
-  essential, especially: the response fields (`payment_source.card.name`, `last_digits`,
-  `attributes.vault.id`), the merchant initiated renewal body in `src/paypal.js` (`chargeVaulted`), and
-  whether UK cards need 3DS on renewals. PayPal's docs describe two JS SDK generations; the pages use the
-  stable `paypal.CardFields` SDK (client id only).
-- **The name check is a deterrent, not proof.** The cardholder name is typed by the buyer. Card issuers do
-  not verify it, so someone who knows the buyer's full name and has any card could pass it. The £1 authorisation
-  does prove the person has a working card.
-- **PayPal Subscriptions API is not used.** It does not offer hosted card fields, so card-only subscribers
-  could not use it. Instead the card is vaulted and the cron charges it yearly.
+  essential, especially the buyer name fields in the subscription (`subscriber.name`) and authorize
+  (`payer.name`) responses, and `billing_info.last_payment.time`, which drives the paid-until date.
+- **The name check is a deterrent, not proof.** For a PayPal account the name is verified by PayPal. For a guest
+  card payment it is typed by the buyer and card issuers do not verify it. The £1 authorisation does prove the
+  person controls a working PayPal account or card.
+- Subscription changes made inside PayPal (buyer cancels, payment fails) reach the licence at the next daily
+  sync, not instantly. There are no PayPal webhooks.
 - Refunds, and revoking a licence, are manual: refund in PayPal, then
   `npx wrangler d1 execute caffeine-store --remote --command "UPDATE licences SET status='revoked' WHERE email='x@y.com'"`.
 - The terms text on `/store/terms.html` is a starting point, worth a read by someone who knows UK

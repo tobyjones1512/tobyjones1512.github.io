@@ -30,12 +30,11 @@
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Checkout</span></div><div class="win__body">
 <p class="price">£10 <small>per year</small></p>
-<p class="small">Billed today, then every year until you cancel. Pay by credit or debit card. Cancel from the Manage subscription page at any time.</p>
+<p class="small">Billed today, then every year until you cancel. Pay with PayPal or a debit or credit card. Cancel from the Manage subscription page at any time.</p>
 <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
-<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
+<div id="paypal-buttons" aria-label="Pay with PayPal"></div>
 <label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. iGroup renews every year at &pound;10 until I cancel. I want to start immediately and understand I lose my 14-day cancellation right once I download.</span></label>
-<button class="btn btn--ink" id="pay" type="button">Pay &pound;10 and download</button>
-<p class="small">Card details go straight to PayPal's secure form. They never touch this website.</p></div></div>
+<p class="small">You pay securely on PayPal. We never see your card details.</p></div></div>
 </div>
 <div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Thank you</span></div><div class="win__body">
 <p class="msg msg--ok">Payment received. <span id="lic-name"></span> is active until <span id="lic-until"></span>.</p>
@@ -44,7 +43,7 @@
 <p class="small">You need this code (or <span id="lic-email"></span>) to re-download the app later. We have also emailed it to you with your receipt.</p>
 <a class="btn btn--ink" id="dl" href="#">Download for Mac</a>
 <p class="small">The download link works once for 10 minutes. You can always get a new one from <a href="/store/redownload/">Re-download</a>.</p>
-<ol class="steps"><li>Open the app and choose Activate.</li><li>This site will open. Verify with your card (a &pound;1 hold that is never charged).</li><li>Type the 6 digit code it shows into the app.</li></ol></div></div>
+<ol class="steps"><li>Open the app and choose Activate.</li><li>This site will open. Verify with PayPal or your card (a &pound;1 hold that is never charged).</li><li>Type the 6 digit code it shows into the app.</li></ol></div></div>
 </div>
 </div></main>
 <footer class="foot">

@@ -25,15 +25,14 @@
 </header>
 <main id="main" class="desk"><div class="shop">
 <h1>Activate your app</h1>
-<p class="shop__lede">Confirm your card and we will give you a 6 digit code to type into the app.</p>
+<p class="shop__lede">Confirm with PayPal or your card and we will give you a 6 digit code to type into the app.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <p class="msg msg--err" id="nosession" hidden>Open this page from the app by choosing Activate there.</p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify subscription</span></div><div class="win__body">
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
-<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
-<button class="btn btn--ink" id="verify" type="button">Verify card and get code</button>
-<p class="small">We place a &pound;1 hold on your card to check you are the buyer. It is released straight away and you are never charged. The name on the card must match the card you bought with.</p></div></div>
+<div id="paypal-buttons" aria-label="Pay with PayPal"></div>
+<p class="small">We place a &pound;1 hold on your PayPal account or card to check you are the buyer. It is released straight away and you are never charged. The name on the PayPal account or card must match the one you bought with.</p></div></div>
 </div>
 <div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Your code</span></div><div class="win__body">
 <p>Type this code into the app. It works once and expires in 10 minutes.</p>

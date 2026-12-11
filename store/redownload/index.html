@@ -25,14 +25,13 @@
 </header>
 <main id="main" class="desk"><div class="shop">
 <h1>Re-download your app</h1>
-<p class="shop__lede">Enter your download code or the email you bought with, then confirm your card.</p>
+<p class="shop__lede">Enter your download code or the email you bought with, then confirm with PayPal or your card.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Re-download</span></div><div class="win__body">
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
-<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
-<button class="btn btn--ink" id="verify" type="button">Verify card and continue</button>
-<p class="small">To prove it is you we place a &pound;1 hold on your card. It is released straight away and you are never charged. The name on the card must match the card you bought with.</p></div></div>
+<div id="paypal-buttons" aria-label="Pay with PayPal"></div>
+<p class="small">To prove it is you we place a &pound;1 hold on your PayPal account or card. It is released straight away and you are never charged. The name on the PayPal account or card must match the one you bought with.</p></div></div>
 </div>
 <div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Verified</span></div><div class="win__body">
 <p class="msg msg--ok">Thanks, you are verified.</p>

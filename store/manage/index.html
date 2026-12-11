@@ -25,14 +25,13 @@
 </header>
 <main id="main" class="desk"><div class="shop">
 <h1>Manage your subscription</h1>
-<p class="shop__lede">Confirm your card to cancel or resume your yearly renewal.</p>
+<p class="shop__lede">Confirm with PayPal or your card to cancel or resume your yearly renewal.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify</span></div><div class="win__body">
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
-<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
-<button class="btn btn--ink" id="verify" type="button">Verify card and continue</button>
-<p class="small">A &pound;1 hold is placed on your card and released straight away. You are never charged.</p></div></div>
+<div id="paypal-buttons" aria-label="Pay with PayPal"></div>
+<p class="small">A &pound;1 hold is placed on your PayPal account or card and released straight away. You are never charged.</p></div></div>
 </div>
 <div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Your subscription</span></div><div class="win__body">
 <p><strong id="m-name"></strong></p>
