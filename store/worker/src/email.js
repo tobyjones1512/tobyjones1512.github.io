@@ -26,7 +26,7 @@ const p = (text, html) => ({ text, html: html ?? esc(text) });
 export function sendReceipt(env, l, kind) {
   const prod = PRODUCTS[l.product];
   const lines = [p(`Thank you for ${kind === 'renewal' ? 'renewing' : 'buying'} ${prod.name}.`),
-    p(`Paid: £${prod.price} (card ending ${l.card_last4 || '----'}). Active until ${date(l.current_period_end)}.`)];
+    p(`Paid: £${prod.price} through PayPal. Active until ${date(l.current_period_end)}.`)];
   if (kind !== 'renewal') {
     lines.push(p(`Your download code: ${l.download_code}`, `Your download code: <strong style="font-family:monospace;font-size:18px">${esc(l.download_code)}</strong>`));
     lines.push(p(`Keep it safe. You need it (or this email address) to re-download the app: ${site(env)}/store/redownload/`));
@@ -39,8 +39,8 @@ export function sendReminder(env, l) {
   const prod = PRODUCTS[l.product];
   return send(env, l.email, `Your ${prod.name} subscription renews on ${date(l.current_period_end)}`, [
     p(`Your ${prod.name} subscription renews on ${date(l.current_period_end)}.`),
-    p(`We will charge £${prod.price} to your card ending ${l.card_last4 || '----'}. You do not need to do anything.`),
-    p(`To cancel before then, visit ${site(env)}/store/manage/ (you will be asked to confirm your card with a £1 hold that is never charged).`),
+    p(`PayPal will charge £${prod.price} to your payment method. You do not need to do anything.`),
+    p(`To cancel before then, visit ${site(env)}/store/manage/ (you will be asked to confirm with a £1 hold that is never charged).`),
   ], `reminder-${l.id}-${l.current_period_end}`);
 }
 
@@ -49,8 +49,8 @@ export function sendFailed(env, l, expired) {
   const lines = expired
     ? [p(`We could not take the £${prod.price} renewal for ${prod.name}, so your subscription has ended.`),
        p(`To carry on, buy again at ${site(env)}/store/checkout/?product=${l.product}`)]
-    : [p(`We could not take the £${prod.price} renewal for ${prod.name} from your card ending ${l.card_last4 || '----'}.`),
-       p('The app keeps working for 7 days while we try again. If your card has changed, buy again after it ends, or contact support.')];
+    : [p(`We could not take the £${prod.price} renewal for ${prod.name} through PayPal.`),
+       p('The app keeps working for 7 days while we try again. Please check your payment method in your PayPal account, or contact support.')];
   return send(env, l.email, expired ? `Your ${prod.name} subscription has ended` : `Payment problem with your ${prod.name} renewal`, lines,
     `failed-${l.id}-${l.current_period_end}-${expired ? 'end' : 'first'}`);
 }

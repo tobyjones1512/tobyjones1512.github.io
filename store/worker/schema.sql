@@ -17,10 +17,13 @@ CREATE TABLE IF NOT EXISTS licences (
   renewal_attempts INTEGER NOT NULL DEFAULT 0,
   next_renewal_try INTEGER,
   reminder_sent_for INTEGER,                  -- period end the reminder email was sent for
-  initial_order_id TEXT UNIQUE,
+  initial_order_id TEXT UNIQUE,               -- legacy, unused
+  subscription_id TEXT,                       -- PayPal subscription (I-...)
+  last_synced INTEGER,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS licences_subscription ON licences(subscription_id);
 CREATE INDEX IF NOT EXISTS licences_email ON licences(email, product);
 CREATE INDEX IF NOT EXISTS licences_renew ON licences(status, current_period_end);
 

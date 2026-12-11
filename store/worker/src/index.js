@@ -25,7 +25,7 @@ export default {
     }
   },
   async scheduled(_event, env, ctx) {
-    ctx.waitUntil(runRenewals(env));
+    ctx.waitUntil(runSync(env));
   },
 };
 
@@ -52,7 +52,7 @@ async function route(req, env) {
   const m = req.method;
   if (m === 'GET' && path === '/health') return json({ ok: true });
   if (m === 'GET' && path === '/config') return config(env);
-  if (m === 'POST' && path === '/purchase/create') return purchaseCreate(req, env);
+  if (m === 'POST' && path === '/purchase/check') return purchaseCheck(req, env);
   if (m === 'POST' && path === '/purchase/capture') return purchaseCapture(req, env);
   if (m === 'POST' && path === '/verify/start') return verifyStart(req, env);
   if (m === 'POST' && path === '/verify/complete') return verifyComplete(req, env);
@@ -105,7 +105,6 @@ function publicLicence(l) {
     status: l.status,
     activeUntil: l.current_period_end,
     renews: !l.cancel_at_period_end && isActive(l),
-    cardLast4: l.card_last4,
   };
 }
 
@@ -117,70 +116,62 @@ function config(env) {
     paypalClientId: env.PAYPAL_CLIENT_ID,
     verifyAmount: VERIFY_AMOUNT,
     products: Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, {
-      name: p.name, price: p.price, currency: p.currency, interval: p.interval,
+      name: p.name, price: p.price, currency: p.currency, interval: p.interval, planId: env[p.planEnv] || null,
     }])),
   });
 }
 
-async function purchaseCreate(req, env) {
-  const b = await body(req);
+function purchaseInput(b, env) {
   const product = PRODUCTS[b.product];
   const email = String(b.email || '').trim().toLowerCase();
   if (!product) throw new HttpError(400, 'Unknown product');
   if (!EMAIL_RE.test(email)) throw new HttpError(400, 'Please enter a valid email address');
   if (b.terms !== true) throw new HttpError(400, 'Please accept the terms to continue');
+  const planId = env[product.planEnv];
+  if (!planId) throw new HttpError(503, 'This product is not on sale yet.');
+  return { product, email, planId };
+}
 
+// Called before the PayPal button opens, so a duplicate purchase is stopped early.
+async function purchaseCheck(req, env) {
+  const b = await body(req);
+  const { product, email } = purchaseInput(b, env);
   const existing = await first(env.DB, "SELECT * FROM licences WHERE email = ? AND product = ? AND status IN ('active','past_due')", email, b.product);
   if (existing && isActive(existing)) {
     throw new HttpError(409, `This email already has an active ${product.name} subscription. Use "Re-download" instead.`);
   }
-
-  const order = await paypal.createPurchaseOrder(env, { product: product.name, price: product.price, currency: product.currency, ref: b.product });
-  await env.DB.prepare('INSERT INTO pending_orders (order_id, kind, product, email, created_at) VALUES (?,?,?,?,?)')
-    .bind(order.id, 'purchase', b.product, email, Date.now()).run();
-  return json({ id: order.id });
+  return json({ ok: true });
 }
 
+// Called after the buyer approves the subscription inside PayPal.
 async function purchaseCapture(req, env) {
-  const { orderId } = await body(req);
-  const pending = await first(env.DB, "SELECT * FROM pending_orders WHERE order_id = ? AND kind = 'purchase'", String(orderId || ''));
-  if (!pending || Date.now() - pending.created_at > 2 * 60 * MIN) throw new HttpError(404, 'This order has expired. Please start again.');
-  const product = PRODUCTS[pending.product];
+  const b = await body(req);
+  const { product, email, planId } = purchaseInput(b, env);
+  const subId = String(b.subscriptionId || '');
+  if (!/^[A-Za-z0-9_-]{5,64}$/.test(subId)) throw new HttpError(400, 'Invalid request');
 
-  const claimed = await env.DB.prepare('UPDATE pending_orders SET used = 1 WHERE order_id = ? AND used = 0').bind(orderId).run();
-  if (!claimed.meta.changes) {
-    const l = await first(env.DB, 'SELECT * FROM licences WHERE initial_order_id = ?', orderId);
-    if (!l) throw new HttpError(409, 'This order is already being processed. Please wait a moment.');
-    return json(await purchaseResult(env, l));
-  }
+  let l = await first(env.DB, 'SELECT * FROM licences WHERE subscription_id = ?', subId);
+  if (l) return json(await purchaseResult(env, l)); // already recorded (page reload or retry)
 
-  let order;
-  try {
-    order = await paypal.capture(env, orderId);
-  } catch (e) {
-    await env.DB.prepare('UPDATE pending_orders SET used = 0 WHERE order_id = ?').bind(orderId).run();
-    throw e;
-  }
-  const c = paypal.readCard(order);
-  if (order.status !== 'COMPLETED' || c.captureStatus !== 'COMPLETED') {
-    await env.DB.prepare('UPDATE pending_orders SET used = 0 WHERE order_id = ?').bind(orderId).run();
-    throw new HttpError(402, 'The payment was not completed. You have not been charged.');
-  }
-  if (!c.name) console.error('Capture response had no cardholder name', orderId);
-  if (!c.vaultId) console.error('Capture response had no vault id: renewals will fail', orderId);
+  const sub = await paypal.getSubscription(env, subId);
+  if (sub.plan_id !== planId) throw new HttpError(400, 'This subscription is not for this product.');
+  if (!['ACTIVE', 'APPROVED'].includes(sub.status)) throw new HttpError(402, 'The subscription was not completed. You have not been charged.');
+  const name = paypal.subscriberName(sub);
+  if (!name) throw new HttpError(502, 'PayPal did not share your name, so we cannot set up your licence. Please contact support.');
 
   const now = Date.now();
+  const paid = sub.billing_info?.last_payment?.time ? Date.parse(sub.billing_info.last_payment.time) : now;
   const id = crypto.randomUUID();
-  await env.DB.batch([
-    env.DB.prepare(`INSERT INTO licences (id, product, email, download_code, cardholder_name, card_brand, card_last4, vault_id,
-        paypal_customer_id, network_txn_id, network, status, current_period_end, initial_order_id, created_at, updated_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,'active',?,?,?,?)`)
-      .bind(id, pending.product, pending.email, newDownloadCode(), c.name, c.brand, c.last4, c.vaultId,
-        c.customerId, c.network?.id || null, c.network?.network || null, addYear(now), orderId, now, now),
-    env.DB.prepare('INSERT INTO payments (licence_id, kind, order_id, capture_id, amount, currency, status, created_at) VALUES (?,?,?,?,?,?,?,?)')
-      .bind(id, 'initial', orderId, c.captureId, product.price, product.currency, 'COMPLETED', now),
-  ]);
-  const l = await first(env.DB, 'SELECT * FROM licences WHERE id = ?', id);
+  try {
+    await env.DB.prepare(`INSERT INTO licences (id, product, email, download_code, cardholder_name, subscription_id, status,
+        current_period_end, last_synced, created_at, updated_at) VALUES (?,?,?,?,?,?,'active',?,?,?,?)`)
+      .bind(id, b.product, email, newDownloadCode(), name, subId, addYear(paid), now, now, now).run();
+  } catch (e) {
+    l = await first(env.DB, 'SELECT * FROM licences WHERE subscription_id = ?', subId); // lost a race with a retry
+    if (!l) throw e;
+    return json(await purchaseResult(env, l));
+  }
+  l = await first(env.DB, 'SELECT * FROM licences WHERE id = ?', id);
   await mail.sendReceipt(env, l, 'initial');
   return json(await purchaseResult(env, l));
 }
@@ -236,14 +227,14 @@ async function verifyComplete(req, env) {
 
   let order;
   try { order = await paypal.authorize(env, orderId); } catch (e) { return fail(e.status || 502, e.message); }
-  const c = paypal.readCard(order);
-  if (c.authId) {
+  const authId = paypal.authorizationId(order);
+  if (authId) {
     // The £1 hold is released straight away. It is never captured.
-    try { await paypal.voidAuthorization(env, c.authId); } catch (e) { console.error('void failed', c.authId, e.paypalIssue || e.message); }
+    try { await paypal.voidAuthorization(env, authId); } catch (e) { console.error('void failed', authId, e.paypalIssue || e.message); }
   }
-  if (!c.authId) return fail(402, 'Your card could not be verified. Please try another card.');
-  if (!namesMatch(c.name, l.cardholder_name)) {
-    return fail(403, 'The name on this card does not match the card used for the original purchase.');
+  if (!authId) return fail(402, 'We could not verify your payment method. Please try another one.');
+  if (!namesMatch(paypal.payerName(order), l.cardholder_name)) {
+    return fail(403, 'The name on this PayPal account or card does not match the one used for the original purchase.');
   }
   await env.DB.prepare("INSERT INTO verifications (licence_id, ip, outcome, created_at) VALUES (?,?,'ok',?)").bind(l.id, ip(req), Date.now()).run();
 
@@ -335,20 +326,27 @@ async function manageInfo(url, env) {
 async function manageSet(req, env, value) {
   const l = await manageLicence(env, (await body(req)).g);
   if (!isActive(l)) throw new HttpError(409, 'This subscription has already ended.');
+  if (l.subscription_id) {
+    // Pausing stops PayPal charging; activating starts it again. The year already paid for keeps working.
+    try { await (value ? paypal.suspendSubscription : paypal.activateSubscription)(env, l.subscription_id); }
+    catch (e) { if (!/STATUS_INVALID|SUBSCRIPTION_STATUS/i.test(e.paypalIssue || '')) throw e; }
+  }
   await env.DB.prepare('UPDATE licences SET cancel_at_period_end = ?, updated_at = ? WHERE id = ?').bind(value, Date.now(), l.id).run();
   await mail.sendCancelled(env, l, !value);
   return json({ licence: { ...publicLicence({ ...l, cancel_at_period_end: value }), cancelAtPeriodEnd: !!value } });
 }
 
-// ---------- renewals (cron) ----------
+// ---------- daily sync with PayPal (cron) ----------
+// PayPal bills and retries the yearly payment. Once a day we read each subscription,
+// extend the paid-until date after a successful payment, and expire anything that has lapsed.
 
-export async function runRenewals(env) {
+export async function runSync(env) {
   const now = Date.now();
-  await env.DB.prepare("UPDATE licences SET status = 'expired', updated_at = ? WHERE status IN ('active','past_due') AND cancel_at_period_end = 1 AND current_period_end <= ?").bind(now, now).run();
-  const due = await env.DB.prepare(`SELECT * FROM licences WHERE status IN ('active','past_due') AND cancel_at_period_end = 0
-      AND current_period_end <= ? AND (next_renewal_try IS NULL OR next_renewal_try <= ?) LIMIT 100`).bind(now, now).all();
+  const rows = await env.DB.prepare("SELECT * FROM licences WHERE subscription_id IS NOT NULL AND status IN ('active','past_due') LIMIT 200").all();
   const results = [];
-  for (const l of due.results) results.push(await renew(env, l, now));
+  for (const l of rows.results) results.push(await syncOne(env, l, now));
+
+  await env.DB.prepare("UPDATE licences SET status = 'expired', updated_at = ? WHERE status IN ('active','past_due') AND cancel_at_period_end = 1 AND current_period_end <= ?").bind(now, now).run();
 
   // Reminder email 14 days before a renewal, once per period.
   const soon = await env.DB.prepare(`SELECT * FROM licences WHERE status = 'active' AND cancel_at_period_end = 0
@@ -360,36 +358,24 @@ export async function runRenewals(env) {
   return results;
 }
 
-async function renew(env, l, now) {
-  const product = PRODUCTS[l.product];
-  let ok = false, order = null, reason = null;
-  try {
-    if (!l.vault_id) throw new Error('no vaulted card');
-    order = await paypal.chargeVaulted(env, {
-      vaultId: l.vault_id, price: product.price, currency: product.currency, ref: l.product,
-      requestId: `renew-${l.id}-${l.current_period_end}-${l.renewal_attempts}`,
-      network: l.network_txn_id ? { id: l.network_txn_id, network: l.network } : null,
-    });
-    if (order.status === 'APPROVED') order = await paypal.capture(env, order.id);
-    ok = order.status === 'COMPLETED';
-  } catch (e) { reason = e.paypalIssue || e.message; }
+async function syncOne(env, l, now) {
+  let sub;
+  try { sub = await paypal.getSubscription(env, l.subscription_id); }
+  catch (e) { console.error('sync failed', l.id, e.paypalIssue || e.message); return { id: l.id, error: true }; }
 
-  if (ok) {
-    const c = paypal.readCard(order);
-    let end = addYear(l.current_period_end);
-    if (end <= now) end = addYear(now);
-    await env.DB.batch([
-      env.DB.prepare("UPDATE licences SET status='active', current_period_end=?, renewal_attempts=0, next_renewal_try=NULL, updated_at=? WHERE id=?").bind(end, now, l.id),
-      env.DB.prepare('INSERT INTO payments (licence_id, kind, order_id, capture_id, amount, currency, status, created_at) VALUES (?,?,?,?,?,?,?,?)')
-        .bind(l.id, 'renewal', order.id, c.captureId, product.price, product.currency, 'COMPLETED', now),
-    ]);
-    await mail.sendReceipt(env, { ...l, current_period_end: end }, 'renewal');
-    return { id: l.id, renewed: true };
-  }
-  const expired = now > l.current_period_end + GRACE_DAYS * DAY;
-  await env.DB.prepare('UPDATE licences SET status=?, renewal_attempts=renewal_attempts+1, next_renewal_try=?, updated_at=? WHERE id=?')
-    .bind(expired ? 'expired' : 'past_due', now + DAY, now, l.id).run();
-  console.error('renewal failed', l.id, reason);
-  if (expired || l.renewal_attempts === 0) await mail.sendFailed(env, l, expired);
-  return { id: l.id, renewed: false, reason };
+  const paid = sub.billing_info?.last_payment?.time ? Date.parse(sub.billing_info.last_payment.time) : null;
+  const end = paid ? Math.max(l.current_period_end, addYear(paid)) : l.current_period_end;
+  const live = sub.status === 'ACTIVE';           // SUSPENDED, CANCELLED and EXPIRED all mean "will not renew"
+  let status = l.status;
+  if (live) status = now > end ? 'past_due' : 'active';
+  if (status === 'past_due' && now > end + GRACE_DAYS * DAY) status = 'expired';
+
+  await env.DB.prepare('UPDATE licences SET status = ?, current_period_end = ?, cancel_at_period_end = ?, last_synced = ?, updated_at = ? WHERE id = ?')
+    .bind(status, end, live ? 0 : 1, now, now, l.id).run();
+
+  const fresh = { ...l, status, current_period_end: end };
+  if (end > l.current_period_end + 30 * DAY) await mail.sendReceipt(env, fresh, 'renewal');
+  else if (status === 'expired') await mail.sendFailed(env, fresh, true);
+  else if (status === 'past_due' && l.status === 'active') await mail.sendFailed(env, fresh, false);
+  return { id: l.id, status, end };
 }

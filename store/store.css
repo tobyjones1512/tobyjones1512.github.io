@@ -19,12 +19,13 @@
 .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: #000; flex: none; }
 .shop .btn { justify-self: start; cursor: pointer; }
 .shop .btn[disabled] { opacity: .55; cursor: wait; }
-.msg { padding: 12px 14px; border: 2px solid #000; font-weight: 600; }
+.msg { color: #000; padding: 12px 14px; border: 2px solid #000; font-weight: 600; }
 .msg--err { background: #FFD9D4; }
 .msg--ok { background: var(--tab); }
 .bigcode { font: 800 clamp(2rem, 8vw, 3rem)/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; padding: 16px; background: var(--tab); border: 2px solid #000; text-align: center; user-select: all; }
 .bigcode--six { letter-spacing: .3em; }
 .steps { padding-left: 1.2rem; display: grid; gap: 6px; }
-.shop a { color: inherit; }
+.shop a:not(.btn) { color: inherit; }
+.shop .btn--ink:hover { color: #000; }
 [hidden] { display: none !important; }
 @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
