@@ -1,5 +1,6 @@
 import { PRODUCTS, GRACE_DAYS, MAX_DEVICES, VERIFY_AMOUNT } from './products.js';
 import * as paypal from './paypal.js';
+import * as mail from './email.js';
 import {
   HttpError, json, sha256Hex, randomToken, newDownloadCode, normaliseDownloadCode,
   sixDigitCode, addYear, namesMatch, EMAIL_RE,
@@ -180,6 +181,7 @@ async function purchaseCapture(req, env) {
       .bind(id, 'initial', orderId, c.captureId, product.price, product.currency, 'COMPLETED', now),
   ]);
   const l = await first(env.DB, 'SELECT * FROM licences WHERE id = ?', id);
+  await mail.sendReceipt(env, l, 'initial');
   return json(await purchaseResult(env, l));
 }
 
@@ -334,6 +336,7 @@ async function manageSet(req, env, value) {
   const l = await manageLicence(env, (await body(req)).g);
   if (!isActive(l)) throw new HttpError(409, 'This subscription has already ended.');
   await env.DB.prepare('UPDATE licences SET cancel_at_period_end = ?, updated_at = ? WHERE id = ?').bind(value, Date.now(), l.id).run();
+  await mail.sendCancelled(env, l, !value);
   return json({ licence: { ...publicLicence({ ...l, cancel_at_period_end: value }), cancelAtPeriodEnd: !!value } });
 }
 
@@ -346,6 +349,14 @@ export async function runRenewals(env) {
       AND current_period_end <= ? AND (next_renewal_try IS NULL OR next_renewal_try <= ?) LIMIT 100`).bind(now, now).all();
   const results = [];
   for (const l of due.results) results.push(await renew(env, l, now));
+
+  // Reminder email 14 days before a renewal, once per period.
+  const soon = await env.DB.prepare(`SELECT * FROM licences WHERE status = 'active' AND cancel_at_period_end = 0
+      AND current_period_end > ? AND current_period_end <= ? AND (reminder_sent_for IS NULL OR reminder_sent_for != current_period_end) LIMIT 100`)
+    .bind(now, now + 14 * DAY).all();
+  for (const l of soon.results) {
+    if (await mail.sendReminder(env, l)) await env.DB.prepare('UPDATE licences SET reminder_sent_for = ? WHERE id = ?').bind(l.current_period_end, l.id).run();
+  }
   return results;
 }
 
@@ -372,11 +383,13 @@ async function renew(env, l, now) {
       env.DB.prepare('INSERT INTO payments (licence_id, kind, order_id, capture_id, amount, currency, status, created_at) VALUES (?,?,?,?,?,?,?,?)')
         .bind(l.id, 'renewal', order.id, c.captureId, product.price, product.currency, 'COMPLETED', now),
     ]);
+    await mail.sendReceipt(env, { ...l, current_period_end: end }, 'renewal');
     return { id: l.id, renewed: true };
   }
   const expired = now > l.current_period_end + GRACE_DAYS * DAY;
   await env.DB.prepare('UPDATE licences SET status=?, renewal_attempts=renewal_attempts+1, next_renewal_try=?, updated_at=? WHERE id=?')
     .bind(expired ? 'expired' : 'past_due', now + DAY, now, l.id).run();
   console.error('renewal failed', l.id, reason);
+  if (expired || l.renewal_attempts === 0) await mail.sendFailed(env, l, expired);
   return { id: l.id, renewed: false, reason };
 }

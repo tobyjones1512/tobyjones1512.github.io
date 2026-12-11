@@ -45,6 +45,7 @@ npx wrangler r2 bucket create caffeine-downloads
 npx wrangler r2 object put caffeine-downloads/igroup/iGroup.dmg --file ./iGroup.dmg
 npm run db:init
 npx wrangler secret put PAYPAL_CLIENT_SECRET
+npx wrangler secret put RESEND_API_KEY
 # edit wrangler.toml: PAYPAL_CLIENT_ID, PAYPAL_ENV, SITE_ORIGINS (and a custom domain/route)
 npm run deploy
 ```
@@ -62,6 +63,14 @@ Add another app by adding an entry in `src/products.js` and a checkout page.
   purchase, vaulting, re-download, name mismatch, void of the £1 hold, activation codes, status, cancel,
   lockout, renewal, failed renewal, grace period and expiry.
 
+## Emails (Resend)
+
+Sent from `Caffeine Media <noreply@thecaffeinemediacompany.com>` through Resend: purchase receipt (with the
+download code), renewal receipt, a reminder 14 days before each renewal, failed-renewal and
+subscription-ended notices, and cancel/resume confirmations. Emails are best effort and never block a payment.
+Before they will send, add and verify `thecaffeinemediacompany.com` in Resend (it gives you SPF/DKIM DNS records
+to add), then `wrangler secret put RESEND_API_KEY`. Without the key the Worker just logs and skips them.
+
 ## Things to know before going live
 
 - **Not yet run against real PayPal.** The mock follows PayPal's documented shapes, but sandbox testing is
@@ -73,9 +82,7 @@ Add another app by adding an entry in `src/products.js` and a checkout page.
   not verify it, so someone who knows the buyer's full name and has any card could pass it. The £1 authorisation
   does prove the person has a working card.
 - **PayPal Subscriptions API is not used.** It does not offer hosted card fields, so card-only subscribers
-  could not use it. Instead the card is vaulted and the cron charges it yearly. Renewal reminder emails are
-  not sent yet (no email service is connected), which UK/EU card rules and good practice expect.
-- Buyers get no confirmation email. They are shown the download code on screen and told to save it.
+  could not use it. Instead the card is vaulted and the cron charges it yearly.
 - Refunds, and revoking a licence, are manual: refund in PayPal, then
   `npx wrangler d1 execute caffeine-store --remote --command "UPDATE licences SET status='revoked' WHERE email='x@y.com'"`.
 - The terms text on `/store/terms.html` is a starting point, worth a read by someone who knows UK

@@ -11,6 +11,7 @@ export function startMock(port) {
     req.on('end', () => {
       const body = raw && req.headers['content-type']?.includes('json') ? JSON.parse(raw) : {};
       const url = req.url;
+      if (url === '/emails') { mock.emails.push(body); return send(res, 200, { id: 'em' }); }
       if (url === '/v1/oauth2/token') return send(res, 200, { access_token: 'tok', expires_in: 32000 });
       if (url === '/v2/checkout/orders' && req.method === 'POST') {
         const id = `ORDER${++n}`;
@@ -43,6 +44,6 @@ export function startMock(port) {
       : { captures: [{ id: `CAP${o.id}`, status: 'COMPLETED', network_transaction_reference: { id: 'NTR123', network: 'VISA' } }] };
     return { id: o.id, status: o.status, payment_source: { card }, purchase_units: [{ payments }] };
   };
-  const mock = { voids: 0, failRenewals: false, orders, close: () => srv.close(), listen: () => new Promise((r) => srv.listen(port, '127.0.0.1', r)) };
+  const mock = { emails: [], voids: 0, failRenewals: false, orders, close: () => srv.close(), listen: () => new Promise((r) => srv.listen(port, '127.0.0.1', r)) };
   return mock;
 }

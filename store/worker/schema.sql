@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS licences (
   cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
   renewal_attempts INTEGER NOT NULL DEFAULT 0,
   next_renewal_try INTEGER,
+  reminder_sent_for INTEGER,                  -- period end the reminder email was sent for
   initial_order_id TEXT UNIQUE,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL

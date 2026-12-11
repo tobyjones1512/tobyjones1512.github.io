@@ -14,7 +14,7 @@ const sql = (q) => JSON.parse(sh(`npx wrangler d1 execute caffeine-store --local
 
 const mock = startMock(P); await mock.listen();
 const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(W), '--persist-to', STATE, '--test-scheduled',
-  '--var', `PAYPAL_BASE:http://127.0.0.1:${P}`, '--var', 'PAYPAL_CLIENT_SECRET:secret'], { stdio: 'pipe', detached: true });
+  '--var', `PAYPAL_BASE:http://127.0.0.1:${P}`, '--var', 'PAYPAL_CLIENT_SECRET:secret', '--var', `RESEND_BASE:http://127.0.0.1:${P}`, '--var', 'RESEND_API_KEY:re_test'], { stdio: 'pipe', detached: true });
 await new Promise((res, rej) => { dev.stdout.on('data', (d) => /Ready on/.test(d) && res()); setTimeout(() => rej(new Error('wrangler did not start')), 60000); });
 
 const call = async (m, p, b) => { const r = await fetch(API + p, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); return { status: r.status, body: r.headers.get('content-type')?.includes('json') ? await r.json() : await r.text() }; };
@@ -35,6 +35,8 @@ try {
   await attach(c.id, { name: 'Jane Doe', last: '1111', brand: 'VISA' });
   const bought = (await call('POST', '/purchase/capture', { orderId: c.id })).body;
   const code = bought.licence.downloadCode;
+  const rcpt = mock.emails.find((e) => /receipt/.test(e.subject));
+  assert.deepEqual(rcpt.to, ['jane@example.com']); assert.match(rcpt.from, /noreply@thecaffeinemediacompany\.com/); assert.ok(rcpt.text.includes(code));
   assert.match(code, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   assert.equal(bought.licence.active, true);
   assert.equal((await call('POST', '/purchase/capture', { orderId: c.id })).body.licence.downloadCode, code); // idempotent
@@ -82,6 +84,7 @@ try {
   assert.equal((await call('GET', `/manage/info?g=${man}`)).body.licence.renews, true);
   assert.equal((await call('POST', '/manage/cancel', { g: man })).body.licence.cancelAtPeriodEnd, true);
   assert.equal((await call('POST', '/manage/resume', { g: man })).body.licence.cancelAtPeriodEnd, false);
+  assert.ok(mock.emails.some((e) => /cancelled/.test(e.subject)));
 
   // lockout after 5 failures (1 so far)
   for (let i = 0; i < 4; i++) await verify(code, 'download', 'Wrong Person');
@@ -99,16 +102,25 @@ try {
   const rorder = [...mock.orders.values()].find((o) => o.card?.vault_id);
   assert.equal(rorder.log.payment_source.card.stored_credential.payment_initiator, 'MERCHANT');
 
+  assert.equal(mock.emails.filter((e) => /receipt/.test(e.subject)).length, 2); // initial + renewal
+  // reminder 14 days ahead, only once
+  sql(`UPDATE licences SET current_period_end = ${Date.now() + 5 * 86400000}, reminder_sent_for = NULL`);
+  const cron = () => fetch(`http://127.0.0.1:${W}/__scheduled?cron=0+6+*+*+*`).then(() => new Promise((r) => setTimeout(r, 1500)));
+  await cron(); await cron();
+  assert.equal(mock.emails.filter((e) => /renews on/.test(e.subject)).length, 1);
+
   mock.failRenewals = true;
   sql(`UPDATE licences SET current_period_end = ${past}`);
   await fetch(`http://127.0.0.1:${W}/__scheduled?cron=0+6+*+*+*`);
   await new Promise((r) => setTimeout(r, 1500));
   assert.equal(sql('SELECT status FROM licences')[0].status, 'past_due');
+  assert.ok(mock.emails.some((e) => /Payment problem/.test(e.subject)));
   assert.equal((await call('GET', `/status?token=${red.token}`)).body.active, true); // grace period
   sql(`UPDATE licences SET current_period_end = ${Date.now() - 9 * 86400000}, next_renewal_try = NULL`);
   await fetch(`http://127.0.0.1:${W}/__scheduled?cron=0+6+*+*+*`);
   await new Promise((r) => setTimeout(r, 1500));
   assert.equal(sql('SELECT status FROM licences')[0].status, 'expired');
+  assert.ok(mock.emails.some((e) => /has ended/.test(e.subject)));
   assert.equal((await call('GET', `/status?token=${red.token}`)).body.active, false);
 
   ok = true; console.log('E2E PASSED');
