@@ -1,0 +1,22 @@
+name = "caffeine-store"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Public config only. Secrets (PAYPAL_CLIENT_SECRET) are set with `wrangler secret put`.
+[vars]
+PAYPAL_ENV = "sandbox"              # change to "live" when you go live
+PAYPAL_CLIENT_ID = "REPLACE_WITH_PAYPAL_CLIENT_ID"
+SITE_ORIGINS = "https://thecaffeinemediacompany.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "caffeine-store"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "caffeine-downloads"
+
+# Daily renewals at 06:00 UTC
+[triggers]
+crons = ["0 6 * * *"]
