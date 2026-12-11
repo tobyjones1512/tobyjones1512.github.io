@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manage subscription - Caffeine Media Store</title>
+<meta name="description" content="Cancel or resume your subscription.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2D5B88">
+<link rel="icon" href="/igroup/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/igroup/assets/igroup.css?v=2">
+<link rel="stylesheet" href="/store/store.css?v=1">
+</head>
+<body class="app igroup" data-page="manage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
+  <a class="nav__back" href="/apps/index.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to Apps &amp; Games</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/store/redownload/">Re-download</a>
+    <a href="/store/manage/">Manage subscription</a>
+    <a href="/store/terms.html">Terms</a>
+  </nav>
+</header>
+<main id="main" class="desk"><div class="shop">
+<h1>Manage your subscription</h1>
+<p class="shop__lede">Confirm your card to cancel or resume your yearly renewal.</p>
+<p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
+<p class="msg msg--err" id="error" role="alert" hidden></p>
+<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify</span></div><div class="win__body">
+<div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
+<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
+<button class="btn btn--ink" id="verify" type="button">Verify card and continue</button>
+<p class="small">A &pound;1 hold is placed on your card and released straight away. You are never charged.</p></div></div>
+</div>
+<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Your subscription</span></div><div class="win__body">
+<p><strong id="m-name"></strong></p>
+<p id="m-state"></p>
+<button class="btn btn--ink" id="m-cancel" type="button" hidden>Cancel renewal</button>
+<button class="btn btn--ink" id="m-resume" type="button" hidden>Keep renewing</button>
+<p class="small">Cancelling stops future charges. The app keeps working until the end of the period you have paid for.</p></div></div>
+</div>
+</div></main>
+<footer class="foot">
+  <div class="foot__links wrap"><a href="/igroup/support.html">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
+  <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
+</footer>
+<script src="/store/config.js"></script>
+<script src="/store/store.js" defer></script>
+<script src="/assets/cookie-consent.js" defer></script>
+</body>
+</html>

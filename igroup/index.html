@@ -168,7 +168,10 @@
       <div class="get__btns">
         <setapp-badge appId=2188 vendorId=1706 theme=dark></setapp-badge>
         <script type="text/javascript" src="https://developer.setapp.com/setapp-badge/index.js" async></script>
+        <a class="btn btn--ink" id="buy-igroup" href="/store/checkout/?product=igroup" hidden>Buy direct - &pound;10 / year</a>
       </div>
+      <script src="/store/config.js"></script>
+      <script>if (window.STORE_CONFIG && STORE_CONFIG.enabled) document.getElementById('buy-igroup').hidden = false;</script>
       <p class="get__req">For macOS 14 Sonoma or later.</p>
     </div>
   </div>

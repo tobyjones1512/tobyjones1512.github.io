@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy iGroup - Caffeine Media Store</title>
+<meta name="description" content="Buy iGroup for Mac. £10 a year.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2D5B88">
+<link rel="icon" href="/igroup/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/igroup/assets/igroup.css?v=2">
+<link rel="stylesheet" href="/store/store.css?v=1">
+</head>
+<body class="app igroup" data-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
+  <a class="nav__back" href="/apps/index.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to Apps &amp; Games</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/store/redownload/">Re-download</a>
+    <a href="/store/manage/">Manage subscription</a>
+    <a href="/store/terms.html">Terms</a>
+  </nav>
+</header>
+<main id="main" class="desk"><div class="shop">
+<h1>Buy iGroup</h1>
+<p class="shop__lede">Tabs for every window on your Mac. One yearly subscription, cancel any time.</p>
+<p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
+<p class="msg msg--err" id="error" role="alert" hidden></p>
+<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Checkout</span></div><div class="win__body">
+<p class="price">£10 <small>per year</small></p>
+<p class="small">Billed today, then every year until you cancel. Pay by credit or debit card. Cancel from the Manage subscription page at any time.</p>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+<div data-card-fields class="shop__cf" style="display:grid;gap:16px"></div>
+<label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. iGroup renews every year at &pound;10 until I cancel. I want to start immediately and understand I lose my 14-day cancellation right once I download.</span></label>
+<button class="btn btn--ink" id="pay" type="button">Pay &pound;10 and download</button>
+<p class="small">Card details go straight to PayPal's secure form. They never touch this website.</p></div></div>
+</div>
+<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Thank you</span></div><div class="win__body">
+<p class="msg msg--ok">Payment received. <span id="lic-name"></span> is active until <span id="lic-until"></span>.</p>
+<p><strong>Your download code. Save it somewhere safe:</strong></p>
+<div class="bigcode" id="lic-code"></div>
+<p class="small">You need this code (or <span id="lic-email"></span>) to re-download the app later. We have also emailed it to you with your receipt.</p>
+<a class="btn btn--ink" id="dl" href="#">Download for Mac</a>
+<p class="small">The download link works once for 10 minutes. You can always get a new one from <a href="/store/redownload/">Re-download</a>.</p>
+<ol class="steps"><li>Open the app and choose Activate.</li><li>This site will open. Verify with your card (a &pound;1 hold that is never charged).</li><li>Type the 6 digit code it shows into the app.</li></ol></div></div>
+</div>
+</div></main>
+<footer class="foot">
+  <div class="foot__links wrap"><a href="/igroup/support.html">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
+  <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
+</footer>
+<script src="/store/config.js"></script>
+<script src="/store/store.js" defer></script>
+<script src="/assets/cookie-consent.js" defer></script>
+</body>
+</html>

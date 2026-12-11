@@ -1,0 +1,30 @@
+/* Store pages. Sits on top of ../assets/styles.css and ../igroup/assets/igroup.css (the yellow-tab desktop look). */
+.shop { max-width: 640px; margin-inline: auto; padding-inline: 16px; padding-block: clamp(32px, 6vw, 72px) var(--sec, 64px); display: grid; gap: 28px; }
+.shop h1 { color: var(--tab); font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 "Archivo", "Archivo Fallback", sans-serif; text-wrap: balance; }
+.shop__lede { color: #fff; font-size: 1.0625rem; line-height: 1.5; }
+.shop .win__body { padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; }
+.shop p { line-height: 1.5; }
+.shop .small { font-size: .875rem; color: #3D3D3D; }
+.price { font: 800 2.5rem/1 "Archivo", "Archivo Fallback", sans-serif; }
+.price small { font-size: 1rem; font-weight: 600; }
+.field { display: grid; gap: 6px; }
+.field > span, .field > label { font-weight: 700; font-size: .875rem; }
+.field input, .field select, .cf {
+  height: 46px; padding: 0 12px; border: 2px solid #000; background: #fff; color: #000;
+  font: 400 1rem "Archivo", "Archivo Fallback", sans-serif; border-radius: 0; width: 100%; box-sizing: border-box;
+}
+.cf { padding: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; line-height: 1.4; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: #000; flex: none; }
+.shop .btn { justify-self: start; cursor: pointer; }
+.shop .btn[disabled] { opacity: .55; cursor: wait; }
+.msg { padding: 12px 14px; border: 2px solid #000; font-weight: 600; }
+.msg--err { background: #FFD9D4; }
+.msg--ok { background: var(--tab); }
+.bigcode { font: 800 clamp(2rem, 8vw, 3rem)/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; padding: 16px; background: var(--tab); border: 2px solid #000; text-align: center; user-select: all; }
+.bigcode--six { letter-spacing: .3em; }
+.steps { padding-left: 1.2rem; display: grid; gap: 6px; }
+.shop a { color: inherit; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
