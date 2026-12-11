@@ -2,7 +2,7 @@ import { PRODUCTS, GRACE_DAYS, MAX_DEVICES, VERIFY_AMOUNT } from './products.js'
 import * as paypal from './paypal.js';
 import * as mail from './email.js';
 import {
-  HttpError, json, sha256Hex, randomToken, newDownloadCode, normaliseDownloadCode,
+  addInterval, HttpError, json, sha256Hex, randomToken, newDownloadCode, normaliseDownloadCode,
   sixDigitCode, addYear, namesMatch, EMAIL_RE,
 } from './util.js';
 
@@ -110,13 +110,15 @@ function publicLicence(l) {
 
 // ---------- routes ----------
 
-function config(env) {
+async function config(env) {
+  const trials = {};
+  for (const [k, p] of Object.entries(PRODUCTS)) if (env[p.planEnv]) trials[k] = (await paypal.planInfo(env, env[p.planEnv])).trial;
   return json({
     env: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox',
     paypalClientId: env.PAYPAL_CLIENT_ID,
     verifyAmount: VERIFY_AMOUNT,
     products: Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, {
-      name: p.name, price: p.price, currency: p.currency, interval: p.interval, planId: env[p.planEnv] || null,
+      name: p.name, price: p.price, currency: p.currency, interval: p.interval, planId: env[p.planEnv] || null, trial: trials[k] || null,
     }])),
   });
 }
@@ -160,19 +162,25 @@ async function purchaseCapture(req, env) {
   if (!name) throw new HttpError(502, 'PayPal did not share your name, so we cannot set up your licence. Please contact support.');
 
   const now = Date.now();
-  const paid = sub.billing_info?.last_payment?.time ? Date.parse(sub.billing_info.last_payment.time) : now;
+  const trial = paypal.isTrial(sub);
+  let end = paypal.nextBilling(sub);
+  if (!end) { // PayPal has not filled in the next billing date yet: work it out from the plan
+    const info = await paypal.planInfo(env, planId);
+    const c = info.cycles[0];
+    end = c ? addInterval(now, c.frequency?.interval_unit, c.frequency?.interval_count) : addYear(now);
+  }
   const id = crypto.randomUUID();
   try {
     await env.DB.prepare(`INSERT INTO licences (id, product, email, download_code, cardholder_name, subscription_id, status,
         current_period_end, last_synced, created_at, updated_at) VALUES (?,?,?,?,?,?,'active',?,?,?,?)`)
-      .bind(id, b.product, email, newDownloadCode(), name, subId, addYear(paid), now, now, now).run();
+      .bind(id, b.product, email, newDownloadCode(), name, subId, end, now, now, now).run();
   } catch (e) {
     l = await first(env.DB, 'SELECT * FROM licences WHERE subscription_id = ?', subId); // lost a race with a retry
     if (!l) throw e;
     return json(await purchaseResult(env, l));
   }
   l = await first(env.DB, 'SELECT * FROM licences WHERE id = ?', id);
-  await mail.sendReceipt(env, l, 'initial');
+  await mail.sendReceipt(env, l, 'initial', { trial });
   return json(await purchaseResult(env, l));
 }
 
@@ -318,14 +326,37 @@ async function manageLicence(env, token) {
   return first(env.DB, 'SELECT * FROM licences WHERE id = ?', g.licence_id);
 }
 
+async function liveSubscription(env, l) {
+  if (!l.subscription_id) return null;
+  return paypal.getSubscription(env, l.subscription_id);
+}
+
 async function manageInfo(url, env) {
   const l = await manageLicence(env, url.searchParams.get('g'));
-  return json({ licence: { ...publicLicence(l), cancelAtPeriodEnd: !!l.cancel_at_period_end } });
+  let trial = false;
+  try { trial = paypal.isTrial(await liveSubscription(env, l)); } catch (e) { console.error('trial lookup failed', e.message); }
+  return json({ licence: { ...publicLicence(l), cancelAtPeriodEnd: !!l.cancel_at_period_end, trial, price: PRODUCTS[l.product]?.price } });
 }
 
 async function manageSet(req, env, value) {
   const l = await manageLicence(env, (await body(req)).g);
   if (!isActive(l)) throw new HttpError(409, 'This subscription has already ended.');
+  const sub = await liveSubscription(env, l); // fail loudly rather than guess whether this is a trial
+  const trial = paypal.isTrial(sub);
+
+  if (value && trial) {
+    // Still in the trial: cancel the PayPal subscription for good and end access now. Nothing has been charged.
+    try { await paypal.cancelSubscription(env, l.subscription_id); }
+    catch (e) { if (!/STATUS_INVALID|SUBSCRIPTION_STATUS/i.test(e.paypalIssue || '')) throw e; }
+    const now = Date.now();
+    await env.DB.prepare("UPDATE licences SET status = 'expired', cancel_at_period_end = 1, current_period_end = ?, updated_at = ? WHERE id = ?").bind(now, now, l.id).run();
+    await mail.sendCancelled(env, l, false, true);
+    return json({
+      licence: { ...publicLicence({ ...l, status: 'expired', current_period_end: now }), cancelAtPeriodEnd: true, trial: false },
+      message: 'Your trial has been cancelled. Access has ended and you have not been charged.',
+    });
+  }
+
   if (l.subscription_id) {
     // Pausing stops PayPal charging; activating starts it again. The year already paid for keeps working.
     try { await (value ? paypal.suspendSubscription : paypal.activateSubscription)(env, l.subscription_id); }
@@ -333,7 +364,7 @@ async function manageSet(req, env, value) {
   }
   await env.DB.prepare('UPDATE licences SET cancel_at_period_end = ?, updated_at = ? WHERE id = ?').bind(value, Date.now(), l.id).run();
   await mail.sendCancelled(env, l, !value);
-  return json({ licence: { ...publicLicence({ ...l, cancel_at_period_end: value }), cancelAtPeriodEnd: !!value } });
+  return json({ licence: { ...publicLicence({ ...l, cancel_at_period_end: value }), cancelAtPeriodEnd: !!value, trial: false } });
 }
 
 // ---------- daily sync with PayPal (cron) ----------
@@ -364,8 +395,12 @@ async function syncOne(env, l, now) {
   catch (e) { console.error('sync failed', l.id, e.paypalIssue || e.message); return { id: l.id, error: true }; }
 
   const paid = sub.billing_info?.last_payment?.time ? Date.parse(sub.billing_info.last_payment.time) : null;
-  const end = paid ? Math.max(l.current_period_end, addYear(paid)) : l.current_period_end;
+  const next = paypal.nextBilling(sub);
+  const failed = (sub.billing_info?.failed_payments_count || 0) > 0;
   const live = sub.status === 'ACTIVE';           // SUSPENDED, CANCELLED and EXPIRED all mean "will not renew"
+  // Access runs to PayPal's next billing date (the end of a trial or of the paid year), unless a payment is failing.
+  let end = l.current_period_end;
+  if (live && !failed) end = next ?? (paid ? Math.max(end, addYear(paid)) : end);
   let status = l.status;
   if (live) status = now > end ? 'past_due' : 'active';
   if (status === 'past_due' && now > end + GRACE_DAYS * DAY) status = 'expired';

@@ -74,7 +74,7 @@
       if (page === 'checkout') {
         const product = new URLSearchParams(location.search).get('product') || 'igroup';
         const fields = () => ({ product, email: $('#email').value.trim(), terms: $('#terms').checked });
-        await mountButtons({
+        const cfg = await mountButtons({
           intent: 'subscription',
           beforeOpen: async (cfg) => {
             if (!cfg.products[product]?.planId) throw new Error('This product is not on sale yet.');
@@ -88,6 +88,13 @@
             showLicence(r.licence, r.downloadToken);
           },
         });
+        const t = cfg.products[product]?.trial;
+        if (t) {
+          const unit = { DAY: 'day', WEEK: 'week', MONTH: 'month', YEAR: 'year' }[t.unit] || 'day';
+          const len = `${t.count} ${unit}${t.count > 1 ? 's' : ''}`;
+          const cost = Number(t.price) > 0 ? `£${t.price}` : 'free';
+          $('#bill-note').textContent = `Start with a ${len} trial (${cost}), then £${cfg.products[product].price} per year until you cancel. Pay with PayPal or a debit or credit card. If you cancel during the trial your access ends straight away and you are not charged. Cancel from the Manage subscription page.`;
+        }
       } else {
         const params = new URLSearchParams(location.search);
         const session = params.get('session') || '';
@@ -113,14 +120,22 @@
   }
 
   async function manage(g) {
-    const paint = (l) => {
+    const paint = (l, msg) => {
+      const price = l.price ? `£${l.price}` : 'the yearly price';
       $('#m-name').textContent = l.productName;
-      $('#m-state').textContent = !l.active ? 'Ended' : l.cancelAtPeriodEnd ? `Cancelled. Works until ${fmtDate(l.activeUntil)}` : `Active. Renews on ${fmtDate(l.activeUntil)}`;
+      $('#m-state').textContent = msg || (!l.active ? 'Ended'
+        : l.trial ? `Free trial. ${price} will be charged on ${fmtDate(l.activeUntil)} unless you cancel before then.`
+        : l.cancelAtPeriodEnd ? `Cancelled. Works until ${fmtDate(l.activeUntil)}`
+        : `Active. Renews on ${fmtDate(l.activeUntil)}`);
+      $('#m-cancel').textContent = l.trial ? 'Cancel trial and subscription' : 'Cancel renewal';
+      $('#m-note').textContent = !l.active ? '' : l.trial
+        ? 'Cancelling during your trial ends your access straight away. You will not be charged.'
+        : 'Cancelling stops future charges. The app keeps working until the end of the period you have paid for.';
       show($('#m-cancel'), l.active && !l.cancelAtPeriodEnd);
       show($('#m-resume'), l.active && l.cancelAtPeriodEnd);
     };
     const act = (path) => async () => {
-      try { paint((await api(path, { method: 'POST', body: { g } })).licence); clearError(); } catch (e) { showError(e.message); }
+      try { const r = await api(path, { method: 'POST', body: { g } }); paint(r.licence, r.message); clearError(); } catch (e) { showError(e.message); }
     };
     $('#m-cancel').onclick = act('/manage/cancel');
     $('#m-resume').onclick = act('/manage/resume');

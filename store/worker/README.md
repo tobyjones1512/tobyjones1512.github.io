@@ -68,6 +68,15 @@ Add another app by adding an entry in `src/products.js` and a checkout page.
   purchase, vaulting, re-download, name mismatch, void of the £1 hold, activation codes, status, cancel,
   lockout, renewal, failed renewal, grace period and expiry.
 
+## Free trials
+
+If the PayPal plan has a trial cycle, the licence is active from the start and runs to PayPal's next billing
+date (the end of the trial; after each payment it moves to the next yearly renewal). On the manage page, **Cancel
+during a trial cancels the PayPal subscription outright and ends access immediately** (nothing was charged), while
+cancelling after the trial pauses the subscription and the paid year keeps working. The checkout page reads the
+trial length and price from the plan, so it always matches what PayPal will do. `scripts/create-plan.mjs` makes a
+plan without a trial; add a trial cycle in the PayPal dashboard or the script if you want one.
+
 ## Emails (Resend)
 
 Sent from `Caffeine Media <noreply@thecaffeinemediacompany.com>` through Resend: purchase receipt (with the

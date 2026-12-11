@@ -23,16 +23,19 @@ async function send(env, to, subject, lines, key) {
 
 const p = (text, html) => ({ text, html: html ?? esc(text) });
 
-export function sendReceipt(env, l, kind) {
+export function sendReceipt(env, l, kind, opts = {}) {
   const prod = PRODUCTS[l.product];
-  const lines = [p(`Thank you for ${kind === 'renewal' ? 'renewing' : 'buying'} ${prod.name}.`),
-    p(`Paid: £${prod.price} through PayPal. Active until ${date(l.current_period_end)}.`)];
+  const lines = opts.trial
+    ? [p(`Thank you for trying ${prod.name}.`),
+       p(`Your trial has started. You have not been charged yet. PayPal will charge £${prod.price} on ${date(l.current_period_end)} unless you cancel before then. Cancelling during the trial ends your access straight away and you are never charged.`)]
+    : [p(`Thank you for ${kind === 'renewal' ? 'renewing' : 'buying'} ${prod.name}.`),
+       p(`Paid: £${prod.price} through PayPal. Active until ${date(l.current_period_end)}.`)];
   if (kind !== 'renewal') {
     lines.push(p(`Your download code: ${l.download_code}`, `Your download code: <strong style="font-family:monospace;font-size:18px">${esc(l.download_code)}</strong>`));
     lines.push(p(`Keep it safe. You need it (or this email address) to re-download the app: ${site(env)}/store/redownload/`));
   }
   lines.push(p(`It renews every year at £${prod.price} until you cancel. Manage or cancel: ${site(env)}/store/manage/`));
-  return send(env, l.email, `${prod.name} receipt`, lines, `receipt-${l.id}-${l.current_period_end}`);
+  return send(env, l.email, opts.trial ? `Your ${prod.name} trial has started` : `${prod.name} receipt`, lines, `receipt-${l.id}-${l.current_period_end}`);
 }
 
 export function sendReminder(env, l) {
@@ -55,8 +58,14 @@ export function sendFailed(env, l, expired) {
     `failed-${l.id}-${l.current_period_end}-${expired ? 'end' : 'first'}`);
 }
 
-export function sendCancelled(env, l, resumed) {
+export function sendCancelled(env, l, resumed, trial = false) {
   const prod = PRODUCTS[l.product];
+  if (trial) {
+    return send(env, l.email, `${prod.name} trial cancelled`, [
+      p(`Your ${prod.name} trial has been cancelled. Access has ended and you have not been charged.`),
+      p(`You can start again any time: ${site(env)}/store/checkout/?product=${l.product}`),
+    ], `cancel-${l.id}-trial`);
+  }
   return send(env, l.email, resumed ? `${prod.name} will keep renewing` : `${prod.name} renewal cancelled`, [
     resumed ? p(`Your ${prod.name} subscription will renew on ${date(l.current_period_end)}.`)
       : p(`Your ${prod.name} subscription will not renew. It keeps working until ${date(l.current_period_end)}, and you will not be charged again.`),
