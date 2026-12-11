@@ -38,7 +38,7 @@
     await loadSdk(cfg.paypalClientId, intent);
     let lastError = '';
     window.paypal.Buttons({
-      style: { layout: 'vertical', shape: 'rect', color: 'black', label: intent === 'subscription' ? 'subscribe' : 'pay', height: 48 },
+      style: { layout: intent === 'subscription' ? 'horizontal' : 'vertical', shape: 'rect', color: 'black', label: intent === 'subscription' ? 'subscribe' : 'pay', height: 48 },
       onClick: async (_data, actions) => {
         clearError(); lastError = '';
         try { await beforeOpen(cfg); return actions.resolve(); } catch (e) { showError(e.message); return actions.reject(); }
