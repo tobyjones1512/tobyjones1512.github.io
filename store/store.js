@@ -115,7 +115,6 @@
   async function manage(g) {
     const paint = (l) => {
       $('#m-name').textContent = l.productName;
-      $('#m-until').textContent = fmtDate(l.activeUntil);
       $('#m-state').textContent = !l.active ? 'Ended' : l.cancelAtPeriodEnd ? `Cancelled. Works until ${fmtDate(l.activeUntil)}` : `Active. Renews on ${fmtDate(l.activeUntil)}`;
       show($('#m-cancel'), l.active && !l.cancelAtPeriodEnd);
       show($('#m-resume'), l.active && l.cancelAtPeriodEnd);
