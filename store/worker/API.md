@@ -124,6 +124,7 @@ No other entitlement is needed to open the browser.
 - After a failed renewal the app keeps working for 7 days.
 - Cancelling on the website keeps the app working until the end of the paid year.
 - Up to 5 Macs can be activated per licence. Activating a 6th drops the oldest.
+- If the plan has a free trial, the subscription is active during the trial and `activeUntil` is the end of the trial. Cancelling during a trial ends access straight away (`active: false`).
 - Tokens do not expire by themselves. They stop being active when the subscription ends.
 
 ## Testing

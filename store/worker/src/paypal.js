@@ -58,6 +58,8 @@ function declineMessage(issue) {
 // Yearly subscription (PayPal bills and retries; we read its status once a day).
 export const getSubscription = (env, id) => pp(env, 'GET', `/v1/billing/subscriptions/${encodeURIComponent(id)}`);
 export const suspendSubscription = (env, id) => pp(env, 'POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/suspend`, { reason: 'Customer stopped renewal' });
+export const cancelSubscription = (env, id) => pp(env, 'POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/cancel`, { reason: 'Cancelled during free trial' });
+export const getPlan = (env, id) => pp(env, 'GET', `/v1/billing/plans/${encodeURIComponent(id)}`);
 export const activateSubscription = (env, id) => pp(env, 'POST', `/v1/billing/subscriptions/${encodeURIComponent(id)}/activate`, { reason: 'Customer resumed renewal' });
 
 // £1 identity check: authorise only, never capture.
@@ -80,3 +82,33 @@ export function payerName(order) {
 }
 export const subscriberName = (sub) => join(sub?.subscriber?.name);
 export const authorizationId = (order) => order?.purchase_units?.[0]?.payments?.authorizations?.[0]?.id || null;
+
+// ----- trial helpers -----
+
+// In the trial until the first regular payment has been taken.
+export function isTrial(sub) {
+  const ex = sub?.billing_info?.cycle_executions || [];
+  const trial = ex.find((c) => c.tenure_type === 'TRIAL');
+  const regular = ex.find((c) => c.tenure_type === 'REGULAR');
+  return !!trial && !!regular && (regular.cycles_completed || 0) === 0;
+}
+
+// When PayPal will next bill: the end of the trial, or the next yearly renewal.
+export const nextBilling = (sub) => (sub?.billing_info?.next_billing_time ? Date.parse(sub.billing_info.next_billing_time) : null);
+
+// Short description of a plan for the checkout page: { trial: {count, unit, price} | null }.
+const planCache = new Map();
+export async function planInfo(env, planId) {
+  const hit = planCache.get(planId);
+  if (hit && Date.now() - hit.at < 3600000) return hit.info;
+  let info = { trial: null, cycles: [] };
+  try {
+    const plan = await getPlan(env, planId);
+    const cycles = [...(plan.billing_cycles || [])].sort((a, b) => a.sequence - b.sequence);
+    info.cycles = cycles;
+    const t = cycles.find((c) => c.tenure_type === 'TRIAL');
+    if (t) info.trial = { count: t.frequency?.interval_count || 1, unit: t.frequency?.interval_unit || 'DAY', price: t.pricing_scheme?.fixed_price?.value || '0.00' };
+  } catch (e) { console.error('plan lookup failed', e.paypalIssue || e.message); return info; }
+  planCache.set(planId, { at: Date.now(), info });
+  return info;
+}

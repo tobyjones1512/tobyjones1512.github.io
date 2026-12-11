@@ -49,6 +49,16 @@ export function addYear(ms) {
   return d.getTime();
 }
 
+export function addInterval(ms, unit, count) {
+  const d = new Date(ms);
+  const n = Number(count) || 1;
+  if (unit === 'DAY') d.setUTCDate(d.getUTCDate() + n);
+  else if (unit === 'WEEK') d.setUTCDate(d.getUTCDate() + 7 * n);
+  else if (unit === 'MONTH') d.setUTCMonth(d.getUTCMonth() + n);
+  else d.setUTCFullYear(d.getUTCFullYear() + n);
+  return d.getTime();
+}
+
 const TITLES = new Set(['mr', 'mrs', 'ms', 'miss', 'mx', 'dr', 'prof', 'sir', 'lady', 'lord', 'master', 'mstr']);
 
 export function nameTokens(name) {

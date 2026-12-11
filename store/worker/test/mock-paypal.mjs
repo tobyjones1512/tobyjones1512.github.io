@@ -18,12 +18,15 @@ export function startMock(port) {
       if (url === '/emails') { mock.emails.push(body); return send(res, 200, { id: 'em' }); }
       if (url === '/v1/oauth2/token') return send(res, 200, { access_token: 'tok', expires_in: 32000 });
       if (req.method === 'POST' && (m = url.match(/^\/_sub\/(\w[\w-]*)$/))) { subs.set(m[1], { id: m[1], ...body }); return send(res, 200, {}); }
-      if ((m = url.match(/^\/v1\/billing\/subscriptions\/([\w-]+)(?:\/(suspend|activate))?$/))) {
+      if ((m = url.match(/^\/v1\/billing\/subscriptions\/([\w-]+)(?:\/(suspend|activate|cancel))?$/))) {
         const sub = subs.get(m[1]);
         if (!sub) return send(res, 404, { name: 'RESOURCE_NOT_FOUND' });
-        if (m[2]) { sub.status = m[2] === 'suspend' ? 'SUSPENDED' : 'ACTIVE'; return send(res, 204); }
+        if (m[2]) { sub.status = { suspend: 'SUSPENDED', activate: 'ACTIVE', cancel: 'CANCELLED' }[m[2]]; return send(res, 204); }
         return send(res, 200, sub);
       }
+      if (url.match(/^\/v1\/billing\/plans\/P-TEST$/)) return send(res, 200, { id: 'P-TEST', billing_cycles: [
+        { sequence: 1, tenure_type: 'TRIAL', frequency: { interval_unit: 'DAY', interval_count: 7 }, pricing_scheme: { fixed_price: { value: '0', currency_code: 'GBP' } } },
+        { sequence: 2, tenure_type: 'REGULAR', frequency: { interval_unit: 'YEAR', interval_count: 1 }, pricing_scheme: { fixed_price: { value: '10', currency_code: 'GBP' } } }] });
       if (url === '/v2/checkout/orders' && req.method === 'POST') {
         const id = `ORDER${++n}`;
         orders.set(id, { id, intent: body.intent, amount: body.purchase_units[0].amount, body });

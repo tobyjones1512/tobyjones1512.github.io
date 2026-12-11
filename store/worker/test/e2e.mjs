@@ -22,12 +22,14 @@ const call = async (m, p, b) => { const r = await fetch(API + p, { method: m, he
 const post = (path, data) => fetch(`http://127.0.0.1:${P}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
 const cron = async () => { await fetch(`http://127.0.0.1:${W}/__scheduled?cron=0+6+*+*+*`); await new Promise((r) => setTimeout(r, 1500)); };
 const DAY = 86400000;
-const subState = (over = {}) => ({ status: 'ACTIVE', plan_id: 'P-TEST', subscriber: { name: { given_name: 'Jane', surname: 'Doe' }, email_address: 'jane@example.com' }, billing_info: { last_payment: { time: new Date().toISOString() } }, ...over });
+const iso = (ms) => new Date(ms).toISOString();
+const paidUp = () => ({ next_billing_time: iso(Date.now() + 365 * DAY), cycle_executions: [{ tenure_type: 'TRIAL', cycles_completed: 1 }, { tenure_type: 'REGULAR', cycles_completed: 1 }] });
+const subState = (over = {}) => ({ status: 'ACTIVE', plan_id: 'P-TEST', subscriber: { name: { given_name: 'Jane', surname: 'Doe' }, email_address: 'jane@example.com' }, billing_info: paidUp(), ...over });
 const session = 'abcdefghijklmnopqrstuvwxyz012345';
 let ok = false;
 try {
   const cfg = (await call('GET', '/config')).body;
-  assert.equal(cfg.products.igroup.price, '10.00'); assert.equal(cfg.products.igroup.planId, 'P-TEST');
+  assert.equal(cfg.products.igroup.price, '10.00'); assert.equal(cfg.products.igroup.planId, 'P-TEST'); assert.deepEqual(cfg.products.igroup.trial, { count: 7, unit: 'DAY', price: '0' });
 
   // purchase: buyer approves the subscription in PayPal, the page then tells the Worker
   const buy = { product: 'igroup', email: 'Jane@Example.com', terms: true, subscriptionId: 'I-SUB1' };
@@ -108,29 +110,46 @@ try {
 
   // reminder 14 days ahead, only once
   sql(`UPDATE licences SET current_period_end = ${Date.now() + 5 * DAY}, reminder_sent_for = NULL`);
-  await post('/_sub/I-SUB1', subState({ billing_info: { last_payment: { time: new Date(Date.now() - 360 * DAY).toISOString() } } }));
+  await post('/_sub/I-SUB1', subState({ billing_info: { ...paidUp(), next_billing_time: iso(Date.now() + 5 * DAY) } }));
   await cron(); await cron();
   assert.equal(mock.emails.filter((e) => /renews on/.test(e.subject)).length, 1);
 
   // buyer cancels inside PayPal: sync notices and stops renewing
-  await post('/_sub/I-SUB1', subState({ status: 'CANCELLED', billing_info: { last_payment: { time: new Date(Date.now() - 360 * DAY).toISOString() } } }));
+  await post('/_sub/I-SUB1', subState({ status: 'CANCELLED' }));
   await cron();
   assert.equal(sql('SELECT cancel_at_period_end c FROM licences')[0].c, 1);
 
   // payment fails: past_due keeps working for the grace period, then expires
-  const lapsed = subState({ billing_info: { last_payment: { time: new Date(Date.now() - 366 * DAY).toISOString() } } });
+  const lapsed = subState({ billing_info: { ...paidUp(), failed_payments_count: 1, next_billing_time: iso(Date.now() + DAY) } });
   await post('/_sub/I-SUB1', lapsed);
   sql(`UPDATE licences SET current_period_end = ${past}, cancel_at_period_end = 0`);
   await cron();
   assert.equal(sql('SELECT status FROM licences')[0].status, 'past_due');
   assert.ok(mock.emails.some((e) => /Payment problem/.test(e.subject)));
   assert.equal((await call('GET', `/status?token=${red.token}`)).body.active, true);
-  await post('/_sub/I-SUB1', subState({ billing_info: { last_payment: { time: new Date(Date.now() - 375 * DAY).toISOString() } } }));
+  await post('/_sub/I-SUB1', lapsed);
   sql(`UPDATE licences SET current_period_end = ${Date.now() - 9 * DAY}`);
   await cron();
   assert.equal(sql('SELECT status FROM licences')[0].status, 'expired');
   assert.ok(mock.emails.some((e) => /has ended/.test(e.subject)));
   assert.equal((await call('GET', `/status?token=${red.token}`)).body.active, false);
+
+  // trial: access runs to the end of the trial, and cancelling during it cancels the PayPal subscription and ends access
+  await post('/_sub/I-SUB2', subState({ billing_info: { next_billing_time: iso(Date.now() + 7 * DAY), cycle_executions: [{ tenure_type: 'TRIAL', cycles_completed: 0 }, { tenure_type: 'REGULAR', cycles_completed: 0 }] } }));
+  const tbuy = { product: 'igroup', email: 'trial@example.com', terms: true, subscriptionId: 'I-SUB2' };
+  const tb = (await call('POST', '/purchase/capture', tbuy)).body;
+  assert.ok(tb.licence.activeUntil < Date.now() + 8 * DAY && tb.licence.activeUntil > Date.now() + 6 * DAY);
+  assert.ok(mock.emails.some((e) => /trial has started/.test(e.subject) && e.to[0] === 'trial@example.com'));
+  const tman = (await verify(tb.licence.downloadCode, 'manage', 'Jane Doe')).body.manageToken;
+  const tinfo = (await call('GET', `/manage/info?g=${tman}`)).body.licence;
+  assert.equal(tinfo.trial, true); assert.equal(tinfo.active, true);
+  const tcancel = (await call('POST', '/manage/cancel', { g: tman })).body;
+  assert.equal(mock.subs.get('I-SUB2').status, 'CANCELLED'); // cancelled outright, not paused
+  assert.equal(tcancel.licence.active, false); assert.match(tcancel.message, /not been charged/);
+  assert.equal(sql("SELECT status FROM licences WHERE email='trial@example.com'")[0].status, 'expired');
+  assert.ok(mock.emails.some((e) => /trial cancelled/.test(e.subject)));
+  const tact = await verify(tb.licence.downloadCode, 'activate', 'Jane Doe', { session: session.replace('a', 'c') });
+  assert.equal(tact.status, 402); // an ended trial cannot activate
 
   ok = true; console.log('E2E PASSED');
 } catch (e) { console.error(e); } finally { try { process.kill(-dev.pid); } catch {} mock.close(); process.exit(ok ? 0 : 1); }
