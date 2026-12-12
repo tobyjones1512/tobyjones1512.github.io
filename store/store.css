@@ -48,13 +48,13 @@
 .howto li { display: list-item; list-style: decimal; line-height: 1.45; }
 .plans { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
 .plans legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: .875rem; }
-.plan { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 2px solid var(--ink); background: #fff; cursor: pointer; line-height: 1.35; }
-.plan input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
-.plan b { display: block; font-size: 1.0625rem; }
-.plan small { color: var(--dim); font-size: .875rem; }
-.plan:has(input:checked) { background: var(--field); }
-.plan:has(input:checked) small { color: var(--ink); }
-.plan:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.planopt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 2px solid var(--ink); background: #fff; cursor: pointer; line-height: 1.35; }
+.planopt input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.planopt b { display: block; font-size: 1.0625rem; }
+.planopt small { color: var(--dim); font-size: .875rem; }
+.planopt:has(input:checked) { background: var(--field); }
+.planopt:has(input:checked) small { color: var(--ink); }
+.planopt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 .check--trial { padding: 10px 12px; border: 2px solid var(--ink); background: #fff; }
 @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
 
