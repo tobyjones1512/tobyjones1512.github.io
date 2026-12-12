@@ -33,8 +33,9 @@
   const clearError = () => show($('#error'), false);
 
   // PayPal's standard buttons. The buyer pays or signs in inside PayPal, so no card details touch this site.
-  async function mountButtons({ intent, beforeOpen, createOrder, createSubscription, onApprove }) {
+  async function mountButtons({ intent, beforeOpen, createOrder, createSubscription, onApprove, onConfig }) {
     const cfg = await api('/config');
+    if (onConfig) onConfig(cfg); // show prices before PayPal loads
     await loadSdk(cfg.paypalClientId, intent);
     let lastError = '';
     window.paypal.Buttons({
@@ -50,6 +51,14 @@
     }).render('#paypal-buttons');
     return cfg;
   }
+
+  // Fixed copy per app. Names, prices and trials come from the API; this is only wording for the page.
+  const COPY = {
+    igroup: { name: 'iGroup', lede: 'Tabs for every window on your Mac. One yearly subscription, cancel any time.', support: '/igroup/support.html' },
+    pigeon: { name: 'Pigeon', lede: 'Private file delivery over Tor. Pay weekly or yearly, cancel any time.', support: '/pigeon/support.html' },
+  };
+  const INTERVAL = { day: 'day', week: 'week', month: 'month', year: 'year' };
+  const money = (v) => String(v).replace(/\.00$/, '');
 
   const fmtDate = (ms) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -72,33 +81,81 @@
     show($('#closed'), false);
     try {
       if (page === 'checkout') {
-        const product = new URLSearchParams(location.search).get('product') || 'igroup';
-        const fields = () => ({ product, email: $('#email').value.trim(), terms: $('#terms').checked });
-        const cfg = await mountButtons({
+        const params = new URLSearchParams(location.search);
+        const product = params.get('product') || 'igroup';
+        const copy = COPY[product] || COPY.igroup;
+        let chosen = null;            // { key, price, interval, planId, trial } of the selected plan
+        const fields = () => ({ product, plan: chosen?.key, email: $('#email').value.trim(), terms: $('#terms').checked });
+
+        document.title = `Buy ${copy.name} - Caffeine Media Store`;
+        $('#co-title').textContent = `Buy ${copy.name}`;
+        $('#co-lede').textContent = copy.lede;
+        $('#foot-support').href = copy.support;
+        if (product !== 'igroup') { $('#price').textContent = ''; $('#terms-renew').textContent = `${copy.name} renews until I cancel (after any free trial).`; }
+
+        const paint = () => {
+          const pl = chosen, per = INTERVAL[pl.interval] || pl.interval;
+          $('#price').innerHTML = `£${money(pl.price)} <small>per ${per}</small>`;
+          $('#terms-renew').textContent = `${copy.name} renews every ${per} at £${money(pl.price)} until I cancel (after any free trial).`;
+          const t = pl.trial;
+          let note = `Billed today, then every ${per} until you cancel. Pay with PayPal or a debit or credit card. Cancel from the Manage subscription page at any time.`;
+          if (t) {
+            const unit = { DAY: 'day', WEEK: 'week', MONTH: 'month', YEAR: 'year' }[t.unit] || 'day';
+            const len = `${t.count}-${unit}`;
+            const cost = Number(t.price) > 0 ? `£${t.price}` : 'free';
+            note = `Start with a ${len} trial (${cost}), then £${money(pl.price)} per ${per} until you cancel. Pay with PayPal or a debit or credit card. If you cancel during the trial your access ends straight away and you are not charged. Cancel from the Manage subscription page.`;
+          }
+          $('#bill-note').textContent = note;
+        };
+
+        const onConfig = (cfg) => {
+          const cfgProduct = cfg.products[product];
+          if (!cfgProduct) throw new Error('This product is not on sale yet.');
+          const keys = Object.keys(cfgProduct.plans || {});
+          const plans = keys.length ? cfgProduct.plans : { [cfgProduct.defaultPlan || 'yearly']: cfgProduct };
+          const want = params.get('plan');
+          const pick = (k) => { chosen = { key: k, ...plans[k] }; paint(); };
+          pick(plans[want] ? want : (plans[cfgProduct.defaultPlan] ? cfgProduct.defaultPlan : Object.keys(plans)[0]));
+          if (Object.keys(plans).length > 1) {
+            const box = $('#plans');
+            for (const [k, pl] of Object.entries(plans)) {
+              const label = document.createElement('label'); label.className = 'plan';
+              const input = document.createElement('input'); input.type = 'radio'; input.name = 'plan'; input.value = k; input.checked = k === chosen.key;
+              input.addEventListener('change', () => pick(k));
+              const text = document.createElement('span');
+              const t = pl.trial, per = INTERVAL[pl.interval] || pl.interval;
+              const b = document.createElement('b'); b.textContent = `£${money(pl.price)} per ${per}`;
+              const sm = document.createElement('small');
+              sm.textContent = t ? `${t.count}-${({ DAY: 'day', WEEK: 'week', MONTH: 'month', YEAR: 'year' }[t.unit] || 'day')} ${Number(t.price) > 0 ? '' : 'free '}trial first` : 'Billed today';
+              text.append(b, sm); label.append(input, text); box.append(label);
+            }
+            show(box);
+          }
+        };
+
+        await mountButtons({
+          onConfig,
           intent: 'subscription',
-          beforeOpen: async (cfg) => {
-            if (!cfg.products[product]?.planId) throw new Error('This product is not on sale yet.');
+          beforeOpen: async () => {
+            if (!chosen?.planId) throw new Error('This product is not on sale yet.');
             if (!fields().email) throw new Error('Please enter your email address.');
             if (!fields().terms) throw new Error('Please tick the box to accept the terms.');
             await api('/purchase/check', { method: 'POST', body: fields() });
           },
-          createSubscription: (actions, cfg) => actions.subscription.create({ plan_id: cfg.products[product].planId }),
+          createSubscription: (actions) => actions.subscription.create({ plan_id: chosen.planId }),
           onApprove: async (data) => {
             const r = await api('/purchase/capture', { method: 'POST', body: { ...fields(), subscriptionId: data.subscriptionID } });
             showLicence(r.licence, r.downloadToken);
           },
         });
-        const t = cfg.products[product]?.trial;
-        if (t) {
-          const unit = { DAY: 'day', WEEK: 'week', MONTH: 'month', YEAR: 'year' }[t.unit] || 'day';
-          const len = `${t.count} ${unit}${t.count > 1 ? 's' : ''}`;
-          const cost = Number(t.price) > 0 ? `£${t.price}` : 'free';
-          $('#bill-note').textContent = `Start with a ${len} trial (${cost}), then £${cfg.products[product].price} per year until you cancel. Pay with PayPal or a debit or credit card. If you cancel during the trial your access ends straight away and you are not charged. Cancel from the Manage subscription page.`;
-        }
+
       } else {
         const params = new URLSearchParams(location.search);
         const session = params.get('session') || '';
-        const product = params.get('app') || 'igroup';
+        const sel = $('#product');
+        if (sel && params.get('app')) sel.value = params.get('app');
+        // Activation always names its app. Re-download and manage use the picker (blank = whichever the code or email finds).
+        const appFor = () => (page === 'activate' ? (params.get('app') || 'igroup') : (sel?.value || undefined));
         if (page === 'activate' && !/^[A-Za-z0-9_-]{16,128}$/.test(session)) {
           show($('#form'), false); show($('#nosession')); return;
         }
@@ -106,7 +163,7 @@
         await mountButtons({
           intent: 'authorize',
           beforeOpen: async () => { if (!$('#identifier').value.trim()) throw new Error('Please enter your email address or download code.'); },
-          createOrder: async () => (await api('/verify/start', { method: 'POST', body: { identifier: $('#identifier').value.trim(), purpose, product, session } })).id,
+          createOrder: async () => (await api('/verify/start', { method: 'POST', body: { identifier: $('#identifier').value.trim(), purpose, product: appFor(), session } })).id,
           onApprove: async (data) => {
             const r = await api('/verify/complete', { method: 'POST', body: { orderId: data.orderID } });
             show($('#form'), false); show($('#done'));
@@ -121,7 +178,7 @@
 
   async function manage(g) {
     const paint = (l, msg) => {
-      const price = l.price ? `£${l.price}` : 'the yearly price';
+      const price = l.price ? `£${money(l.price)}` : 'the renewal price';
       $('#m-name').textContent = l.productName;
       $('#m-state').textContent = msg || (!l.active ? 'Ended'
         : l.trial ? `Free trial. ${price} will be charged on ${fmtDate(l.activeUntil)} unless you cancel before then.`

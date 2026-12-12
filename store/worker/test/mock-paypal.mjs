@@ -24,9 +24,15 @@ export function startMock(port) {
         if (m[2]) { sub.status = { suspend: 'SUSPENDED', activate: 'ACTIVE', cancel: 'CANCELLED' }[m[2]]; return send(res, 204); }
         return send(res, 200, sub);
       }
-      if (url.match(/^\/v1\/billing\/plans\/P-TEST$/)) return send(res, 200, { id: 'P-TEST', billing_cycles: [
-        { sequence: 1, tenure_type: 'TRIAL', frequency: { interval_unit: 'DAY', interval_count: 7 }, pricing_scheme: { fixed_price: { value: '0', currency_code: 'GBP' } } },
-        { sequence: 2, tenure_type: 'REGULAR', frequency: { interval_unit: 'YEAR', interval_count: 1 }, pricing_scheme: { fixed_price: { value: '10', currency_code: 'GBP' } } }] });
+      if ((m = url.match(/^\/v1\/billing\/plans\/(P-[\w-]+)$/))) {
+        const cycle = (sequence, tenure_type, unit, count, value) => ({ sequence, tenure_type, frequency: { interval_unit: unit, interval_count: count }, pricing_scheme: { fixed_price: { value, currency_code: 'GBP' } } });
+        const plans = {
+          'P-TEST': [cycle(1, 'TRIAL', 'DAY', 7, '0'), cycle(2, 'REGULAR', 'YEAR', 1, '10')],          // iGroup yearly, 7 day trial
+          'P-PGW': [cycle(1, 'TRIAL', 'DAY', 3, '0'), cycle(2, 'REGULAR', 'WEEK', 1, '5')],            // Pigeon weekly, 3 day trial
+          'P-PGA': [cycle(1, 'REGULAR', 'YEAR', 1, '25')],                                             // Pigeon annual, no trial
+        };
+        return plans[m[1]] ? send(res, 200, { id: m[1], billing_cycles: plans[m[1]] }) : send(res, 404, { name: 'RESOURCE_NOT_FOUND' });
+      }
       if (url === '/v2/checkout/orders' && req.method === 'POST') {
         const id = `ORDER${++n}`;
         orders.set(id, { id, intent: body.intent, amount: body.purchase_units[0].amount, body });
@@ -46,6 +52,7 @@ export function startMock(port) {
       send(res, 404, { name: 'NOT_FOUND' });
     });
   });
+  srv.keepAliveTimeout = 120000; // the test runs slow wrangler commands between calls
   mock.close = () => srv.close();
   mock.listen = () => new Promise((r) => srv.listen(port, '127.0.0.1', r));
   return mock;

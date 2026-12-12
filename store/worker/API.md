@@ -1,11 +1,13 @@
-# iGroup licence API (for Mac app developers)
+# Licence API (for Mac app developers)
 
-This is everything an app needs to check that the user has an active subscription. It is written so a
-Claude session in an app repo can implement it directly. Nothing here needs a secret: the app never holds PayPal
+This is everything any Caffeine Media Mac app needs to check that the user has an active subscription. It is written so a
+Claude session in an app repo can implement it directly. Replace `APP_ID` below with your app's id (`igroup`, `pigeon`, and so on). Nothing here needs a secret: the app never holds PayPal
 or server keys, only a per-device token it is given after the user proves who they are.
 
 - **Base URL:** `https://caffeine-store.tobyjones1512.workers.dev/api` (call it `API_BASE`; keep it in one constant so it can be moved to a custom domain later).
-- **Product id:** `igroup`. New apps get their own id (the `app` value below).
+- **App id (`APP_ID`):** the key in `src/products.js`. Today: `igroup` (iGroup) and `pigeon` (Pigeon). New apps get their own id. It is the `app` value in the activation URL below.
+- **One app per licence.** A licence only activates the app it was bought for: an iGroup licence cannot activate Pigeon, and a Pigeon licence cannot activate iGroup (the activation page answers "We could not find a purchase with those details").
+- **Plans.** A product can have several plans (Pigeon: weekly £5 with a 3 day trial, annual £25). The app never needs to know which: `status` answers the same for every plan.
 - **Activation page:** `https://thecaffeinemediacompany.com/store/activate/`
 - All responses are JSON. Requests with a body use `Content-Type: application/json`.
 
@@ -24,12 +26,12 @@ or server keys, only a per-device token it is given after the user proves who th
 Generate a session id: 16 to 128 characters from `A-Z a-z 0-9 _ -`. `UUID().uuidString` is fine. Keep it in memory (or
 UserDefaults) until the user finishes.
 
-Open: `https://thecaffeinemediacompany.com/store/activate/?app=igroup&session=<SESSION_ID>`
+Open: `https://thecaffeinemediacompany.com/store/activate/?app=APP_ID&session=<SESSION_ID>` (for example `?app=pigeon&session=...`)
 
 ```swift
 let session = UUID().uuidString
 var c = URLComponents(string: "https://thecaffeinemediacompany.com/store/activate/")!
-c.queryItems = [URLQueryItem(name: "app", value: "igroup"), URLQueryItem(name: "session", value: session)]
+c.queryItems = [URLQueryItem(name: "app", value: "pigeon") // your APP_ID, URLQueryItem(name: "session", value: session)]
 NSWorkspace.shared.open(c.url!)
 ```
 
@@ -111,18 +113,19 @@ No other entitlement is needed to open the browser.
 
 ## What the app should show
 
-- Locked state: "Your iGroup subscription is not active" with **Activate** (step 1) and **Manage subscription**
-  (opens `https://thecaffeinemediacompany.com/store/manage/`) and **Buy iGroup**
-  (`https://thecaffeinemediacompany.com/store/checkout/?product=igroup`).
+- Locked state: "Your <App> subscription is not active" with **Activate** (step 1), **Manage subscription**
+  (opens `https://thecaffeinemediacompany.com/store/manage/?app=APP_ID`) and **Buy <App>**
+  (`https://thecaffeinemediacompany.com/store/checkout/?product=APP_ID`; for Pigeon add `&plan=weekly` or `&plan=annual` to preselect a plan).
+- **Check for Updates** can simply open the app's store page (`https://thecaffeinemediacompany.com/APP_ID/`) or `.../store/redownload/?app=APP_ID`.
 - Unlocked: optionally show "Active until <date>" from `activeUntil`.
 - Renewal, cancellation and re-download happen on the website, not in the app.
 
 ## Things that are true on the server
 
-- A licence lasts one paid year from the last payment. PayPal charges and retries yearly renewals. The server reads
+- A licence lasts until PayPal's next billing date: one paid week or year from the last payment, depending on the plan. PayPal charges and retries renewals. The server reads
   PayPal once a day, so a renewal, a cancellation made inside PayPal or a lapse can take up to a day to show up.
 - After a failed renewal the app keeps working for 7 days.
-- Cancelling on the website keeps the app working until the end of the paid year.
+- Cancelling on the website keeps the app working until the end of the paid week or year. Cancelling during a free trial ends access straight away.
 - Up to 5 Macs can be activated per licence. Activating a 6th drops the oldest.
 - If the plan has a free trial, the subscription is active during the trial and `activeUntil` is the end of the trial. Cancelling during a trial ends access straight away (`active: false`).
 - Tokens do not expire by themselves. They stop being active when the subscription ends.

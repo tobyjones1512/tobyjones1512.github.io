@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#2D5B88">
 <link rel="icon" href="/igroup/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/igroup/assets/igroup.css?v=2">
-<link rel="stylesheet" href="/store/store.css?v=4">
+<script src="/store/theme.js?v=1"></script>
+<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
+<link rel="stylesheet" href="/store/store.css?v=5">
 </head>
 <body class="app igroup" data-page="manage">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,10 +26,11 @@
 </header>
 <main id="main" class="desk"><div class="shop">
 <h1>Manage your subscription</h1>
-<p class="shop__lede">Confirm with PayPal or your card to cancel or resume your yearly renewal.</p>
+<p class="shop__lede">Confirm with PayPal or your card to cancel or resume your renewal.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify</span></div><div class="win__body">
+<div class="field"><label for="product">App</label><select id="product"><option value="">Any app</option><option value="igroup">iGroup</option><option value="pigeon">Pigeon</option></select></div>
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
 <div id="paypal-buttons" aria-label="Pay with PayPal"></div>
 <p class="small">A &pound;1 hold is placed on your PayPal account or card and released straight away. You are never charged.</p></div></div>
@@ -46,7 +48,7 @@
   <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
 </footer>
 <script src="/store/config.js?v=3"></script>
-<script src="/store/store.js?v=6" defer></script>
+<script src="/store/store.js?v=7" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
