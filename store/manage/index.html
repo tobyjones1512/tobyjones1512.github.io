@@ -6,14 +6,12 @@
 <title>Manage subscription - Caffeine Media Store</title>
 <meta name="description" content="Cancel or resume your subscription.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2D5B88">
+<meta name="theme-color" content="#16110E">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<script src="/store/theme.js?v=4"></script>
-<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
-<link rel="stylesheet" href="/store/store.css?v=6">
+<link rel="stylesheet" href="/store/store.css?v=11">
 </head>
-<body class="app igroup" data-page="manage">
+<body class="app" data-page="manage">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
@@ -24,18 +22,18 @@
     <a href="/store/terms.html">Terms</a>
   </nav>
 </header>
-<main id="main" class="desk"><div class="shop">
+<main id="main"><div class="shop">
 <h1>Manage your subscription</h1>
 <p class="shop__lede">Confirm with PayPal or your card to cancel or resume your renewal.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
-<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify</span></div><div class="win__body">
+<div id="form"><div class="panel"><h2 class="panel__tag">Verify</h2><div class="panel__body">
 <div class="field"><label for="product">App</label><select id="product"><option value="">Any app</option><option value="igroup">iGroup</option><option value="pigeon">Pigeon</option></select></div>
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
 <div id="paypal-buttons" aria-label="Pay with PayPal"></div>
 <p class="small">A &pound;1 hold is placed on your PayPal account or card and released straight away. You are never charged.</p></div></div>
 </div>
-<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Your subscription</span></div><div class="win__body">
+<div id="done" hidden><div class="panel"><h2 class="panel__tag">Your subscription</h2><div class="panel__body">
 <p><strong id="m-name"></strong></p>
 <p id="m-state"></p>
 <button class="btn btn--ink" id="m-cancel" type="button" hidden>Cancel renewal</button>
