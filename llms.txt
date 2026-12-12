@@ -12,4 +12,6 @@
 
 ## Mac apps
 
-- [Pigeon](https://thecaffeinemediacompany.com/pigeon/): A Mac app (macOS 13 or later) for sending files and folders privately. Peer to peer over Tor onion services, encrypted with AES-256-GCM and a password before it leaves the Mac, with no cloud upload, no account and no size limit. Tor is built in. Receivers need Pigeon or Tor Browser, and Pigeon can receive OnionShare links. Free to download and receive with. A subscription is needed to send files, sold direct: 5 pounds a week with a 3 day free trial, or 25 pounds a year.
+- [Pigeon](https://thecaffeinemediacompany.com/pigeon/): Secure, peer-to-peer file sharing for Mac (macOS 13 or later). Files and folders are encrypted with AES-256-GCM and a password on the sender's Mac, then delivered directly to the receiver over Tor onion services, so neither side sees the other's IP address. No cloud upload, no account and no size limit; Tor is built in. Free to download and receive with. A subscription is needed to send: 25 pounds a year, or 5 pounds a week with a 3 day free trial. Receivers need Pigeon or Tor Browser, and Pigeon can also receive OnionShare links. Transfers are slower than a cloud link because they go over Tor.
+- [Pigeon support](https://thecaffeinemediacompany.com/pigeon/support.html): How to send and receive, activate on a new Mac (up to 5), re-download and cancel.
+- [Pigeon privacy policy](https://thecaffeinemediacompany.com/pigeon/privacy.html): The app collects nothing; files travel only over Tor.
