@@ -3,7 +3,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var p = q.get('product') || q.get('app') || 'igroup';
-  var themes = { igroup: '/igroup/assets/igroup.css?v=2', pigeon: '/pigeon/assets/pigeon.css?v=2' };
+  var themes = { igroup: '/igroup/assets/igroup.css?v=2', pigeon: '/pigeon/assets/pigeon.css?v=3' };
   if (!themes[p]) p = 'igroup';
   document.write('<link rel="stylesheet" href="' + themes[p] + '">');
   document.documentElement.classList.add(p);
