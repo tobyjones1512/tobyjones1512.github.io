@@ -42,3 +42,72 @@
 .check--trial { padding: 10px 12px; border: 2px solid #000; background: #fff; }
 .check--trial input { accent-color: #168A3E; }
 .check--trial b { color: #0F6B2F; }
+
+/* ── Storefront (store home) ───────────────────────── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shop--wide { max-width: 1080px; gap: 36px; }
+.sf-head { display: grid; gap: 12px; }
+.sf-h { color: var(--tab); font: 700 1.5rem/1.1 "Archivo", "Archivo Fallback", sans-serif; margin-bottom: 18px; }
+.sf-icon { width: 72px; height: 72px; border-radius: 22%; flex: none; background: #fff; }
+.sf-icon--lg { width: 96px; height: 96px; }
+.sf-price { font: 800 1.5rem/1 "Archivo", "Archivo Fallback", sans-serif; }
+.sf-price small { font-size: .9375rem; font-weight: 600; }
+.sf-price--lg { font-size: 2.25rem; }
+.sf-price--soon { font-size: 1rem; font-weight: 700; color: #3D3D3D; }
+.sf-sub { font-size: .875rem; color: #3D3D3D; }
+
+.sf-feature__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(20px, 4vw, 44px); }
+.sf-feature__text { display: grid; gap: 14px; justify-items: start; }
+.sf-feature h3 { font: 800 clamp(2rem, 4vw, 3rem)/1 "Archivo", "Archivo Fallback", sans-serif; }
+.sf-feature__lede { font-size: 1.125rem; max-width: 34ch; }
+.sf-feature__shot { width: 100%; height: auto; border: 1px solid #000; box-shadow: 6px 6px 0 #000; }
+.sf-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
+.sf-badge, .sf-badge:hover { color: #fff; }
+.shop a.sf-badge { color: #fff; }
+.sf-badge {
+  display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box; height: 58px; padding: 0 22px 0 16px;
+  border-radius: 14px; background: #000; text-decoration: none;
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", "Archivo", "Archivo Fallback", sans-serif;
+}
+.sf-badge img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+.sf-badge span { display: grid; line-height: 1.05; }
+.sf-badge small { font-size: .75rem; font-weight: 500; }
+.sf-badge b { font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; }
+.sf-badge:hover { background: #2b2b2b; }
+.sf-badge:focus-visible, .sf-get:focus-visible, .sf-chip:focus-visible, .sf-search input:focus-visible { outline: 3px solid var(--tab); outline-offset: 3px; }
+.shop a.sf-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.sf-tools { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
+.sf-search input {
+  height: 44px; width: min(100%, 260px); padding: 0 16px; border: 2px solid #000; border-radius: 22px;
+  background: #fff; color: #000; font: 400 1rem "Archivo", "Archivo Fallback", sans-serif; box-sizing: border-box;
+}
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-chip {
+  min-height: 44px; padding: 0 18px; border: 2px solid #000; border-radius: 22px; background: #fff; color: #000;
+  font: 700 .9375rem "Archivo", "Archivo Fallback", sans-serif; cursor: pointer;
+}
+.sf-chip[aria-pressed="true"] { background: var(--tab); }
+.sf-chip:hover { background: #E8E8E8; }
+.sf-chip[aria-pressed="true"]:hover { background: var(--tab); }
+
+.sf-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.sf-card {
+  display: grid; gap: 14px; align-content: start; padding: 20px; color: #000; background: #fff;
+  border: 1px solid #989898; box-shadow: 0 0 0 1px #fff, 0 0 0 4px #D8D8D8, 0 0 0 5px #000;
+}
+.sf-card__top { display: flex; gap: 14px; align-items: center; }
+.sf-card h3 { font: 800 1.375rem/1.1 "Archivo", "Archivo Fallback", sans-serif; }
+.shop .sf-card h3 a { text-decoration: none; }
+.shop .sf-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sf-meta { font-size: .8125rem; color: #3D3D3D; }
+.sf-desc { font-size: .9375rem; line-height: 1.45; }
+.sf-card__foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: auto; padding-top: 4px; }
+.shop a.sf-get, .sf-get {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 84px; min-height: 40px; padding: 0 20px;
+  border-radius: 20px; background: #000; color: #fff; font: 700 1rem "Archivo", "Archivo Fallback", sans-serif; text-decoration: none;
+}
+.shop a.sf-get:hover { background: #2b2b2b; }
+.sf-get--soon { background: #fff; color: #000; border: 2px solid #000; }
+.sf-none { color: #fff; font-size: 1.0625rem; }
+@media (max-width: 760px) { .sf-feature__body { grid-template-columns: 1fr; } }
