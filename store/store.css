@@ -39,3 +39,6 @@
 .plan small { color: #3D3D3D; font-size: .875rem; }
 .plan:has(input:checked) { background: var(--tab); }
 .plan:has(input:focus-visible) { outline: 3px solid #000; outline-offset: 2px; }
+.check--trial { padding: 10px 12px; border: 2px solid #000; background: #fff; }
+.check--trial input { accent-color: #168A3E; }
+.check--trial b { color: #0F6B2F; }

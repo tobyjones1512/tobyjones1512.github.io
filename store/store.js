@@ -114,7 +114,13 @@
           const keys = Object.keys(cfgProduct.plans || {});
           const plans = keys.length ? cfgProduct.plans : { [cfgProduct.defaultPlan || 'yearly']: cfgProduct };
           const want = params.get('plan');
-          const pick = (k) => { chosen = { key: k, ...plans[k] }; paint(); };
+          const trialKey = Object.keys(plans).find((k) => plans[k].trial);
+        const otherKey = Object.keys(plans).find((k) => !plans[k].trial);
+        const pick = (k) => {
+          chosen = { key: k, ...plans[k] }; paint();
+          for (const r of document.querySelectorAll('#plans input')) r.checked = r.value === k;
+          $('#trial').checked = k === trialKey;
+        };
           pick(plans[want] ? want : (plans[cfgProduct.defaultPlan] ? cfgProduct.defaultPlan : Object.keys(plans)[0]));
           if (Object.keys(plans).length > 1) {
             const box = $('#plans');
@@ -130,6 +136,15 @@
               text.append(b, sm); label.append(input, text); box.append(label);
             }
             show(box);
+          }
+          // A green "Free Trial Enabled" box for products with a trial plan and a plan without one.
+          // Ticked while the trial plan is chosen. Ticking it moves the buyer to the trial plan; unticking moves them to the other plan.
+          if (trialKey && otherKey) {
+            const t = plans[trialKey].trial;
+            $('#trial-text').textContent = `${t.count}-${({ DAY: 'day', WEEK: 'week', MONTH: 'month', YEAR: 'year' }[t.unit] || 'day')} free trial on the ${INTERVAL[plans[trialKey].interval] || plans[trialKey].interval}ly plan`;
+            $('#trial').checked = chosen.key === trialKey;
+            $('#trial').addEventListener('change', (e) => pick(e.target.checked ? trialKey : otherKey));
+            show($('#trial-toggle'));
           }
         };
 
