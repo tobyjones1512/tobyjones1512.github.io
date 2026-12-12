@@ -127,3 +127,6 @@
 .sf-none { font-size: 1.0625rem; }
 .sf-more { padding-top: 8px; border-top: 2px solid var(--ink); }
 @media (max-width: 760px) { .sf-feature { grid-template-columns: 1fr; } }
+
+button.sf-get { cursor: pointer; }
+.sf-card__foot form { margin: 0; }

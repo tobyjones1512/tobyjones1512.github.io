@@ -819,3 +819,5 @@ a.tile:hover .tile__body { color: var(--ink); }
 .faqlist__item[open] summary::after { content: "\2212"; }
 .faqlist__item p { margin-top: 10px; color: color-mix(in srgb, currentColor 78%, transparent); max-width: 62ch; }
 .faqlist__item summary:focus-visible { outline: 3px solid var(--field); outline-offset: 4px; }
+
+.hero__buy { display: inline-flex; margin: 0; }
