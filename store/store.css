@@ -131,3 +131,4 @@
 button.sf-get { cursor: pointer; }
 .sf-card__foot form { margin: 0; }
 .sf-card__foot { flex-wrap: wrap; }
+.sf-get--wide { min-width: 0; padding: 0 16px; white-space: nowrap; }
