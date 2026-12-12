@@ -17,6 +17,7 @@ export const PRODUCTS = {
     currency: 'GBP',
     file: 'pigeon/Pigeon.dmg',
     filename: 'Pigeon.dmg',
+    freeDownload: true,     // the same app, free to get: without a subscription it can only receive. Sending needs an active licence.
     defaultPlan: 'annual',
     plans: {
       weekly: { price: '5.00', interval: 'week', planEnv: 'PAYPAL_PLAN_PIGEON_WEEKLY' },

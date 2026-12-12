@@ -57,6 +57,7 @@ async function route(req, env) {
   if (m === 'POST' && path === '/verify/start') return verifyStart(req, env);
   if (m === 'POST' && path === '/verify/complete') return verifyComplete(req, env);
   if (m === 'GET' && path === '/download') return download(url, env);
+  if (m === 'GET' && path === '/download/free') return freeDownload(url, env);
   if (m === 'POST' && path === '/activate/redeem') return redeem(req, env);
   if ((m === 'GET' || m === 'POST') && path === '/status') return status(req, url, env);
   if (m === 'GET' && path === '/manage/info') return manageInfo(url, env);
@@ -121,7 +122,7 @@ async function config(env) {
     }
     const d = plans[p.defaultPlan];
     // price, interval, planId and trial of the default plan stay at the top level for older pages.
-    out[k] = { name: p.name, currency: p.currency, defaultPlan: p.defaultPlan, plans, price: d.price, interval: d.interval, planId: d.planId, trial: d.trial };
+    out[k] = { name: p.name, currency: p.currency, freeDownload: !!p.freeDownload, defaultPlan: p.defaultPlan, plans, price: d.price, interval: d.interval, planId: d.planId, trial: d.trial };
   }
   return json({
     env: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox',
@@ -286,6 +287,22 @@ async function download(url, env) {
       'content-disposition': `attachment; filename="${product.filename}"`,
       'content-length': String(obj.size),
       'cache-control': 'no-store',
+    },
+  });
+}
+
+// Apps marked freeDownload can be downloaded without a licence (for example to receive files). No token, nothing recorded.
+async function freeDownload(url, env) {
+  const product = PRODUCTS[url.searchParams.get('product')];
+  if (!product?.freeDownload) throw new HttpError(404, 'Not found');
+  const obj = env.DOWNLOADS ? await env.DOWNLOADS.get(product.file) : null;
+  if (!obj) throw new HttpError(404, 'The download is not available yet. Please contact support.');
+  return new Response(obj.body, {
+    headers: {
+      'content-type': 'application/octet-stream',
+      'content-disposition': `attachment; filename="${product.filename}"`,
+      'content-length': String(obj.size),
+      'cache-control': 'public, max-age=300',
     },
   });
 }

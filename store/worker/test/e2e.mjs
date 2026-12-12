@@ -38,6 +38,7 @@ try {
   assert.deepEqual([pc.plans.weekly.price, pc.plans.weekly.interval, pc.plans.weekly.planId], ['5.00', 'week', 'P-PGW']);
   assert.deepEqual(pc.plans.weekly.trial, { count: 3, unit: 'DAY', price: '0' });
   assert.deepEqual([pc.plans.annual.price, pc.plans.annual.interval, pc.plans.annual.planId, pc.plans.annual.trial], ['25.00', 'year', 'P-PGA', null]);
+  assert.equal(pc.freeDownload, true); assert.equal(cfg.products.igroup.freeDownload, false);
   assert.equal(pc.price, '25.00'); assert.equal(pc.planId, 'P-PGA'); // top level mirrors the default plan
 
   // purchase: buyer approves the subscription in PayPal, the page then tells the Worker
@@ -176,6 +177,11 @@ try {
   const pwMail = mock.emails.find((e) => /Pigeon trial has started/.test(e.subject) && e.to[0] === 'pw@example.com');
   assert.ok(pwMail); assert.match(pwMail.text, /£5 on/); assert.match(pwMail.text, /every week at £5/); assert.match(pwMail.html, /\/pigeon\/support\.html/);
   assert.equal(await (await fetch(`${API}/download?t=${pwb.downloadToken}`)).text(), 'PIGEONDATA');  // Pigeon downloads its own file
+
+  // Pigeon is free to download (to receive); iGroup is not
+  assert.equal(await (await fetch(`${API}/download/free?product=pigeon`)).text(), 'PIGEONDATA');
+  assert.equal((await fetch(`${API}/download/free?product=igroup`)).status, 404);
+  assert.equal((await fetch(`${API}/download/free?product=nope`)).status, 404);
 
   const pa = { product: 'pigeon', plan: 'annual', email: 'pa@example.com', terms: true, subscriptionId: 'I-PGA1' };
   const pab = (await call('POST', '/purchase/capture', pa)).body;

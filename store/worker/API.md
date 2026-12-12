@@ -7,6 +7,7 @@ or server keys, only a per-device token it is given after the user proves who th
 - **Base URL:** `https://caffeine-store.tobyjones1512.workers.dev/api` (call it `API_BASE`; keep it in one constant so it can be moved to a custom domain later).
 - **App id (`APP_ID`):** the key in `src/products.js`. Today: `igroup` (iGroup) and `pigeon` (Pigeon). New apps get their own id. It is the `app` value in the activation URL below.
 - **One app per licence.** A licence only activates the app it was bought for: an iGroup licence cannot activate Pigeon, and a Pigeon licence cannot activate iGroup (the activation page answers "We could not find a purchase with those details").
+- **Free download.** A product with `freeDownload: true` (Pigeon) can be downloaded by anyone at `GET {API_BASE}/download/free?product=APP_ID`, with no licence. Without a subscription that app is receive-only; the app must check `status` before it lets the user do the paid thing (sending, for Pigeon).
 - **Plans.** A product can have several plans (Pigeon: weekly £5 with a 3 day trial, annual £25). The app never needs to know which: `status` answers the same for every plan.
 - **Activation page:** `https://thecaffeinemediacompany.com/store/activate/`
 - All responses are JSON. Requests with a body use `Content-Type: application/json`.

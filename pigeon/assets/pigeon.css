@@ -38,7 +38,7 @@ html.pigeon body, body.pigeon { background: var(--bg); color: var(--text); }
 .pigeon .made-in { color: var(--dim); margin-top: 32px; }
 .pigeon .made-in a { color: var(--accent); }
 
-.pg a:not(.buy-badge):not(.btn) { color: var(--accent); text-underline-offset: 3px; }
+.pg a:not(.buy-badge):not(.btn):not(.pg-free) { color: var(--accent); text-underline-offset: 3px; }
 .pg { padding-bottom: var(--sec); }
 .pg h1, .pg h2, .pg h3 { color: var(--text); }
 
@@ -170,3 +170,14 @@ html.pigeon body, body.pigeon { background: var(--bg); color: var(--text); }
 
 .pigeon .doc-list { list-style: disc; padding-left: 1.25rem; display: grid; gap: 8px; }
 .pigeon .doc-list li { display: list-item; }
+
+/* Free to receive */
+.pg-hero__free { margin-top: 16px; max-width: 46ch; padding: 12px 16px; border-radius: 14px; background: var(--tint); color: var(--text); }
+.pg-buy__free[hidden] { display: none; }
+.pg-free {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 12px;
+  border: 2px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 700;
+}
+.pg-free:hover { background: var(--accent); color: var(--on-accent); }
+.pg .pg-free { color: var(--accent); }
+.pg .pg-free:hover { color: var(--on-accent); }
