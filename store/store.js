@@ -55,7 +55,7 @@
   // Fixed copy per app. Names, prices and trials come from the API; this is only wording for the page.
   const COPY = {
     igroup: { name: 'iGroup', lede: 'Tabs for every window on your Mac. One yearly subscription, cancel any time.', support: '/igroup/support.html' },
-    pigeon: { name: 'Pigeon', lede: 'Private file delivery over Tor. Pay weekly or yearly, cancel any time.', support: '/pigeon/support.html' },
+    pigeon: { name: 'Pigeon', lede: 'Private file delivery over Tor. A subscription is needed to send files (receiving is free). Pay weekly or yearly, cancel any time.', support: '/pigeon/support.html' },
   };
   const INTERVAL = { day: 'day', week: 'week', month: 'month', year: 'year' };
   const money = (v) => String(v).replace(/\.00$/, '');
