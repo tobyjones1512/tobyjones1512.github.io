@@ -125,7 +125,7 @@
           if (Object.keys(plans).length > 1) {
             const box = $('#plans');
             for (const [k, pl] of Object.entries(plans)) {
-              const label = document.createElement('label'); label.className = 'plan';
+              const label = document.createElement('label'); label.className = 'planopt';
               const input = document.createElement('input'); input.type = 'radio'; input.name = 'plan'; input.value = k; input.checked = k === chosen.key;
               input.addEventListener('change', () => pick(k));
               const text = document.createElement('span');
