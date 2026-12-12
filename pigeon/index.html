@@ -3,36 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pigeon - private file delivery over Tor for Mac</title>
-<meta name="description" content="Pigeon sends files and folders privately from your Mac. Peer to peer over Tor, encrypted with AES-256 and a password before it leaves. No cloud, no account, no size limit. Free to receive.">
+<title>Pigeon: Secure Peer-to-Peer File Sharing over Tor for Mac</title>
+<meta name="description" content="Send files and folders privately from your Mac. Encrypted, peer-to-peer file sharing over Tor with no cloud, no account and no size limit. Free to receive.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Toby Jones">
 <meta property="og:site_name" content="Caffeine Media">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecaffeinemediacompany.com/pigeon/">
-<meta property="og:title" content="Pigeon - private file delivery over Tor for Mac">
-<meta property="og:description" content="Send files and folders privately. Peer to peer over Tor, encrypted with a password before they leave your Mac.">
-<meta property="og:image" content="https://thecaffeinemediacompany.com/pigeon/assets/app-icon.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pigeon - private file delivery over Tor for Mac">
-<meta name="twitter:description" content="Send files and folders privately. Peer to peer over Tor, encrypted with a password before they leave your Mac.">
-<meta name="twitter:image" content="https://thecaffeinemediacompany.com/pigeon/assets/app-icon.png">
+<meta property="og:title" content="Pigeon: Secure Peer-to-Peer File Sharing over Tor for Mac">
+<meta property="og:description" content="Encrypted, peer-to-peer file sharing over Tor for Mac. No cloud, no account, no size limit. Free to receive, subscribe to send.">
+<meta property="og:image" content="https://thecaffeinemediacompany.com/pigeon/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pigeon, secure peer-to-peer file sharing over Tor for Mac, with the Pigeon app icon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pigeon: Secure Peer-to-Peer File Sharing over Tor for Mac">
+<meta name="twitter:description" content="Encrypted, peer-to-peer file sharing over Tor for Mac. No cloud, no account, no size limit. Free to receive, subscribe to send.">
+<meta name="twitter:image" content="https://thecaffeinemediacompany.com/pigeon/assets/social-card.png">
+<meta name="twitter:image:alt" content="Pigeon, secure peer-to-peer file sharing over Tor for Mac, with the Pigeon app icon">
 <meta name="theme-color" content="#5B4CF0">
 <link rel="canonical" href="https://thecaffeinemediacompany.com/pigeon/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="assets/pigeon.css?v=3">
+<link rel="stylesheet" href="assets/pigeon.css?v=4">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
+ "@id": "https://thecaffeinemediacompany.com/pigeon/#app",
  "name": "Pigeon",
+ "alternateName": "Pigeon file sharing for Mac",
  "applicationCategory": "UtilitiesApplication",
+ "applicationSubCategory": "Secure file sharing",
  "operatingSystem": "macOS 13 or later",
- "description": "Pigeon sends files and folders privately from your Mac. Peer to peer over Tor, encrypted with AES-256 and a password before it leaves. No cloud upload, no account, no size limit. Free to receive, a subscription is needed to send.",
+ "description": "Pigeon is a Mac app for secure, peer-to-peer file sharing. Files and folders are encrypted with AES-256-GCM and a password on your Mac, then delivered straight to the receiver over Tor onion services. No cloud upload, no account, no size limit. Free to receive; a subscription is needed to send.",
  "url": "https://thecaffeinemediacompany.com/pigeon/",
  "image": "https://thecaffeinemediacompany.com/pigeon/assets/app-icon.png",
+ "screenshot": [
+  "https://thecaffeinemediacompany.com/pigeon/assets/send-light.png",
+  "https://thecaffeinemediacompany.com/pigeon/assets/receive-light.png"
+ ],
+ "isAccessibleForFree": true,
  "author": {
+  "@type": "Person",
+  "name": "Toby Jones",
+  "url": "https://thecaffeinemediacompany.com/"
+ },
+ "publisher": {
   "@type": "Organization",
   "name": "Caffeine Media",
   "url": "https://thecaffeinemediacompany.com/"
@@ -43,32 +62,83 @@
    "name": "Free download, to receive files",
    "price": "0",
    "priceCurrency": "GBP",
+   "availability": "https://schema.org/InStock",
    "url": "https://thecaffeinemediacompany.com/pigeon/"
-  },
-  {
-   "@type": "Offer",
-   "name": "Weekly, to send files, with a 3 day free trial",
-   "price": "5.00",
-   "priceCurrency": "GBP",
-   "url": "https://thecaffeinemediacompany.com/store/checkout/?product=pigeon&plan=weekly"
   },
   {
    "@type": "Offer",
    "name": "Yearly, to send files",
    "price": "25.00",
    "priceCurrency": "GBP",
+   "availability": "https://schema.org/InStock",
    "url": "https://thecaffeinemediacompany.com/store/checkout/?product=pigeon&plan=annual"
+  },
+  {
+   "@type": "Offer",
+   "name": "Weekly, to send files, with a 3 day free trial",
+   "price": "5.00",
+   "priceCurrency": "GBP",
+   "availability": "https://schema.org/InStock",
+   "url": "https://thecaffeinemediacompany.com/store/checkout/?product=pigeon&plan=weekly"
   }
  ],
- "keywords": "private file transfer Mac, send files over Tor, encrypted file sharing macOS, peer to peer file transfer, OnionShare alternative Mac",
+ "keywords": "secure file sharing, peer to peer file sharing, encrypted file transfer, send files over Tor, private file transfer Mac, OnionShare alternative, anonymous file sharing, send large files securely",
  "featureList": [
-  "Peer to peer transfers over Tor onion services",
+  "Peer-to-peer file transfer over Tor onion services",
   "AES-256-GCM encryption with a password",
-  "No cloud upload, no account, no size limit",
+  "No cloud upload, no account, no file size limit",
   "Tor built in",
-  "Receives from Tor Browser shares and OnionShare links"
+  "Receives Tor Browser shares and OnionShare links"
  ],
  "inLanguage": "en-GB"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thecaffeinemediacompany.com/pigeon/",
+ "url": "https://thecaffeinemediacompany.com/pigeon/",
+ "name": "Pigeon: Secure Peer-to-Peer File Sharing over Tor for Mac",
+ "description": "X Encrypted, peer-to-peer file sharing over Tor with no cloud upload, no account and no size limit. Free to receive.",
+ "inLanguage": "en-GB",
+ "primaryImageOfPage": {
+  "@type": "ImageObject",
+  "url": "https://thecaffeinemediacompany.com/pigeon/assets/social-card.png",
+  "width": 1200,
+  "height": 630
+ },
+ "about": {
+  "@id": "https://thecaffeinemediacompany.com/pigeon/#app"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Caffeine Media",
+  "url": "https://thecaffeinemediacompany.com/"
+ },
+ "breadcrumb": {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Caffeine Media",
+    "item": "https://thecaffeinemediacompany.com/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Apps & Games",
+    "item": "https://thecaffeinemediacompany.com/apps/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Pigeon",
+    "item": "https://thecaffeinemediacompany.com/pigeon/"
+   }
+  ]
+ }
 }
 </script>
 <script type="application/ld+json">
@@ -81,7 +151,23 @@
    "name": "What is Pigeon?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pigeon is a Mac app for sending files and folders privately. Everything is encrypted on your Mac with a password, then delivered straight to the receiver over Tor. There is no cloud upload and no account."
+    "text": "Pigeon is a Mac app for secure, peer-to-peer file sharing. You drop in a file or folder, Pigeon encrypts it on your Mac with a password, and it is delivered straight to the receiver over Tor. There is no cloud upload and no account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Pigeon really peer to peer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Files go directly from the sender's Mac to the receiver over Tor onion services, using a BitTorrent-style protocol. They are never uploaded to a server of ours or anyone else's, so there is no cloud copy to leak, scan or subpoena."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Pigeon end-to-end encrypted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every file is encrypted on your Mac with AES-256-GCM and your password before it leaves, and it is decrypted only on the receiver's Mac with that password. Nothing in between can read it."
    }
   },
   {
@@ -89,15 +175,15 @@
    "name": "How private is it?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Every file is encrypted with AES-256-GCM and your password before it leaves your Mac. Transfers run only over Tor onion services, so neither side sees the other's IP address. There are no servers holding your files and no accounts to sign up for."
+    "text": "Transfers run only over Tor onion services, so neither side sees the other's IP address, and the files are encrypted with a password you choose to share separately. There are no servers holding your files and no accounts to sign up for."
    }
   },
   {
    "@type": "Question",
-   "name": "Is it fast?",
+   "name": "How do I send a file securely?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not as fast as a direct download. Tor routes traffic through several relays, which is how it hides both ends, and that makes transfers slower than an ordinary upload or a cloud link. Pigeon is built for privacy first, so it suits files that matter more than speed."
+    "text": "Open Pigeon, drop a file or folder onto the Send tab, and Pigeon gives you a share code and a password. Send the code and the password to the receiver by two different routes, such as a message and a phone call, and keep Pigeon open until they have it."
    }
   },
   {
@@ -118,7 +204,23 @@
   },
   {
    "@type": "Question",
-   "name": "Is there a size limit?",
+   "name": "What is Tor, and do I need to install it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tor is a network that routes traffic through several relays to hide who is talking to whom. You do not need to install it: Tor is built into Pigeon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it fast?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not as fast as a direct download. Tor routes traffic through several relays, which is how it hides both ends, and that makes transfers slower than an ordinary upload or a cloud link. Pigeon is built for privacy first, so it suits files that matter more than speed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a file size limit?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "No. Files go peer to peer, so there is no cloud storage and no size cap. Large files simply take longer over Tor."
@@ -126,10 +228,18 @@
   },
   {
    "@type": "Question",
-   "name": "Do I need to install Tor?",
+   "name": "How is Pigeon different from cloud sharing, email or WeTransfer?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Tor is built into the app."
+    "text": "Cloud links and email attachments put a copy of your file on someone else's server, where it can be stored, scanned or breached. Pigeon never uploads your file anywhere: it goes from your Mac to theirs, encrypted, over Tor. The trade-off is speed, and that the receiver needs Pigeon or Tor Browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is Pigeon different from OnionShare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both share files over Tor onion services. Pigeon is a native Mac app with Tor built in, and it can also receive OnionShare links, so the two work together."
    }
   },
   {
@@ -137,7 +247,7 @@
    "name": "What does it cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £5 a week with a 3 day free trial, or £25 a year. Cancel any time. If you cancel during the free trial you are not charged."
+    "text": "Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged."
    }
   },
   {
@@ -171,7 +281,7 @@
   <a class="nav__back" href="../apps/index.html"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to Apps &amp; Games</a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#how">How it works</a>
-    <a href="#privacy">Privacy</a>
+    <a href="#privacy">Security</a>
     <a href="#compatibility">Tor Browser</a>
     <a href="#faq">FAQ</a>
     <a href="support.html" target="_blank" rel="noopener">Support</a>
@@ -183,8 +293,9 @@
 
 <section class="pg-hero wrap" aria-labelledby="title">
   <div>
-    <h1 id="title"><span class="pg-hero__name">Pigeon</span><span class="pg-hero__tag">Private file delivery over Tor</span></h1>
-    <p class="pg-hero__lede">Drop in a file or folder and it is encrypted with a password on your Mac, then delivered straight to the receiver over Tor. No cloud upload, no account, no size limit.</p>
+    <p class="pg-hero__eyebrow">Secure peer-to-peer file sharing for Mac</p>
+    <h1 id="title"><span class="pg-hero__name">Pigeon</span> <span class="pg-hero__tag">Private file delivery over Tor</span></h1>
+    <p class="pg-hero__lede">Drop in a file or folder and Pigeon encrypts it with a password on your Mac, then delivers it straight to the receiver over Tor. It is encrypted, peer-to-peer file transfer with no cloud upload, no account and no size limit.</p>
     <p class="pg-hero__free"><b>Free to receive.</b> Anyone can download Pigeon and receive files at no cost. A subscription is only needed to send.</p>
     <div class="pg-buy">
       <div class="pg-buy__btns">
@@ -203,18 +314,20 @@
   </div>
   <div class="pg-hero__shots">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/send-dark.png">
-      <img src="assets/send-light.png" width="1080" height="1384" alt="Pigeon's Send tab: a drop area that says Drop a file or folder, with AES-256, Tor onion and Peer to peer badges, and a Connected to Tor status">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/send-dark.webp" type="image/webp">
+      <source srcset="assets/send-light.webp" type="image/webp">
+      <img src="assets/send-light.png" width="1080" height="1384" fetchpriority="high" alt="Pigeon's Send screen for secure file sharing on Mac: drop a file or folder to encrypt it with AES-256 and send it peer to peer over Tor, with a Connected to Tor status">
     </picture>
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/receive-dark.png">
-      <img src="assets/receive-light.png" width="1080" height="1384" alt="Pigeon's Receive tab: boxes for the share code and the password, and a Save to folder" loading="lazy">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/receive-dark.webp" type="image/webp">
+      <source srcset="assets/receive-light.webp" type="image/webp">
+      <img src="assets/receive-light.png" width="1080" height="1384" loading="lazy" alt="Pigeon's Receive screen: paste the share code, enter the password and choose where to save the encrypted file">
     </picture>
   </div>
 </section>
 
 <section class="pg-sec wrap" id="how" aria-labelledby="how-h">
-  <h2 id="how-h" class="pg-h">Send. Receive. That's it.</h2>
+  <h2 id="how-h" class="pg-h">How secure file sharing works.</h2>
   <div class="pg-cards">
     <div class="pg-card">
       <span class="tag">Sending</span>
@@ -240,13 +353,22 @@
 </section>
 
 <section class="pg-sec wrap" id="privacy" aria-labelledby="priv-h">
-  <h2 id="priv-h" class="pg-h">Private by design.</h2>
+  <h2 id="priv-h" class="pg-h">Encrypted. Peer to peer. Private.</h2>
   <div class="pg-cards pg-cards--3">
-    <div class="pg-card"><h3>AES-256-GCM</h3><p>Every file is encrypted with AES-256-GCM and your password before it leaves your Mac. Without the password, what travels is unreadable.</p></div>
-    <div class="pg-card"><h3>Tor onion services</h3><p>Transfers use a BitTorrent-style protocol that runs only over Tor onion services. Neither side sees the other's IP address.</p></div>
+    <div class="pg-card"><h3>AES-256-GCM encryption</h3><p>Every file is encrypted with AES-256-GCM and your password before it leaves your Mac. Without the password, what travels is unreadable.</p></div>
+    <div class="pg-card"><h3>Peer to peer over Tor</h3><p>Transfers use a BitTorrent-style protocol that runs only over Tor onion services. Neither side sees the other's IP address.</p></div>
     <div class="pg-card"><h3>No servers, no accounts</h3><p>There is no cloud upload, no account to make and no size limit. Your files are never stored on a server of ours or anyone else's.</p></div>
   </div>
   <p class="pg-honest">Honest note: Tor is slower than a direct download, because it passes your traffic through several relays to hide both ends. Pigeon trades speed for privacy.</p>
+</section>
+
+<section class="pg-sec wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h" class="pg-h">Why not a cloud link?</h2>
+  <div class="pg-cards">
+    <div class="pg-card"><h3>Cloud and email keep a copy</h3><p>Services like WeTransfer, Dropbox links and email attachments put your file on someone else's server, where it can be stored, scanned or breached. Pigeon never uploads your file anywhere. It goes from your Mac to theirs, encrypted, so there is nothing to leak.</p></div>
+    <div class="pg-card"><h3>Made for sensitive files</h3><p>Use it for contracts, medical records, source material, unreleased work or anything else you would rather not leave on a server. Send large files securely too: there is no size limit, only the speed of Tor.</p></div>
+  </div>
+  <p class="pg-honest">The trade-off: Tor is slower than a cloud link, and the receiver needs Pigeon or Tor Browser.</p>
 </section>
 
 <section class="pg-sec wrap" id="compatibility" aria-labelledby="compat-h">
@@ -259,30 +381,36 @@
 </section>
 
 <section class="pg-sec wrap" id="needs" aria-labelledby="needs-h">
-  <h2 id="needs-h" class="pg-h">What it needs.</h2>
+  <h2 id="needs-h" class="pg-h">Requirements and pricing.</h2>
   <dl class="pg-facts">
     <div><dt>System</dt><dd>macOS 13 Ventura or later.</dd></div>
     <div><dt>Tor</dt><dd>Built into the app. There is nothing else to install.</dd></div>
     <div><dt>Price</dt><dd>Receiving is free. Sending needs a subscription: &pound;5 a week with a 3 day free trial, or &pound;25 a year. Bought direct through PayPal. Cancel any time. Up to 5 Macs on one subscription.</dd></div>
     <div><dt>Your data</dt><dd>No account and no tracking. The app collects nothing. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></dd></div>
   </dl>
+  <p class="pg-links">More from Caffeine Media: <a href="../apps/index.html">all apps and games</a>, <a href="../igroup/index.html">iGroup, tabs for every window on your Mac</a>, <a href="support.html">Pigeon support</a>.</p>
   <p class="made-in">Created by <a href="https://thecaffeinemediacompany.com">Toby Jones</a> in England, UK</p>
 </section>
 
 <section class="section faq-section" id="faq">
   <div class="wrap">
     <header class="head">
-      <h2>Questions, answered.</h2>
+      <h2>Secure file sharing questions, answered.</h2>
     </header>
     <div class="faqlist">
-      <details class="faqlist__item"><summary>What is Pigeon?</summary><p>Pigeon is a Mac app for sending files and folders privately. Everything is encrypted on your Mac with a password, then delivered straight to the receiver over Tor. There is no cloud upload and no account.</p></details>
-      <details class="faqlist__item"><summary>How private is it?</summary><p>Every file is encrypted with AES-256-GCM and your password before it leaves your Mac. Transfers run only over Tor onion services, so neither side sees the other's IP address. There are no servers holding your files and no accounts to sign up for.</p></details>
-      <details class="faqlist__item"><summary>Is it fast?</summary><p>Not as fast as a direct download. Tor routes traffic through several relays, which is how it hides both ends, and that makes transfers slower than an ordinary upload or a cloud link. Pigeon is built for privacy first, so it suits files that matter more than speed.</p></details>
+      <details class="faqlist__item"><summary>What is Pigeon?</summary><p>Pigeon is a Mac app for secure, peer-to-peer file sharing. You drop in a file or folder, Pigeon encrypts it on your Mac with a password, and it is delivered straight to the receiver over Tor. There is no cloud upload and no account.</p></details>
+      <details class="faqlist__item"><summary>Is Pigeon really peer to peer?</summary><p>Yes. Files go directly from the sender's Mac to the receiver over Tor onion services, using a BitTorrent-style protocol. They are never uploaded to a server of ours or anyone else's, so there is no cloud copy to leak, scan or subpoena.</p></details>
+      <details class="faqlist__item"><summary>Is Pigeon end-to-end encrypted?</summary><p>Yes. Every file is encrypted on your Mac with AES-256-GCM and your password before it leaves, and it is decrypted only on the receiver's Mac with that password. Nothing in between can read it.</p></details>
+      <details class="faqlist__item"><summary>How private is it?</summary><p>Transfers run only over Tor onion services, so neither side sees the other's IP address, and the files are encrypted with a password you choose to share separately. There are no servers holding your files and no accounts to sign up for.</p></details>
+      <details class="faqlist__item"><summary>How do I send a file securely?</summary><p>Open Pigeon, drop a file or folder onto the Send tab, and Pigeon gives you a share code and a password. Send the code and the password to the receiver by two different routes, such as a message and a phone call, and keep Pigeon open until they have it.</p></details>
       <details class="faqlist__item"><summary>Do I need a subscription to receive files?</summary><p>No. Pigeon is free to download and receive with. A subscription is only needed to send files.</p></details>
       <details class="faqlist__item"><summary>Does the person receiving need Pigeon?</summary><p>They need Pigeon or Tor Browser. Pigeon is free to download and use for receiving, so there is nothing to buy. People without Pigeon can also download a share in Tor Browser, and Pigeon can receive OnionShare links.</p></details>
-      <details class="faqlist__item"><summary>Is there a size limit?</summary><p>No. Files go peer to peer, so there is no cloud storage and no size cap. Large files simply take longer over Tor.</p></details>
-      <details class="faqlist__item"><summary>Do I need to install Tor?</summary><p>No. Tor is built into the app.</p></details>
-      <details class="faqlist__item"><summary>What does it cost?</summary><p>Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £5 a week with a 3 day free trial, or £25 a year. Cancel any time. If you cancel during the free trial you are not charged.</p></details>
+      <details class="faqlist__item"><summary>What is Tor, and do I need to install it?</summary><p>Tor is a network that routes traffic through several relays to hide who is talking to whom. You do not need to install it: Tor is built into Pigeon.</p></details>
+      <details class="faqlist__item"><summary>Is it fast?</summary><p>Not as fast as a direct download. Tor routes traffic through several relays, which is how it hides both ends, and that makes transfers slower than an ordinary upload or a cloud link. Pigeon is built for privacy first, so it suits files that matter more than speed.</p></details>
+      <details class="faqlist__item"><summary>Is there a file size limit?</summary><p>No. Files go peer to peer, so there is no cloud storage and no size cap. Large files simply take longer over Tor.</p></details>
+      <details class="faqlist__item"><summary>How is Pigeon different from cloud sharing, email or WeTransfer?</summary><p>Cloud links and email attachments put a copy of your file on someone else's server, where it can be stored, scanned or breached. Pigeon never uploads your file anywhere: it goes from your Mac to theirs, encrypted, over Tor. The trade-off is speed, and that the receiver needs Pigeon or Tor Browser.</p></details>
+      <details class="faqlist__item"><summary>How is Pigeon different from OnionShare?</summary><p>Both share files over Tor onion services. Pigeon is a native Mac app with Tor built in, and it can also receive OnionShare links, so the two work together.</p></details>
+      <details class="faqlist__item"><summary>What does it cost?</summary><p>Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged.</p></details>
       <details class="faqlist__item"><summary>Which Macs does it run on?</summary><p>Any Mac running macOS 13 Ventura or later.</p></details>
       <details class="faqlist__item"><summary>Can I use it on more than one Mac?</summary><p>Yes, up to 5 Macs on one subscription. Activate each one from the app. You only need to activate a Mac to send. Receiving needs no activation.</p></details>
     </div>
