@@ -184,3 +184,12 @@ html.pigeon body, body.pigeon { background: var(--bg); color: var(--text); }
 /* SEO eyebrow and links */
 .pg-hero__eyebrow { margin: 0 0 14px; color: var(--dim); font: 700 .875rem/1.3 "Archivo", "Archivo Fallback", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .pg-links { margin-top: 24px; color: var(--dim); max-width: 70ch; }
+
+/* Checkout alignment: plans, trial toggle and terms share one box, one left edge, one control size */
+.pigeon .plan, .pigeon .check--trial, .pigeon #terms-box, .pigeon .check:has(#terms) { box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); gap: 12px; }
+.pigeon .plan:has(input:checked) { border-color: var(--accent); }
+.pigeon .plan input, .pigeon .check input { width: 20px; height: 20px; margin: 0; flex: none; }
+.pigeon .plan, .pigeon .check--trial { align-items: center; }
+.pigeon .check:has(#terms) { align-items: flex-start; }
+.pigeon .check:has(#terms) input { margin-top: 1px; }
+.pigeon .plan > span, .pigeon .check--trial > span { line-height: 1.35; }
