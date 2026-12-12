@@ -130,3 +130,4 @@
 
 button.sf-get { cursor: pointer; }
 .sf-card__foot form { margin: 0; }
+.sf-card__foot { flex-wrap: wrap; }
