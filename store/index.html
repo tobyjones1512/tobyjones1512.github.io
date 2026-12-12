@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/igroup/assets/igroup.css?v=2">
-<link rel="stylesheet" href="/store/store.css?v=6">
+<link rel="stylesheet" href="/store/store.css?v=10">
 </head>
 <body class="app igroup" data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,27 +23,103 @@
     <a href="/store/terms.html">Terms</a>
   </nav>
 </header>
-<main id="main" class="desk"><div class="shop">
-<h1>Caffeine Media Store</h1>
-<p class="shop__lede">Mac apps, sold direct.</p>
-<div class="win"><div class="win__tabs"><span class="tab is-on">iGroup</span></div><div class="win__body">
-<p><strong>iGroup</strong> puts windows from any Mac app into one tabbed group.</p>
-<p class="price">&pound;10 <small>per year</small></p>
-<p><a class="btn btn--ink" href="/store/checkout/?product=igroup" id="buy">Buy iGroup</a> <a class="btn btn--paper" href="/igroup/">Learn more</a></p>
-</div></div>
-<div class="win"><div class="win__tabs"><span class="tab is-on">Pigeon</span></div><div class="win__body">
-<p><strong>Pigeon</strong> sends files and folders privately, peer to peer over Tor. No cloud, no account, no size limit.</p>
-<p class="price">&pound;5 <small>per week, or &pound;25 per year</small></p>
-<p><a class="btn btn--ink" href="/store/checkout/?product=pigeon" id="buy-pigeon">Buy Pigeon</a> <a class="btn btn--paper" href="/pigeon/">Learn more</a></p>
-<p class="small">Free to receive. A subscription is only needed to send. 3 day free trial on the weekly plan.</p></div></div>
+<main id="main" class="desk"><div class="shop shop--wide">
+<header class="sf-head">
+  <h1>Caffeine Media Store</h1>
+  <p class="shop__lede">Mac apps, sold direct. Pay with PayPal or a card, no account to make, cancel any time.</p>
+</header>
+
+<section aria-labelledby="feat-h">
+  <h2 id="feat-h" class="sf-h">Featured</h2>
+  <div class="win sf-feature"><div class="win__tabs"><span class="tab is-on">iGroup</span></div>
+    <div class="win__body sf-feature__body">
+      <div class="sf-feature__text">
+        <img class="sf-icon sf-icon--lg" src="/igroup/assets/app-icon-160.png" alt="" width="96" height="96">
+        <h3>iGroup</h3>
+        <p class="sf-feature__lede">Tabs for every window on your Mac. Drag one window onto another and they share a tab bar. Safari, Pages, Keynote, Finder, anything.</p>
+        <p class="sf-price sf-price--lg">&pound;10 <small>/ year</small></p>
+        <p class="sf-actions"><a class="sf-badge" href="/store/checkout/?product=igroup" aria-label="Buy iGroup, 10 pounds per year"><img src="/igroup/assets/app-icon-160.png" width="36" height="36" alt=""><span><small>Buy direct</small><b>&pound;10 / year</b></span></a> <a class="sf-link" href="/igroup/">Learn more</a></p>
+        <p class="sf-sub">macOS 14 Sonoma or later. Cancel any time.</p>
+      </div>
+      <img class="sf-feature__shot" src="/igroup/assets/screenshots/shot-1.jpg" width="1440" height="900" alt="Safari, Pages and Keynote windows sharing one iGroup tab bar, with the Safari tab in front">
+    </div>
+  </div>
+</section>
+
+<div class="sf-tools" hidden>
+  <label class="sf-search"><span class="sr">Search apps</span><input type="search" id="sf-q" placeholder="Search apps" autocomplete="off"></label>
+  <div class="sf-chips" role="group" aria-label="Categories"><button type="button" class="sf-chip" aria-pressed="true" data-cat="all">All</button><button type="button" class="sf-chip" aria-pressed="false" data-cat="utilities">Utilities</button><button type="button" class="sf-chip" aria-pressed="false" data-cat="music">Music</button><button type="button" class="sf-chip" aria-pressed="false" data-cat="video">Video</button><button type="button" class="sf-chip" aria-pressed="false" data-cat="finance">Finance</button><button type="button" class="sf-chip" aria-pressed="false" data-cat="developer">Developer</button></div>
+</div>
+<p class="sr" id="sf-status" role="status" aria-live="polite"></p>
+
+<section class="sf-group" aria-labelledby="live-h">
+  <h2 id="live-h" class="sf-h">Available now</h2>
+  <ul class="sf-grid"><li class="sf-card" data-cat="utilities" data-name="iGroup">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/igroup/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/igroup/">iGroup</a></h3><p class="sf-meta">Utilities &middot; macOS 14 or later</p></div>
+  </div>
+  <p class="sf-desc">Puts windows from any Mac app into one tabbed group, with a shared tab bar.</p>
+  <div class="sf-card__foot"><div><p class="sf-price">&pound;10 <small>/ year</small></p></div><a class="sf-get" href="/store/checkout/?product=igroup" aria-label="Buy iGroup, 10 pounds per year">Buy</a></div>
+</li><li class="sf-card" data-cat="utilities" data-name="Pigeon">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/pigeon/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/pigeon/">Pigeon</a></h3><p class="sf-meta">Utilities &middot; macOS 13 or later</p></div>
+  </div>
+  <p class="sf-desc">Private file delivery over Tor. Peer to peer, encrypted, no cloud, no account, no size limit.</p>
+  <div class="sf-card__foot"><div><p class="sf-price">&pound;25 <small>/ year</small></p><p class="sf-sub">or &pound;5 / week. Free to receive.</p></div><a class="sf-get" href="/store/checkout/?product=pigeon" aria-label="Buy Pigeon, from 5 pounds a week or 25 pounds a year">Buy</a></div>
+</li></ul>
+</section>
+
+<section class="sf-group" aria-labelledby="soon-h">
+  <h2 id="soon-h" class="sf-h">Coming soon</h2>
+  <ul class="sf-grid"><li class="sf-card" data-cat="music" data-name="Maestro Pro">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/assets/maestro-pro-icon-160.png" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="https://maestro-pro.app">Maestro Pro</a></h3><p class="sf-meta">Music &middot; iPad, macOS, iPhone Duo</p></div>
+  </div>
+  <p class="sf-desc">Sheet music that plays along: notes light up as they sound and the page turns itself.</p>
+  <div class="sf-card__foot"><div><p class="sf-price sf-price--soon">Coming soon</p></div><span class="sf-get sf-get--soon">Soon</span></div>
+</li><li class="sf-card" data-cat="video" data-name="Ultimate Player">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/ultimate-player/assets/app-icon-160.webp" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/ultimate-player/">Ultimate Player</a></h3><p class="sf-meta">Video &middot; iPhone, iPad, macOS, tvOS, visionOS</p></div>
+  </div>
+  <p class="sf-desc">Stream your own video and audio from Jellyfin, Plex and IPTV, with native 3D and spatial video.</p>
+  <div class="sf-card__foot"><div><p class="sf-price sf-price--soon">Coming soon</p></div><span class="sf-get sf-get--soon">Soon</span></div>
+</li><li class="sf-card" data-cat="music" data-name="Tracks">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/tracks/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/tracks/">Tracks</a></h3><p class="sf-meta">Music &middot; macOS, iPad</p></div>
+  </div>
+  <p class="sf-desc">Organise your music, then record, edit, mix and play it back, with an on-device AI assistant.</p>
+  <div class="sf-card__foot"><div><p class="sf-price sf-price--soon">Coming soon</p></div><span class="sf-get sf-get--soon">Soon</span></div>
+</li><li class="sf-card" data-cat="finance" data-name="Cardless">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/cardless/assets/app-icon-160.webp" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/cardless/">Cardless</a></h3><p class="sf-meta">Finance &middot; iPhone, iPad, macOS</p></div>
+  </div>
+  <p class="sf-desc">The independent GoCardless app: revenue, customers, overdue payments, invoices and payment links.</p>
+  <div class="sf-card__foot"><div><p class="sf-price sf-price--soon">Coming soon</p></div><span class="sf-get sf-get--soon">Soon</span></div>
+</li><li class="sf-card" data-cat="developer" data-name="Revolution Editor">
+  <div class="sf-card__top">
+    <img class="sf-icon" src="/revolution-editor/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
+    <div class="sf-card__id"><h3><a href="/revolution-editor/">Revolution Editor</a></h3><p class="sf-meta">Developer &middot; macOS, open source</p></div>
+  </div>
+  <p class="sf-desc">A full development environment for Wii homebrew. Write apps and games in Swift or C.</p>
+  <div class="sf-card__foot"><div><p class="sf-price sf-price--soon">Coming soon</p></div><span class="sf-get sf-get--soon">Soon</span></div>
+</li></ul>
+</section>
+<p class="sf-none" id="sf-none" hidden>No apps match that search.</p>
+
 <p class="small">Already bought? <a href="/store/redownload/">Re-download</a> or <a href="/store/manage/">manage your subscription</a>.</p>
-</div></main>
+</main>
 <footer class="foot">
   <div class="foot__links wrap"><a href="/igroup/support.html">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
   <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
 </footer>
 <script src="/store/config.js?v=3"></script>
-<script src="/store/store.js?v=9" defer></script>
+<script src="/store/home.js?v=1" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
