@@ -243,6 +243,7 @@ code { font: .9em/1 ui-monospace, Menlo, monospace; background: color-mix(in srg
 }
 .hero__sub { font-size: 1.1875rem; line-height: 1.5; max-width: 54ch; }
 .hero__sub strong { font-weight: 700; }
+.hero__store { margin-top: 20px; }
 .hero__act { display: grid; gap: 12px; }
 .hero__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero__note { font-size: .9375rem; }
