@@ -6,14 +6,12 @@
 <title>Activate your app - Caffeine Media Store</title>
 <meta name="description" content="Verify your subscription to unlock the app.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2D5B88">
+<meta name="theme-color" content="#16110E">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<script src="/store/theme.js?v=4"></script>
-<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
-<link rel="stylesheet" href="/store/store.css?v=6">
+<link rel="stylesheet" href="/store/store.css?v=11">
 </head>
-<body class="app igroup" data-page="activate">
+<body class="app" data-page="activate">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
@@ -24,18 +22,18 @@
     <a href="/store/terms.html">Terms</a>
   </nav>
 </header>
-<main id="main" class="desk"><div class="shop">
+<main id="main"><div class="shop">
 <h1>Activate your app</h1>
 <p class="shop__lede">Confirm with PayPal or your card and we will give you a 6 digit code to type into the app.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <p class="msg msg--err" id="nosession" hidden>Open this page from the app by choosing Activate there.</p>
-<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Verify subscription</span></div><div class="win__body">
+<div id="form"><div class="panel"><h2 class="panel__tag">Verify subscription</h2><div class="panel__body">
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
 <div id="paypal-buttons" aria-label="Pay with PayPal"></div>
 <p class="small">We place a &pound;1 hold on your PayPal account or card to check you are the buyer. It is released straight away and you are never charged. The name on the PayPal account or card must match the one you bought with.</p></div></div>
 </div>
-<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Your code</span></div><div class="win__body">
+<div id="done" hidden><div class="panel"><h2 class="panel__tag">Your code</h2><div class="panel__body">
 <p>Type this code into the app. It works once and expires in 10 minutes.</p>
 <div class="bigcode bigcode--six" id="six"></div></div></div>
 </div>

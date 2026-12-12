@@ -6,14 +6,12 @@
 <title>Re-download - Caffeine Media Store</title>
 <meta name="description" content="Re-download an app you bought.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2D5B88">
+<meta name="theme-color" content="#16110E">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<script src="/store/theme.js?v=4"></script>
-<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
-<link rel="stylesheet" href="/store/store.css?v=6">
+<link rel="stylesheet" href="/store/store.css?v=11">
 </head>
-<body class="app igroup" data-page="redownload">
+<body class="app" data-page="redownload">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
@@ -24,18 +22,18 @@
     <a href="/store/terms.html">Terms</a>
   </nav>
 </header>
-<main id="main" class="desk"><div class="shop">
+<main id="main"><div class="shop">
 <h1>Re-download your app</h1>
 <p class="shop__lede">Enter your download code or the email you bought with, then confirm with PayPal or your card.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
-<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Re-download</span></div><div class="win__body">
+<div id="form"><div class="panel"><h2 class="panel__tag">Re-download</h2><div class="panel__body">
 <div class="field"><label for="product">App</label><select id="product"><option value="">Any app</option><option value="igroup">iGroup</option><option value="pigeon">Pigeon</option></select></div>
 <div class="field"><label for="identifier">Download code or email</label><input id="identifier" autocomplete="email" placeholder="ABCD-EFGH-JKMN"></div>
 <div id="paypal-buttons" aria-label="Pay with PayPal"></div>
 <p class="small">To prove it is you we place a &pound;1 hold on your PayPal account or card. It is released straight away and you are never charged. The name on the PayPal account or card must match the one you bought with.</p></div></div>
 </div>
-<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Verified</span></div><div class="win__body">
+<div id="done" hidden><div class="panel"><h2 class="panel__tag">Verified</h2><div class="panel__body">
 <p class="msg msg--ok">Thanks, you are verified.</p>
 <p>Your download code: </p><div class="bigcode" id="lic-code"></div>
 <a class="btn btn--ink" id="dl" href="#">Download for Mac</a>

@@ -6,14 +6,12 @@
 <title>Buy - Caffeine Media Store</title>
 <meta name="description" content="Buy a Mac app direct from Caffeine Media.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2D5B88">
+<meta name="theme-color" content="#16110E">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<script src="/store/theme.js?v=4"></script>
-<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
-<link rel="stylesheet" href="/store/store.css?v=6">
+<link rel="stylesheet" href="/store/store.css?v=11">
 </head>
-<body class="app igroup" data-page="checkout">
+<body class="app" data-page="checkout">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
@@ -24,12 +22,12 @@
     <a href="/store/terms.html">Terms</a>
   </nav>
 </header>
-<main id="main" class="desk"><div class="shop">
+<main id="main"><div class="shop">
 <h1 id="co-title">Buy iGroup</h1>
 <p class="shop__lede" id="co-lede">Tabs for every window on your Mac. One yearly subscription, cancel any time.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
-<div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Checkout</span></div><div class="win__body">
+<div id="form"><div class="panel"><h2 class="panel__tag">Checkout</h2><div class="panel__body">
 <fieldset class="plans" id="plans" hidden><legend>Choose a plan</legend></fieldset>
 <label class="check check--trial" id="trial-toggle" hidden><input type="checkbox" id="trial"><span><b>Free Trial Enabled</b></span></label>
 <p class="price" id="price">£10 <small>per year</small></p>
@@ -39,7 +37,7 @@
 <label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. <span id="terms-renew">iGroup renews every year at &pound;10 until I cancel (after any free trial).</span> I want to start immediately and understand I lose my 14-day cancellation right once I download.</span></label>
 <p class="small">You pay securely on PayPal. We never see your card details.</p></div></div>
 </div>
-<div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Thank you</span></div><div class="win__body">
+<div id="done" hidden><div class="panel"><h2 class="panel__tag">Thank you</h2><div class="panel__body">
 <p class="msg msg--ok">Payment received. <span id="lic-name"></span> is active until <span id="lic-until"></span>.</p>
 <p><strong>Your download code. Save it somewhere safe:</strong></p>
 <div class="bigcode" id="lic-code"></div>
