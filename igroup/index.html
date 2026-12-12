@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="assets/igroup.css?v=2">
+<link rel="stylesheet" href="assets/igroup.css?v=3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -168,7 +168,10 @@
       <div class="get__btns">
         <setapp-badge appId=2188 vendorId=1706 theme=dark></setapp-badge>
         <script type="text/javascript" src="https://developer.setapp.com/setapp-badge/index.js" async></script>
-        <a class="btn btn--ink" id="buy-igroup" href="/store/checkout/?product=igroup" hidden>Buy direct - &pound;10 / year</a>
+        <a class="buy-badge" id="buy-igroup" href="/store/checkout/?product=igroup" aria-label="Buy iGroup direct, 10 pounds per year" hidden>
+          <img src="assets/app-icon-160.png" width="36" height="36" alt="">
+          <span class="buy-badge__text"><small>Buy direct</small><b>&pound;10 / year</b></span>
+        </a>
       </div>
       <script src="/store/config.js?v=3"></script>
       <script>if (window.STORE_CONFIG && STORE_CONFIG.enabled) document.getElementById('buy-igroup').hidden = false;</script>
