@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store terms - Caffeine Media Store</title>
+<meta name="description" content="Buy Revolution Editor and pay what you like.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16110E">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/store/store.css?v=15">
+</head>
+<body class="app" data-page="terms">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__brand" href="/store/"><img width="96" height="96" src="/assets/mark-96.webp" alt="">Caffeine Media Store</a>
+  <a class="nav__back" href="/store/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3m4-5L2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Back to the store</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="/store/redownload/">Re-download</a>
+    <a href="/store/manage/">Manage subscription</a>
+    <a href="/store/terms.html">Terms</a>
+  </nav>
+</header>
+<main id="main"><div class="shop">
+<h1>Buy Revolution Editor</h1>
+<p class="shop__lede">A full development environment for Wii homebrew, for your Mac. Set your own price.</p>
+<div class="panel"><h2 class="panel__tag">Checkout</h2><div class="panel__body">
+<p class="price" style="font-size:2rem">You choose the price</p>
+<p class="small">You pick the amount on PayPal, then pay with PayPal or a debit or credit card. One-off payment, no subscription. The source code is also free on <a href="https://github.com/tobyjones1512/Revolution-Editor" target="_blank" rel="noopener">GitHub</a>.</p>
+<label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. I understand this is a one-off payment and I may lose my 14-day cancellation right once I download.</span></label>
+<div id="pp-wrap">
+<style>.pp-4GK882SPW5TYN{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}.pp-4GK882SPW5TYN:disabled{opacity:.5;cursor:not-allowed}</style>
+<form action="https://www.paypal.com/ncp/payment/4GK882SPW5TYN" method="post" target="_blank" style="display:inline-grid;justify-items:center;align-content:start;gap:0.5rem;">
+  <input class="pp-4GK882SPW5TYN" type="submit" value="Buy Now" id="pp-btn" disabled />
+  <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" />
+  <section style="font-size: 0.75rem;"> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style="height:0.875rem;vertical-align:middle;"/></section>
+</form>
+</div>
+<p class="small">You pay securely on PayPal. We never see your card details. The button opens PayPal in a new tab.</p>
+</div></div>
+</div>
+<script>
+(function(){var t=document.getElementById('terms'),b=document.getElementById('pp-btn');t.addEventListener('change',function(){b.disabled=!t.checked;});})();
+</script>
+</main>
+<footer class="foot">
+  <div class="foot__links wrap"><a href="/igroup/support.html">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
+  <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
+</footer>
+<script src="/assets/cookie-consent.js" defer></script>
+</body>
+</html>
