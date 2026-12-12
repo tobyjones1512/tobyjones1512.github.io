@@ -1,9 +1,9 @@
-import { PRODUCTS, GRACE_DAYS, MAX_DEVICES, VERIFY_AMOUNT } from './products.js';
+import { PRODUCTS, planOf, GRACE_DAYS, MAX_DEVICES, VERIFY_AMOUNT } from './products.js';
 import * as paypal from './paypal.js';
 import * as mail from './email.js';
 import {
   addInterval, HttpError, json, sha256Hex, randomToken, newDownloadCode, normaliseDownloadCode,
-  sixDigitCode, addYear, namesMatch, EMAIL_RE,
+  sixDigitCode, namesMatch, EMAIL_RE,
 } from './util.js';
 
 const DAY = 86400000;
@@ -98,6 +98,7 @@ async function grant(env, licenceId, kind, ttlMs) {
 function publicLicence(l) {
   return {
     product: l.product,
+    plan: planOf(l.product, l.plan)?.key,
     productName: PRODUCTS[l.product]?.name || l.product,
     email: l.email,
     downloadCode: l.download_code,
@@ -111,15 +112,22 @@ function publicLicence(l) {
 // ---------- routes ----------
 
 async function config(env) {
-  const trials = {};
-  for (const [k, p] of Object.entries(PRODUCTS)) if (env[p.planEnv]) trials[k] = (await paypal.planInfo(env, env[p.planEnv])).trial;
+  const out = {};
+  for (const [k, p] of Object.entries(PRODUCTS)) {
+    const plans = {};
+    for (const [pk, pl] of Object.entries(p.plans)) {
+      const planId = env[pl.planEnv] || null;
+      plans[pk] = { price: pl.price, interval: pl.interval, planId, trial: planId ? (await paypal.planInfo(env, planId)).trial : null };
+    }
+    const d = plans[p.defaultPlan];
+    // price, interval, planId and trial of the default plan stay at the top level for older pages.
+    out[k] = { name: p.name, currency: p.currency, defaultPlan: p.defaultPlan, plans, price: d.price, interval: d.interval, planId: d.planId, trial: d.trial };
+  }
   return json({
     env: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox',
     paypalClientId: env.PAYPAL_CLIENT_ID,
     verifyAmount: VERIFY_AMOUNT,
-    products: Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, {
-      name: p.name, price: p.price, currency: p.currency, interval: p.interval, planId: env[p.planEnv] || null, trial: trials[k] || null,
-    }])),
+    products: out,
   });
 }
 
@@ -129,9 +137,11 @@ function purchaseInput(b, env) {
   if (!product) throw new HttpError(400, 'Unknown product');
   if (!EMAIL_RE.test(email)) throw new HttpError(400, 'Please enter a valid email address');
   if (b.terms !== true) throw new HttpError(400, 'Please accept the terms to continue');
-  const planId = env[product.planEnv];
+  if (b.plan != null && !product.plans[b.plan]) throw new HttpError(400, 'Unknown plan');
+  const plan = planOf(b.product, b.plan);
+  const planId = env[plan.planEnv];
   if (!planId) throw new HttpError(503, 'This product is not on sale yet.');
-  return { product, email, planId };
+  return { product, email, planId, plan };
 }
 
 // Called before the PayPal button opens, so a duplicate purchase is stopped early.
@@ -148,7 +158,7 @@ async function purchaseCheck(req, env) {
 // Called after the buyer approves the subscription inside PayPal.
 async function purchaseCapture(req, env) {
   const b = await body(req);
-  const { product, email, planId } = purchaseInput(b, env);
+  const { product, email, planId, plan } = purchaseInput(b, env);
   const subId = String(b.subscriptionId || '');
   if (!/^[A-Za-z0-9_-]{5,64}$/.test(subId)) throw new HttpError(400, 'Invalid request');
 
@@ -167,13 +177,13 @@ async function purchaseCapture(req, env) {
   if (!end) { // PayPal has not filled in the next billing date yet: work it out from the plan
     const info = await paypal.planInfo(env, planId);
     const c = info.cycles[0];
-    end = c ? addInterval(now, c.frequency?.interval_unit, c.frequency?.interval_count) : addYear(now);
+    end = c ? addInterval(now, c.frequency?.interval_unit, c.frequency?.interval_count) : addInterval(now, plan.interval.toUpperCase(), 1);
   }
   const id = crypto.randomUUID();
   try {
-    await env.DB.prepare(`INSERT INTO licences (id, product, email, download_code, cardholder_name, subscription_id, status,
-        current_period_end, last_synced, created_at, updated_at) VALUES (?,?,?,?,?,?,'active',?,?,?,?)`)
-      .bind(id, b.product, email, newDownloadCode(), name, subId, end, now, now, now).run();
+    await env.DB.prepare(`INSERT INTO licences (id, product, email, download_code, cardholder_name, subscription_id, plan, status,
+        current_period_end, last_synced, created_at, updated_at) VALUES (?,?,?,?,?,?,?,'active',?,?,?,?)`)
+      .bind(id, b.product, email, newDownloadCode(), name, subId, plan.key, end, now, now, now).run();
   } catch (e) {
     l = await first(env.DB, 'SELECT * FROM licences WHERE subscription_id = ?', subId); // lost a race with a retry
     if (!l) throw e;
@@ -335,7 +345,7 @@ async function manageInfo(url, env) {
   const l = await manageLicence(env, url.searchParams.get('g'));
   let trial = false;
   try { trial = paypal.isTrial(await liveSubscription(env, l)); } catch (e) { console.error('trial lookup failed', e.message); }
-  return json({ licence: { ...publicLicence(l), cancelAtPeriodEnd: !!l.cancel_at_period_end, trial, price: PRODUCTS[l.product]?.price } });
+  return json({ licence: { ...publicLicence(l), cancelAtPeriodEnd: !!l.cancel_at_period_end, trial, price: planOf(l.product, l.plan)?.price, interval: planOf(l.product, l.plan)?.interval } });
 }
 
 async function manageSet(req, env, value) {
@@ -368,7 +378,7 @@ async function manageSet(req, env, value) {
 }
 
 // ---------- daily sync with PayPal (cron) ----------
-// PayPal bills and retries the yearly payment. Once a day we read each subscription,
+// PayPal bills and retries each renewal payment. Once a day we read each subscription,
 // extend the paid-until date after a successful payment, and expire anything that has lapsed.
 
 export async function runSync(env) {
@@ -384,6 +394,7 @@ export async function runSync(env) {
       AND current_period_end > ? AND current_period_end <= ? AND (reminder_sent_for IS NULL OR reminder_sent_for != current_period_end) LIMIT 100`)
     .bind(now, now + 14 * DAY).all();
   for (const l of soon.results) {
+    if (planOf(l.product, l.plan).interval !== 'year') continue; // a reminder for a weekly renewal would be noise
     if (await mail.sendReminder(env, l)) await env.DB.prepare('UPDATE licences SET reminder_sent_for = ? WHERE id = ?').bind(l.current_period_end, l.id).run();
   }
   return results;
@@ -400,7 +411,7 @@ async function syncOne(env, l, now) {
   const live = sub.status === 'ACTIVE';           // SUSPENDED, CANCELLED and EXPIRED all mean "will not renew"
   // Access runs to PayPal's next billing date (the end of a trial or of the paid year), unless a payment is failing.
   let end = l.current_period_end;
-  if (live && !failed) end = next ?? (paid ? Math.max(end, addYear(paid)) : end);
+  if (live && !failed) end = next ?? (paid ? Math.max(end, addInterval(paid, planOf(l.product, l.plan).interval.toUpperCase(), 1)) : end);
   let status = l.status;
   if (live) status = now > end ? 'past_due' : 'active';
   if (status === 'past_due' && now > end + GRACE_DAYS * DAY) status = 'expired';

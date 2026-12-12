@@ -30,3 +30,12 @@
 .shop .btn--ink:hover { color: #000; }
 [hidden] { display: none !important; }
 @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+.shop > .small { color: #fff; }
+.plans { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.plans legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: .875rem; }
+.plan { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 2px solid #000; background: #fff; cursor: pointer; line-height: 1.35; }
+.plan input { width: 20px; height: 20px; margin-top: 2px; accent-color: #000; flex: none; }
+.plan b { display: block; font-size: 1.0625rem; }
+.plan small { color: #3D3D3D; font-size: .875rem; }
+.plan:has(input:checked) { background: var(--tab); }
+.plan:has(input:focus-visible) { outline: 3px solid #000; outline-offset: 2px; }

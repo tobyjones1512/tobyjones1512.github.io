@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Buy iGroup - Caffeine Media Store</title>
-<meta name="description" content="Buy iGroup for Mac. £10 a year.">
+<title>Buy - Caffeine Media Store</title>
+<meta name="description" content="Buy a Mac app direct from Caffeine Media.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2D5B88">
 <link rel="icon" href="/igroup/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/igroup/assets/igroup.css?v=2">
-<link rel="stylesheet" href="/store/store.css?v=4">
+<script src="/store/theme.js?v=1"></script>
+<noscript><link rel="stylesheet" href="/igroup/assets/igroup.css?v=2"></noscript>
+<link rel="stylesheet" href="/store/store.css?v=5">
 </head>
 <body class="app igroup" data-page="checkout">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,16 +25,17 @@
   </nav>
 </header>
 <main id="main" class="desk"><div class="shop">
-<h1>Buy iGroup</h1>
-<p class="shop__lede">Tabs for every window on your Mac. One yearly subscription, cancel any time.</p>
+<h1 id="co-title">Buy iGroup</h1>
+<p class="shop__lede" id="co-lede">Tabs for every window on your Mac. One yearly subscription, cancel any time.</p>
 <p class="msg msg--ok" id="closed">The store is opening soon. Please check back shortly.</p>
 <p class="msg msg--err" id="error" role="alert" hidden></p>
 <div id="form"><div class="win"><div class="win__tabs"><span class="tab is-on">Checkout</span></div><div class="win__body">
-<p class="price">£10 <small>per year</small></p>
+<fieldset class="plans" id="plans" hidden><legend>Choose a plan</legend></fieldset>
+<p class="price" id="price">£10 <small>per year</small></p>
 <p class="small" id="bill-note">Billed today, then every year until you cancel. Pay with PayPal or a debit or credit card. Cancel from the Manage subscription page at any time.</p>
 <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
 <div id="paypal-buttons" aria-label="Pay with PayPal"></div>
-<label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. iGroup renews every year at &pound;10 until I cancel (after any free trial). I want to start immediately and understand I lose my 14-day cancellation right once I download.</span></label>
+<label class="check"><input type="checkbox" id="terms"><span>I agree to the <a href="/store/terms.html" target="_blank" rel="noopener">store terms</a>. <span id="terms-renew">iGroup renews every year at &pound;10 until I cancel (after any free trial).</span> I want to start immediately and understand I lose my 14-day cancellation right once I download.</span></label>
 <p class="small">You pay securely on PayPal. We never see your card details.</p></div></div>
 </div>
 <div id="done" hidden><div class="win"><div class="win__tabs"><span class="tab is-on">Thank you</span></div><div class="win__body">
@@ -47,11 +49,11 @@
 </div>
 </div></main>
 <footer class="foot">
-  <div class="foot__links wrap"><a href="/igroup/support.html">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
+  <div class="foot__links wrap"><a href="/igroup/support.html" id="foot-support">Support</a><a href="/store/terms.html">Store terms</a><a href="/privacy.html">Privacy Policy</a></div>
   <p class="wrap">&copy; 2026 Toby Jones T/A The Caffeine Media Company.</p>
 </footer>
 <script src="/store/config.js?v=3"></script>
-<script src="/store/store.js?v=6" defer></script>
+<script src="/store/store.js?v=7" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>

@@ -8,10 +8,10 @@ or guest card), so this Worker and the site never see payment details.
 
 | Flow | How |
 | --- | --- |
-| Buy iGroup (£10/year) | PayPal subscription buttons on `/store/checkout/`. After the buyer approves, the page tells the Worker, which reads the subscription from PayPal, records the licence and a 12 character download code (`ABCD-EFGH-JKMN`). |
+| Buy an app (iGroup £10/year, Pigeon £5/week or £25/year) | PayPal subscription buttons on `/store/checkout/?product=<app>` (and `&plan=<plan>`). After the buyer approves, the page tells the Worker, which reads the subscription from PayPal, records the licence and a 12 character download code (`ABCD-EFGH-JKMN`). |
 | Renewals | PayPal charges and retries the yearly payment itself. A daily cron reads each subscription: a new payment extends the paid-until date, a failed one keeps the app working for 7 days, then the licence expires. Cancellations made inside PayPal are picked up the same way (within a day). |
 | Re-download | `/store/redownload/`: enter code or email, pay-with-PayPal button, Worker makes a £1 `AUTHORIZE` order, authorises it, **voids it (never captured)**, and compares the buyer's name with the one saved at purchase. Match = single use 10 minute download link. |
-| App activation | The app opens `/store/activate/?app=igroup&session=<random 16-128 chars>`. Same £1 check. Match = a 6 digit code, valid 10 minutes, 5 tries, bound to that session. The app posts it to `/api/activate/redeem` and gets a device token. |
+| App activation | The app opens `/store/activate/?app=<app>&session=<random 16-128 chars>`. Same £1 check. Match = a 6 digit code, valid 10 minutes, 5 tries, bound to that session. The app posts it to `/api/activate/redeem` and gets a device token. |
 | Subscription check | `GET /api/status?token=...` returns `{"active": true}` or `{"active": false}`. |
 | Cancel / resume | `/store/manage/` (same £1 check). Cancelling pauses the PayPal subscription; the app works to the end of the paid year. |
 
@@ -45,7 +45,7 @@ npx wrangler d1 create caffeine-store        # copy database_id into wrangler.to
 npx wrangler r2 bucket create caffeine-downloads
 npx wrangler r2 object put caffeine-downloads/igroup/iGroup.dmg --file ./iGroup.dmg --remote
 npm run db:init
-# Already ran an older schema.sql? Also run: npx wrangler d1 execute caffeine-store --remote --file=migrations/002_subscriptions.sql
+# Already ran an older schema.sql? Also run: migrations/002_subscriptions.sql, then migrations/003_plans.sql (same command, other file)
 
 # Create the £10/year PayPal plan (once per environment) and copy the P-... id it prints
 PAYPAL_CLIENT_ID=... PAYPAL_CLIENT_SECRET=... PAYPAL_ENV=sandbox node scripts/create-plan.mjs
@@ -59,14 +59,40 @@ npm run deploy
 Then in `/store/config.js` set `enabled: true` and `api` to the Worker URL. Going live means a live PayPal
 app (client id and secret), a new plan from `create-plan.mjs` with `PAYPAL_ENV=live`, and `PAYPAL_ENV = "live"`.
 
-Add another app by adding an entry in `src/products.js` and a checkout page.
+### Products and plans
+
+`src/products.js` lists every app. Each has `plans` (for example Pigeon has `weekly` and `annual`), and each plan names the
+Worker variable holding its PayPal plan id (`planEnv`). A purchase is accepted only if PayPal's subscription belongs to a plan
+of that product, so one app's subscription can never buy another. The plan bought is stored on the licence (`licences.plan`;
+NULL means the product's default plan). `/api/config` returns every plan with its price, interval, plan id and trial.
+Checkout (`/store/checkout/?product=pigeon`) shows a plan choice when a product has more than one plan.
+
+To add an app: add it to `src/products.js`, set its `PAYPAL_PLAN_*` variables in `wrangler.toml`, upload its DMG to R2,
+add its name to `COPY` in `store/store.js`, a theme in `store/theme.js`, a card on `store/index.html`, and an option in the
+app picker on the re-download and manage pages.
+
+### Pigeon: first deploy
+
+The PayPal plans already exist (weekly `P-20W56991FB0830505NMOJYEY` with a 3 day trial, annual `P-1J858507E90363303NMOJYQY`).
+
+```bash
+cd store/worker
+# 1. wrangler.toml [vars] already holds both plan ids (PAYPAL_PLAN_PIGEON_WEEKLY and PAYPAL_PLAN_PIGEON_ANNUAL)
+# 2. Add the plan column to the existing database (once)
+npx wrangler d1 execute caffeine-store --remote --file=migrations/003_plans.sql
+# 3. Upload the Pigeon DMG
+npx wrangler r2 object put caffeine-downloads/pigeon/Pigeon.dmg --file ./Pigeon.dmg --remote
+# 4. Deploy
+npm run deploy
+```
+
 
 ## Tests
 
-- `npm test`: unit tests (name matching, codes).
+- `npm test`: unit tests (name matching, codes, products and plans).
 - `npm run test:e2e`: runs the real Worker in `wrangler dev` against a mock PayPal (`test/mock-paypal.mjs`):
   purchase, vaulting, re-download, name mismatch, void of the £1 hold, activation codes, status, cancel,
-  lockout, renewal, failed renewal, grace period and expiry.
+  lockout, renewal, failed renewal, grace period and expiry, plus a second product (Pigeon, weekly with trial and annual): the wrong app's subscription is refused, an iGroup licence cannot activate Pigeon and the reverse, and weekly licences skip the yearly reminder email.
 
 ## Free trials
 

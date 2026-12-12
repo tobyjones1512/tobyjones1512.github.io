@@ -1,0 +1,172 @@
+/* Pigeon's theme. Flat colours only: an indigo accent on a soft lavender page (dark mode: charcoal with a lighter indigo).
+   Loaded after the site's styles.css, which still provides the nav, footer, FAQ list and support pages.
+   The same file themes the store pages when they are opened for Pigeon (see /store/theme.js), so it also skins
+   the store's .desk, .win, .tab and .win__body markup. */
+
+.pigeon {
+  --accent: #5B4CF0;
+  --on-accent: #FFFFFF;
+  --bg: #F4F3F8;
+  --surface: #FFFFFF;
+  --text: #16151B;
+  --dim: #5C5A66;
+  --line: #DDDAEA;
+  --tint: #E9E7FD;
+  --field: #5B4CF0;          /* the site's focus colour */
+  --tab: var(--accent);       /* store.css reads this */
+  scrollbar-color: var(--accent) var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  .pigeon {
+    --accent: #8E82FF;
+    --on-accent: #16151B;
+    --bg: #16151B;
+    --surface: #201E28;
+    --text: #F2F1F7;
+    --dim: #A8A5B5;
+    --line: #34313F;
+    --tint: #2A2650;
+    --field: #8E82FF;
+  }
+}
+html.pigeon body, body.pigeon { background: var(--bg); color: var(--text); }
+.pigeon ::selection { background: var(--accent); color: var(--on-accent); }
+.pigeon :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pigeon .nav :focus-visible, .pigeon .foot :focus-visible { outline-color: #8E82FF; }
+.pigeon .nav__links a:hover { border-bottom-color: #8E82FF; }
+.pigeon .foot a:hover { color: #8E82FF; }
+.pigeon .made-in { color: var(--dim); margin-top: 32px; }
+.pigeon .made-in a { color: var(--accent); }
+
+.pg a:not(.buy-badge):not(.btn) { color: var(--accent); text-underline-offset: 3px; }
+.pg { padding-bottom: var(--sec); }
+.pg h1, .pg h2, .pg h3 { color: var(--text); }
+
+/* ── Hero ──────────────────────────────────────────── */
+.pg-hero {
+  display: grid; gap: 40px 56px; align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  padding-block: clamp(40px, 6vw, 88px) clamp(32px, 5vw, 64px);
+}
+.pg-hero__name {
+  display: block; margin-bottom: 14px; color: var(--text);
+  font: 850 clamp(4.5rem, 11vw, 8.5rem)/.82 "Archivo", "Archivo Cond Fallback", sans-serif;
+  font-stretch: var(--cond); text-transform: uppercase; letter-spacing: -.005em;
+}
+.pg-hero h1 { margin: 0; }
+.pg-hero__tag {
+  display: block; color: var(--accent);
+  font: 700 clamp(1.375rem, 2.6vw, 2rem)/1.15 "Archivo", "Archivo Fallback", sans-serif; text-wrap: balance;
+}
+.pg-hero__lede { margin-top: 20px; max-width: 46ch; font-size: 1.1875rem; line-height: 1.5; color: var(--dim); }
+.pg-buy { display: grid; gap: 14px; margin-top: 28px; }
+.pg-buy__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.pg-buy__note { max-width: 46ch; font-size: .9375rem; color: var(--dim); }
+.pg-buy__req { font-size: .9375rem; color: var(--dim); }
+
+.pg-hero__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pg-hero__shots picture:nth-child(2) { margin-top: 48px; }
+.pg-hero__shots img { width: 100%; height: auto; }
+
+/* Same direct-buy badge as iGroup's page: black, rounded, app icon, two lines */
+.buy-badge {
+  display: inline-flex; align-items: center; gap: 12px; box-sizing: border-box;
+  height: 58px; padding: 0 22px 0 16px; border-radius: 14px;
+  background: #000; color: #fff; text-decoration: none; border: 1px solid #000;
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", "Archivo", "Archivo Fallback", sans-serif;
+  transition: background-color .15s;
+}
+.buy-badge img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+.buy-badge__text { display: grid; line-height: 1.05; }
+.buy-badge__text small { font-size: .75rem; font-weight: 500; letter-spacing: .01em; }
+.buy-badge__text b { font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; }
+.buy-badge:hover { background: #2b2b2b; }
+.buy-badge[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { .buy-badge { border-color: #4A4658; } }
+
+/* ── Sections ──────────────────────────────────────── */
+.pg-sec { padding-top: var(--sec); }
+.pg-h {
+  margin: 0 0 32px; max-width: 18ch; text-wrap: balance;
+  font: 800 clamp(2.5rem, 6vw, 5rem)/.9 "Archivo", "Archivo Cond Fallback", sans-serif;
+  font-stretch: var(--cond); text-transform: uppercase; letter-spacing: -.005em;
+}
+.pg-cards { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pg-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 14px; align-content: start; }
+.pg-card h3 { font: 800 1.75rem/.95 "Archivo", "Archivo Cond Fallback", sans-serif; font-stretch: var(--cond); text-transform: uppercase; }
+.pg-card p, .pg-card li { color: var(--dim); max-width: 62ch; }
+.pg-card strong { color: var(--text); }
+.pg-steps { display: grid; gap: 14px; counter-reset: s; list-style: none; padding: 0; }
+.pg-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; counter-increment: s; }
+.pg-steps li::before {
+  content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--tint); color: var(--accent); font: 800 1rem/1 "Archivo", "Archivo Fallback", sans-serif;
+}
+.pg-steps b { color: var(--text); }
+.pg-card .tag {
+  justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--accent);
+  font: 700 .8125rem/1.2 "Archivo", "Archivo Fallback", sans-serif; letter-spacing: .04em; text-transform: uppercase;
+}
+.pg-facts { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.pg-facts div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 16px clamp(20px, 3vw, 32px); }
+.pg-facts div + div { border-top: 1px solid var(--line); }
+.pg-facts dt { font: 800 1.25rem/1.1 "Archivo", "Archivo Cond Fallback", sans-serif; font-stretch: var(--cond); text-transform: uppercase; }
+.pg-facts dd { margin: 0; color: var(--dim); max-width: 62ch; }
+.pg-honest { margin-top: 16px; padding: 18px 22px; border-radius: 16px; background: var(--tint); color: var(--text); max-width: 70ch; }
+
+/* FAQ: the site's list, on this page's colours */
+.pigeon .faq-section { background: transparent; color: var(--text); }
+.pigeon .faqlist { --hair: 1px solid var(--line); }
+.pigeon .faqlist__item summary { color: var(--text); }
+.pigeon .faqlist__item p { color: var(--dim); margin-top: 10px; max-width: 62ch; }
+.pigeon .faq-section .head h2 { color: var(--text); }
+
+@media (max-width: 900px) {
+  .pg-hero { grid-template-columns: minmax(0, 1fr); }
+  .pg-hero__shots { max-width: 560px; }
+  .pg-cards--3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .pg-cards { grid-template-columns: minmax(0, 1fr); }
+  .pg-facts div { grid-template-columns: 1fr; gap: 6px; }
+  .pg-hero__shots { gap: 10px; }
+  .pg-hero__shots picture:nth-child(2) { margin-top: 28px; }
+}
+
+/* ── Store pages (checkout, activate, re-download, manage) for Pigeon ── */
+.pigeon .desk { color: var(--text); padding-bottom: var(--sec); }
+.pigeon .desk :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pigeon .win { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; color: var(--text); }
+.pigeon .win__tabs { display: flex; margin: 0 0 8px; }
+.pigeon .tab {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px;
+  background: var(--tint); color: var(--accent); border: 0;
+  font: 700 .875rem/1 "Archivo", "Archivo Fallback", sans-serif; white-space: nowrap; cursor: default;
+}
+.pigeon .tab.is-on { background: var(--accent); color: var(--on-accent); height: 32px; }
+.pigeon .win__body { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: none; }
+.pigeon .shop h1 { color: var(--accent); }
+.pigeon .shop__lede { color: var(--dim); }
+.pigeon .shop .small, .pigeon .shop > .small { color: var(--dim); }
+.pigeon .shop .msg { color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
+.pigeon .shop .msg--err { background: #FFD9D4; color: #16151B; border-color: #E9A9A0; }
+.pigeon .shop .msg--ok { background: var(--tint); }
+.pigeon .field input, .pigeon .field select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; }
+.pigeon .check input { accent-color: var(--accent); }
+.pigeon .plan { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+.pigeon .plan input { accent-color: var(--accent); }
+.pigeon .plan small { color: var(--dim); }
+.pigeon .plan:has(input:checked) { background: var(--tint); border-color: var(--accent); }
+.pigeon .plan:has(input:focus-visible) { outline-color: var(--accent); }
+.pigeon .bigcode { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; color: var(--text); }
+.pigeon .shop .btn { border-radius: 12px; }
+.pigeon .shop .btn--ink { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.pigeon .shop .btn--text:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pigeon .shop .btn--paper { background: transparent; color: var(--text); border-color: var(--text); }
+.pigeon .shop .btn--paper:hover { background: var(--text); color: var(--bg); }
+.pigeon .shop a:not(.btn) { color: var(--accent); }
+.pigeon .shop .price { color: var(--text); }
+
+.pigeon .doc-list { list-style: disc; padding-left: 1.25rem; display: grid; gap: 8px; }
+.pigeon .doc-list li { display: list-item; }

@@ -9,12 +9,14 @@ fs.rmSync(STATE, { recursive: true, force: true });
 const sh = (c) => execSync(c, { stdio: 'pipe', encoding: 'utf8' });
 sh(`npx wrangler d1 execute caffeine-store --local --persist-to ${STATE} --file=schema.sql`);
 fs.writeFileSync('/tmp/igroup.dmg', 'DMGDATA');
+fs.writeFileSync('/tmp/pigeon.dmg', 'PIGEONDATA');
 sh(`npx wrangler r2 object put caffeine-downloads/igroup/iGroup.dmg --file /tmp/igroup.dmg --local --persist-to ${STATE}`);
+sh(`npx wrangler r2 object put caffeine-downloads/pigeon/Pigeon.dmg --file /tmp/pigeon.dmg --local --persist-to ${STATE}`);
 const sql = (q) => JSON.parse(sh(`npx wrangler d1 execute caffeine-store --local --persist-to ${STATE} --json --command "${q}"`))[0].results;
 
 const mock = startMock(P); await mock.listen();
 const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(W), '--persist-to', STATE, '--test-scheduled',
-  '--var', `PAYPAL_BASE:http://127.0.0.1:${P}`, '--var', 'PAYPAL_CLIENT_SECRET:secret', '--var', 'PAYPAL_PLAN_IGROUP:P-TEST',
+  '--var', `PAYPAL_BASE:http://127.0.0.1:${P}`, '--var', 'PAYPAL_CLIENT_SECRET:secret', '--var', 'PAYPAL_PLAN_IGROUP:P-TEST', '--var', 'PAYPAL_PLAN_PIGEON_WEEKLY:P-PGW', '--var', 'PAYPAL_PLAN_PIGEON_ANNUAL:P-PGA',
   '--var', `RESEND_BASE:http://127.0.0.1:${P}`, '--var', 'RESEND_API_KEY:re_test'], { stdio: 'pipe', detached: true });
 await new Promise((res, rej) => { dev.stdout.on('data', (d) => /Ready on/.test(d) && res()); setTimeout(() => rej(new Error('wrangler did not start')), 60000); });
 
@@ -30,6 +32,13 @@ let ok = false;
 try {
   const cfg = (await call('GET', '/config')).body;
   assert.equal(cfg.products.igroup.price, '10.00'); assert.equal(cfg.products.igroup.planId, 'P-TEST'); assert.deepEqual(cfg.products.igroup.trial, { count: 7, unit: 'DAY', price: '0' });
+  assert.equal(cfg.products.igroup.interval, 'year'); assert.equal(cfg.products.igroup.plans.yearly.planId, 'P-TEST'); // iGroup looks the same as before
+  const pc = cfg.products.pigeon;
+  assert.equal(pc.name, 'Pigeon'); assert.equal(pc.defaultPlan, 'annual');
+  assert.deepEqual([pc.plans.weekly.price, pc.plans.weekly.interval, pc.plans.weekly.planId], ['5.00', 'week', 'P-PGW']);
+  assert.deepEqual(pc.plans.weekly.trial, { count: 3, unit: 'DAY', price: '0' });
+  assert.deepEqual([pc.plans.annual.price, pc.plans.annual.interval, pc.plans.annual.planId, pc.plans.annual.trial], ['25.00', 'year', 'P-PGA', null]);
+  assert.equal(pc.price, '25.00'); assert.equal(pc.planId, 'P-PGA'); // top level mirrors the default plan
 
   // purchase: buyer approves the subscription in PayPal, the page then tells the Worker
   const buy = { product: 'igroup', email: 'Jane@Example.com', terms: true, subscriptionId: 'I-SUB1' };
@@ -150,6 +159,60 @@ try {
   assert.ok(mock.emails.some((e) => /trial cancelled/.test(e.subject)));
   const tact = await verify(tb.licence.downloadCode, 'activate', 'Jane Doe', { session: session.replace('a', 'c') });
   assert.equal(tact.status, 402); // an ended trial cannot activate
+
+  // ---- Pigeon: a second product with a weekly (3 day trial) and an annual plan ----
+  const trialing = (days) => ({ next_billing_time: iso(Date.now() + days * DAY), cycle_executions: [{ tenure_type: 'TRIAL', cycles_completed: 0 }, { tenure_type: 'REGULAR', cycles_completed: 0 }] });
+  await post('/_sub/I-PGW1', subState({ plan_id: 'P-PGW', billing_info: trialing(3) }));
+  await post('/_sub/I-PGA1', subState({ plan_id: 'P-PGA', billing_info: { next_billing_time: iso(Date.now() + 365 * DAY), cycle_executions: [{ tenure_type: 'REGULAR', cycles_completed: 1 }] } }));
+  await post('/_sub/I-IG2', subState());                                  // an iGroup subscription (P-TEST)
+  const pw = { product: 'pigeon', plan: 'weekly', email: 'pw@example.com', terms: true, subscriptionId: 'I-PGW1' };
+  assert.equal((await call('POST', '/purchase/capture', { ...pw, plan: 'monthly' })).status, 400);               // unknown plan
+  assert.equal((await call('POST', '/purchase/capture', { ...pw, plan: 'annual' })).status, 400);               // weekly sub on the annual plan
+  assert.equal((await call('POST', '/purchase/capture', { ...pw, subscriptionId: 'I-IG2' })).status, 400);      // an iGroup subscription cannot buy Pigeon
+  assert.equal((await call('POST', '/purchase/capture', { ...tbuy, subscriptionId: 'I-PGW1', email: 'x@example.com' })).status, 400); // and a Pigeon one cannot buy iGroup
+  const pwb = (await call('POST', '/purchase/capture', pw)).body;
+  assert.equal(pwb.licence.product, 'pigeon'); assert.equal(pwb.licence.plan, 'weekly'); assert.equal(pwb.licence.productName, 'Pigeon');
+  assert.ok(pwb.licence.activeUntil < Date.now() + 4 * DAY && pwb.licence.activeUntil > Date.now() + 2 * DAY); // access runs to the end of the 3 day trial
+  const pwMail = mock.emails.find((e) => /Pigeon trial has started/.test(e.subject) && e.to[0] === 'pw@example.com');
+  assert.ok(pwMail); assert.match(pwMail.text, /£5 on/); assert.match(pwMail.text, /every week at £5/); assert.match(pwMail.html, /\/pigeon\/support\.html/);
+  assert.equal(await (await fetch(`${API}/download?t=${pwb.downloadToken}`)).text(), 'PIGEONDATA');  // Pigeon downloads its own file
+
+  const pa = { product: 'pigeon', plan: 'annual', email: 'pa@example.com', terms: true, subscriptionId: 'I-PGA1' };
+  const pab = (await call('POST', '/purchase/capture', pa)).body;
+  assert.equal(pab.licence.plan, 'annual'); assert.ok(pab.licence.activeUntil > Date.now() + 360 * DAY);
+  assert.ok(mock.emails.some((e) => /Pigeon receipt/.test(e.subject) && /every year at £25/.test(e.text)));
+  assert.equal((await call('POST', '/purchase/check', pa)).status, 409);  // already subscribed to Pigeon
+
+  const igb = (await call('POST', '/purchase/capture', { product: 'igroup', email: 'ig2@example.com', terms: true, subscriptionId: 'I-IG2' })).body;
+  assert.equal(igb.licence.plan, 'yearly');
+
+  // a licence only activates its own app
+  const pact = await verify(pab.licence.downloadCode, 'activate', 'Jane Doe', { session: session.replace('a', 'd'), product: 'pigeon' });
+  assert.equal(pact.status, 200);
+  const pred = (await call('POST', '/activate/redeem', { session: session.replace('a', 'd'), code: pact.body.code })).body;
+  assert.equal(pred.valid, true);
+  assert.equal((await call('GET', `/status?token=${pred.token}`)).body.active, true);
+  assert.equal((await verify(pab.licence.downloadCode, 'activate', 'Jane Doe', { session: session.replace('a', 'e'), product: 'igroup' })).status, 404); // Pigeon code, iGroup app
+  assert.equal((await verify(igb.licence.downloadCode, 'activate', 'Jane Doe', { session: session.replace('a', 'f'), product: 'pigeon' })).status, 404); // iGroup code, Pigeon app
+  assert.equal((await verify('pa@example.com', 'activate', 'Jane Doe', { session: session.replace('a', 'g'), product: 'igroup' })).status, 404);        // Pigeon email, iGroup app
+  assert.equal((await verify('ig2@example.com', 'activate', 'Jane Doe', { session: session.replace('a', 'h'), product: 'pigeon' })).status, 404);        // iGroup email, Pigeon app
+
+  // weekly renewal: PayPal charges at the end of the trial, the licence moves on a week, and there is no reminder email
+  await post('/_sub/I-PGW1', subState({ plan_id: 'P-PGW', billing_info: { next_billing_time: iso(Date.now() + 7 * DAY), cycle_executions: [{ tenure_type: 'TRIAL', cycles_completed: 1 }, { tenure_type: 'REGULAR', cycles_completed: 1 }] } }));
+  sql(`UPDATE licences SET current_period_end = ${Date.now() + 2 * DAY}, reminder_sent_for = NULL WHERE email='pw@example.com'`);
+  await cron();
+  const pwl = sql("SELECT status, current_period_end e FROM licences WHERE email='pw@example.com'")[0];
+  assert.equal(pwl.status, 'active'); assert.ok(pwl.e > Date.now() + 6 * DAY && pwl.e < Date.now() + 8 * DAY);
+  assert.ok(!mock.emails.some((e) => /Pigeon subscription renews/.test(e.subject)));
+  // an annual Pigeon licence still gets the 14 day reminder
+  sql(`UPDATE licences SET current_period_end = ${Date.now() + 5 * DAY}, reminder_sent_for = NULL WHERE email='pa@example.com'`);
+  await post('/_sub/I-PGA1', subState({ plan_id: 'P-PGA', billing_info: { next_billing_time: iso(Date.now() + 5 * DAY), cycle_executions: [{ tenure_type: 'REGULAR', cycles_completed: 1 }] } }));
+  await cron();
+  assert.ok(mock.emails.some((e) => /Pigeon subscription renews/.test(e.subject) && e.to[0] === 'pa@example.com'));
+  // the manage page shows the right price for each plan
+  const pm = (await verify(pwb.licence.downloadCode, 'manage', 'Jane Doe', { product: 'pigeon' })).body.manageToken;
+  const pmi = (await call('GET', `/manage/info?g=${pm}`)).body.licence;
+  assert.deepEqual([pmi.productName, pmi.price, pmi.interval], ['Pigeon', '5.00', 'week']);
 
   ok = true; console.log('E2E PASSED');
 } catch (e) { console.error(e); } finally { try { process.kill(-dev.pid); } catch {} mock.close(); process.exit(ok ? 0 : 1); }

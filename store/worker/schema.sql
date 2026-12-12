@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS licences (
   reminder_sent_for INTEGER,                  -- period end the reminder email was sent for
   initial_order_id TEXT UNIQUE,               -- legacy, unused
   subscription_id TEXT,                       -- PayPal subscription (I-...)
+  plan TEXT,                                  -- plan key within the product (NULL = the product's default plan)
   last_synced INTEGER,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
