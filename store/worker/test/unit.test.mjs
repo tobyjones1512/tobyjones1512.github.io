@@ -31,7 +31,7 @@ test('addInterval handles weeks and years', () => {
   assert.equal(new Date(addInterval(t, 'YEAR', 1)).getUTCFullYear(), 2027);
 });
 test('products and plans', () => {
-  assert.deepEqual(Object.keys(PRODUCTS), ['igroup', 'pigeon']);
+  assert.deepEqual(Object.keys(PRODUCTS), ["igroup", "pigeon", "maestro"]);
   assert.equal(PRODUCTS.pigeon.freeDownload, true);
   assert.ok(!PRODUCTS.igroup.freeDownload);
   assert.equal(PRODUCTS.pigeon.file, 'pigeon/Pigeon.dmg');
