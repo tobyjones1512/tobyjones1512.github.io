@@ -24,6 +24,17 @@ export const PRODUCTS = {
       annual: { price: '25.00', interval: 'year', planEnv: 'PAYPAL_PLAN_PIGEON_ANNUAL' },
     },
   },
+  maestro: {
+    name: 'Maestro Pro',
+    currency: 'GBP',
+    file: 'maestro/Maestro-Pro.dmg',
+    filename: 'Maestro-Pro.dmg',
+    defaultPlan: 'annual',
+    plans: {
+      weekly: { price: '9.00', interval: 'week', planEnv: 'PAYPAL_PLAN_MAESTRO_WEEKLY' },
+      annual: { price: '99.00', interval: 'year', planEnv: 'PAYPAL_PLAN_MAESTRO_ANNUAL' },
+    },
+  },
 };
 
 // The plan a licence was bought on. Older licences have no plan stored, so they use the product's default.

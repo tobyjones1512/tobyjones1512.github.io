@@ -56,6 +56,7 @@
   const COPY = {
     igroup: { name: 'iGroup', lede: 'Tabs for every window on your Mac. One yearly subscription, cancel any time.', support: '/igroup/support.html' },
     pigeon: { name: 'Pigeon', lede: 'Private file delivery over Tor. A subscription is needed to send files (receiving is free). Pay weekly or yearly, cancel any time.', support: '/pigeon/support.html' },
+    maestro: { name: 'Maestro Pro', lede: 'The professional plan of Maestro Pro for Mac: sheet music that plays along. Pay weekly or yearly, cancel any time.', support: 'mailto:hello@thecaffeinemediacompany.com?subject=Maestro%20Pro%20support' },
   };
   const INTERVAL = { day: 'day', week: 'week', month: 'month', year: 'year' };
   const money = (v) => String(v).replace(/\.00$/, '');
