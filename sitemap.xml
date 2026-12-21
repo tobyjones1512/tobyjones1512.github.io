@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://thecaffeinemediacompany.com/</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -223,5 +223,35 @@
     <loc>https://thecaffeinemediacompany.com/casting/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/cardless/gocardless-guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/fuel-prices/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/fuel-prices/terms.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/igroup/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/igroup/support.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thecaffeinemediacompany.com/pigeon/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
   </url>
 </urlset>
