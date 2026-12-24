@@ -88,7 +88,8 @@
   "AES-256-GCM encryption with a password",
   "No cloud upload, no account, no file size limit",
   "Tor built in",
-  "Receives Tor Browser shares and OnionShare links"
+  "Receives Tor Browser shares and OnionShare links",
+  "Downloads and creates torrents, including downloading through a Tor relay"
  ],
  "inLanguage": "en-GB"
 }
@@ -236,6 +237,14 @@
   },
   {
    "@type": "Question",
+   "name": "Can Pigeon download or create torrents?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Pigeon can download torrents from magnet links and .torrent files, and it can create torrents from your own files and folders. Downloads can go through a Tor relay, so the peers you download from do not see your IP address. It is slower than a direct download, and you should only download and share files you have the right to."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "How is Pigeon different from OnionShare?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -283,6 +292,7 @@
     <a href="#how">How it works</a>
     <a href="#privacy">Security</a>
     <a href="#compatibility">Tor Browser</a>
+    <a href="#torrents">Torrents</a>
     <a href="#faq">FAQ</a>
     <a href="support.html" target="_blank" rel="noopener">Support</a>
     <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>
@@ -380,6 +390,15 @@
   <p class="pg-honest">Whoever you send to needs Pigeon (free to receive) or Tor Browser. A plain browser cannot open a Tor onion service.</p>
 </section>
 
+<section class="pg-sec wrap" id="torrents" aria-labelledby="torr-h">
+  <h2 id="torr-h" class="pg-h">Download and create torrents too.</h2>
+  <div class="pg-cards">
+    <div class="pg-card"><h3>Download torrents</h3><p>Open a magnet link or a .torrent file in Pigeon and download it, all in the same app. You can route the download through a Tor relay, so the people you download from do not see your IP address.</p></div>
+    <div class="pg-card"><h3>Create torrents</h3><p>Turn your own files and folders into a torrent you can share with anyone who uses a torrent client. Use it for larger releases you want many people to be able to fetch.</p></div>
+  </div>
+  <p class="pg-honest">Honest note: downloading a torrent through a Tor relay is slower than a direct download. Only download and share files you have the right to.</p>
+</section>
+
 <section class="pg-sec wrap" id="needs" aria-labelledby="needs-h">
   <h2 id="needs-h" class="pg-h">Requirements and pricing.</h2>
   <dl class="pg-facts">
@@ -409,6 +428,7 @@
       <details class="faqlist__item"><summary>Is it fast?</summary><p>Not as fast as a direct download. Tor routes traffic through several relays, which is how it hides both ends, and that makes transfers slower than an ordinary upload or a cloud link. Pigeon is built for privacy first, so it suits files that matter more than speed.</p></details>
       <details class="faqlist__item"><summary>Is there a file size limit?</summary><p>No. Files go peer to peer, so there is no cloud storage and no size cap. Large files simply take longer over Tor.</p></details>
       <details class="faqlist__item"><summary>How is Pigeon different from cloud sharing, email or WeTransfer?</summary><p>Cloud links and email attachments put a copy of your file on someone else's server, where it can be stored, scanned or breached. Pigeon never uploads your file anywhere: it goes from your Mac to theirs, encrypted, over Tor. The trade-off is speed, and that the receiver needs Pigeon or Tor Browser.</p></details>
+      <details class="faqlist__item"><summary>Can Pigeon download or create torrents?</summary><p>Yes. Pigeon can download torrents from magnet links and .torrent files, and it can create torrents from your own files and folders. Downloads can go through a Tor relay, so the peers you download from do not see your IP address. It is slower than a direct download, and you should only download and share files you have the right to.</p></details>
       <details class="faqlist__item"><summary>How is Pigeon different from OnionShare?</summary><p>Both share files over Tor onion services. Pigeon is a native Mac app with Tor built in, and it can also receive OnionShare links, so the two work together.</p></details>
       <details class="faqlist__item"><summary>What does it cost?</summary><p>Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged.</p></details>
       <details class="faqlist__item"><summary>Which Macs does it run on?</summary><p>Any Mac running macOS 13 Ventura or later.</p></details>
