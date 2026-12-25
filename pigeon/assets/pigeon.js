@@ -1,15 +1,13 @@
-// Store links are hidden site-wide: the buy badge is commented out in index.html and its reveal code below.
+// Store links are hidden site-wide: the download and buy badges are commented out in index.html, and their code below.
 // Pigeon page: the "Buy direct" badge shows only when the store is switched on AND the annual plan is live in the store,
 // so a visitor is never sent to a checkout that cannot take payment.
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const cfg = window.STORE_CONFIG;
 
-// The free download is always shown (the link comes from the store config). Only the buy badge waits for the store.
-const free = document.getElementById('free-dl');
-if (cfg && cfg.api) free.href = cfg.api + '/download/free?product=pigeon';
-else free.hidden = true;
-
+// const free = document.getElementById('free-dl');
+// if (cfg && cfg.api) free.href = cfg.api + '/download/free?product=pigeon';
+// else free.hidden = true;
 // (async () => {
 //   if (!cfg || !cfg.enabled || !cfg.api) return;
 //   try {
