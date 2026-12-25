@@ -160,9 +160,10 @@
   text-decoration: none; color: inherit;
   transition: background-color .15s, color .15s;
 }
-.app-card:hover { background: var(--ink); color: var(--paper); }
-.app-card:hover .spec__tag { color: var(--field); }
-.app-card:hover .app-card__desc { color: #CFC8C1; }
+a.app-card:hover { background: var(--ink); color: var(--paper); }
+a.app-card:hover .spec__tag { color: var(--field); }
+a.app-card:hover .app-card__desc { color: #CFC8C1; }
+.app-card--off .app-card__icon { filter: grayscale(1); opacity: .6; }
 .app-card__icon { width: 72px; height: 72px; border-radius: 16px; display: block; }
 .app-card__name {
   font-stretch: var(--cond); font-weight: 800; text-transform: uppercase;
@@ -296,7 +297,7 @@
 
       <a class="app-card" href="../tracks/index.html">
         <img class="app-card__icon" src="../tracks/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
-        <p class="spec__tag">macOS · iPad · In development</p>
+        <p class="spec__tag">macOS · iPad · Coming soon to Setapp</p>
         <p class="app-card__name">Tracks</p>
         <p class="app-card__desc">Organise your music, then record, edit, mix and play it back, with a studio, effects lab, lyrics editor and on-device AI assistant.</p>
       </a>
@@ -348,14 +349,14 @@
 
       <a class="app-card" href="../pigeon/index.html">
         <img class="app-card__icon" src="../pigeon/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
-        <p class="spec__tag">macOS</p>
+        <p class="spec__tag">macOS · Coming soon to Setapp</p>
         <p class="app-card__name">Pigeon</p>
         <p class="app-card__desc">Private file delivery over Tor. Peer to peer, encrypted with a password before it leaves your Mac. No cloud, no account, no size limit. Free to receive.</p>
       </a>
 
       <a class="app-card" href="../aptabase/index.html">
         <img class="app-card__icon" src="../aptabase/assets/aptabase-icon-160.png" alt="" width="72" height="72" loading="lazy">
-        <p class="spec__tag">iPhone</p>
+        <p class="spec__tag">iPhone · Coming soon to Setapp</p>
         <p class="app-card__name">Aptabase</p>
         <p class="app-card__desc">Your Aptabase analytics dashboards on iPhone. Basic usage analytics, anywhere.</p>
       </a>
@@ -367,12 +368,12 @@
         <p class="app-card__desc">The independent GoCardless app for iPhone, iPad and Mac. Revenue, customers, upcoming and overdue payments, emailed invoices, payment links, QR codes and widgets.</p>
       </a>
 
-      <a class="app-card" href="../revolution-disk-scrubber/index.html">
+      <div class="app-card app-card--off">
         <img class="app-card__icon" src="../revolution-disk-scrubber/assets/app-icon-160.webp" alt="" width="72" height="72" loading="lazy">
-        <p class="spec__tag">macOS</p>
+        <p class="spec__tag">macOS · Deprecated</p>
         <p class="app-card__name">Revolution Disk Scrubber</p>
         <p class="app-card__desc">Scrub, trim and patch Wii disc images for homebrew and backup purposes.</p>
-      </a>
+      </div>
 
       <a class="app-card" href="../revolution-editor/index.html">
         <img class="app-card__icon" src="../revolution-editor/assets/app-icon-160.png" alt="" width="72" height="72" loading="lazy">
