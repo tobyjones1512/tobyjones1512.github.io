@@ -56,7 +56,7 @@
   const COPY = {
     igroup: { name: 'iGroup', lede: 'Tabs for every window on your Mac. One yearly subscription, cancel any time.', support: '/igroup/support.html' },
     pigeon: { name: 'Pigeon', lede: 'Private file delivery over Tor. A subscription is needed to send files (receiving is free). Pay weekly or yearly, cancel any time.', support: '/pigeon/support.html' },
-    maestro: { name: 'Maestro Pro', lede: 'The professional plan of Maestro Pro for Mac: sheet music that plays along. Pay weekly or yearly, cancel any time.', support: 'mailto:hello@thecaffeinemediacompany.com?subject=Maestro%20Pro%20support' },
+    maestro: { name: 'Maestro Pro', movedTo: 'https://go.setapp.com/stp1706?refAppID=2284&utm_medium=vendor_program&utm_content=button', support: 'mailto:hello@thecaffeinemediacompany.com?subject=Maestro%20Pro%20support' },
   };
   const INTERVAL = { day: 'day', week: 'week', month: 'month', year: 'year' };
   const money = (v) => String(v).replace(/\.00$/, '');
@@ -85,6 +85,15 @@
         const params = new URLSearchParams(location.search);
         const product = params.get('product') || 'igroup';
         const copy = COPY[product] || COPY.igroup;
+        if (copy.movedTo) {           // no longer sold here: existing buyers keep using re-download and manage
+          document.title = `${copy.name} is on Setapp - Caffeine Media Store`;
+          $('#co-title').textContent = `${copy.name} is on Setapp`;
+          $('#co-lede').textContent = `We no longer sell ${copy.name} here. If you already bought it from us, your subscription carries on as normal.`;
+          $('#foot-support').href = copy.support;
+          $('#moved-link').href = copy.movedTo;
+          show($('#form'), false); show($('#moved'));
+          return;
+        }
         let chosen = null;            // { key, price, interval, planId, trial } of the selected plan
         const fields = () => ({ product, plan: chosen?.key, email: $('#email').value.trim(), terms: $('#terms').checked });
 

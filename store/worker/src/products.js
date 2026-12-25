@@ -26,6 +26,7 @@ export const PRODUCTS = {
   },
   maestro: {
     name: 'Maestro Pro',
+    retired: true,          // no new purchases (sold on Setapp). Keep the entry: existing licences still renew, activate and re-download.
     currency: 'GBP',
     file: 'maestro/Maestro-Pro.dmg',
     filename: 'Maestro-Pro.dmg',

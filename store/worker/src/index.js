@@ -149,6 +149,7 @@ function purchaseInput(b, env) {
 async function purchaseCheck(req, env) {
   const b = await body(req);
   const { product, email } = purchaseInput(b, env);
+  if (product.retired) throw new HttpError(410, `${product.name} is no longer sold here.`);
   const existing = await first(env.DB, "SELECT * FROM licences WHERE email = ? AND product = ? AND status IN ('active','past_due')", email, b.product);
   if (existing && isActive(existing)) {
     throw new HttpError(409, `This email already has an active ${product.name} subscription. Use "Re-download" instead.`);
