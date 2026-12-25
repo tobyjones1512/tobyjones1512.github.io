@@ -33,6 +33,7 @@ test('addInterval handles weeks and years', () => {
 test('products and plans', () => {
   assert.deepEqual(Object.keys(PRODUCTS), ["igroup", "pigeon", "maestro"]);
   assert.equal(PRODUCTS.pigeon.freeDownload, true);
+  assert.deepEqual(Object.keys(PRODUCTS).filter((k) => PRODUCTS[k].retired), ['maestro']); // still listed, for existing licences
   assert.ok(!PRODUCTS.igroup.freeDownload);
   assert.equal(PRODUCTS.pigeon.file, 'pigeon/Pigeon.dmg');
   assert.equal(PRODUCTS.pigeon.plans.weekly.price, '5.00');
