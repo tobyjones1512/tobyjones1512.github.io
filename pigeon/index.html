@@ -70,16 +70,14 @@
    "name": "Yearly, to send files",
    "price": "25.00",
    "priceCurrency": "GBP",
-   "availability": "https://schema.org/InStock",
-   "url": "https://thecaffeinemediacompany.com/store/checkout/?product=pigeon&plan=annual"
+   "availability": "https://schema.org/InStock"
   },
   {
    "@type": "Offer",
    "name": "Weekly, to send files, with a 3 day free trial",
    "price": "5.00",
    "priceCurrency": "GBP",
-   "availability": "https://schema.org/InStock",
-   "url": "https://thecaffeinemediacompany.com/store/checkout/?product=pigeon&plan=weekly"
+   "availability": "https://schema.org/InStock"
   }
  ],
  "keywords": "secure file sharing, peer to peer file sharing, encrypted file transfer, send files over Tor, private file transfer Mac, OnionShare alternative, anonymous file sharing, send large files securely",
@@ -256,7 +254,7 @@
    "name": "What does it cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged."
+    "text": "Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged."
    }
   },
   {
@@ -313,12 +311,12 @@
           <img src="assets/app-icon-160.png" width="36" height="36" alt="">
           <span class="buy-badge__text"><small>Receive files</small><b>Download free</b></span>
         </a>
-        <a class="buy-badge" id="buy-annual" href="/store/checkout/?product=pigeon&amp;plan=annual" aria-label="Buy Pigeon direct, 25 pounds per year, to send files" hidden>
+        <!-- store hidden: <a class="buy-badge" id="buy-annual" href="/store/checkout/?product=pigeon&amp;plan=annual" aria-label="Buy Pigeon direct, 25 pounds per year, to send files" hidden>
           <img src="assets/app-icon-160.png" width="36" height="36" alt="">
           <span class="buy-badge__text"><small>Buy direct</small><b>&pound;25 / year</b></span>
-        </a>
+        </a> -->
       </div>
-      <p class="pg-buy__note" id="buy-note" hidden>Buy to send files. Prefer weekly? Choose &pound;5 a week at checkout and start with a 3 day free trial. Cancel during the trial and you are not charged.</p>
+      <!-- store hidden: <p class="pg-buy__note" id="buy-note" hidden>Buy to send files. Prefer weekly? Choose &pound;5 a week at checkout and start with a 3 day free trial. Cancel during the trial and you are not charged.</p> -->
       <p class="pg-buy__req">For macOS 13 Ventura or later.</p>
     </div>
   </div>
@@ -404,7 +402,7 @@
   <dl class="pg-facts">
     <div><dt>System</dt><dd>macOS 13 Ventura or later.</dd></div>
     <div><dt>Tor</dt><dd>Built into the app. There is nothing else to install.</dd></div>
-    <div><dt>Price</dt><dd>Receiving is free. Sending needs a subscription: &pound;5 a week with a 3 day free trial, or &pound;25 a year. Bought direct through PayPal. Cancel any time. Up to 5 Macs on one subscription.</dd></div>
+    <div><dt>Price</dt><dd>Receiving is free. Sending needs a subscription: &pound;5 a week with a 3 day free trial, or &pound;25 a year. Cancel any time. Up to 5 Macs on one subscription.</dd></div>
     <div><dt>Your data</dt><dd>No account and no tracking. The app collects nothing. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></dd></div>
   </dl>
   <p class="pg-links">More from Caffeine Media: <a href="../apps/index.html">all apps and games</a>, <a href="../igroup/index.html">iGroup, tabs for every window on your Mac</a>, <a href="support.html">Pigeon support</a>.</p>
@@ -430,7 +428,7 @@
       <details class="faqlist__item"><summary>How is Pigeon different from cloud sharing, email or WeTransfer?</summary><p>Cloud links and email attachments put a copy of your file on someone else's server, where it can be stored, scanned or breached. Pigeon never uploads your file anywhere: it goes from your Mac to theirs, encrypted, over Tor. The trade-off is speed, and that the receiver needs Pigeon or Tor Browser.</p></details>
       <details class="faqlist__item"><summary>Can Pigeon download or create torrents?</summary><p>Yes. Pigeon can download torrents from magnet links and .torrent files, and it can create torrents from your own files and folders. Downloads can go through a Tor relay, so the peers you download from do not see your IP address. Torrents are for subscribers only: receiving Pigeon shares stays free, but downloading and creating torrents needs a subscription. It is slower than a direct download, and you should only download and share files you have the right to.</p></details>
       <details class="faqlist__item"><summary>How is Pigeon different from OnionShare?</summary><p>Both share files over Tor onion services. Pigeon is a native Mac app with Tor built in, and it can also receive OnionShare links, so the two work together.</p></details>
-      <details class="faqlist__item"><summary>What does it cost?</summary><p>Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription you buy direct from this site through PayPal: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged.</p></details>
+      <details class="faqlist__item"><summary>What does it cost?</summary><p>Receiving is free: anyone can download Pigeon and receive files at no cost. Sending needs a subscription: £25 a year, or £5 a week with a 3 day free trial. Cancel any time. If you cancel during the free trial you are not charged.</p></details>
       <details class="faqlist__item"><summary>Which Macs does it run on?</summary><p>Any Mac running macOS 13 Ventura or later.</p></details>
       <details class="faqlist__item"><summary>Can I use it on more than one Mac?</summary><p>Yes, up to 5 Macs on one subscription. Activate each one from the app. You only need to activate a Mac to send. Receiving needs no activation.</p></details>
     </div>
@@ -443,7 +441,7 @@
   <div class="foot__links wrap">
     <a href="support.html" target="_blank" rel="noopener">Support</a>
     <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-    <a href="/store/terms.html">Store terms</a>
+    <!-- store hidden: <a href="/store/terms.html">Store terms</a> -->
     <a href="/apps/">All Apps &amp; Games</a>
     <a href="/">Caffeine Media</a>
   </div>
@@ -452,7 +450,7 @@
 </footer>
 
 <script src="/store/config.js?v=3"></script>
-<script src="assets/pigeon.js?v=4" defer></script>
+<script src="assets/pigeon.js?v=5" defer></script>
 <script src="/assets/cookie-consent.js" defer></script>
 </body>
 </html>
