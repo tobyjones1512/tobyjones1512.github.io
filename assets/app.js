@@ -65,6 +65,16 @@
     });
   }
 
+  // Count enquiries: each contact link or copied address is a GA4 "generate_lead"
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a[href^="mailto:"], a[href^="imessage:"], #copyMail');
+    if (!el || !window.gtag) return;
+    gtag('event', 'generate_lead', {
+      method: el.id === 'copyMail' ? 'copy_email' : el.protocol === 'mailto:' ? 'email' : 'imessage',
+      enquiry: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)
+    });
+  });
+
   // Back to top
   var top = $('#toTop');
   if (top) {
