@@ -1,6 +1,6 @@
 # Caffeine Media
 
-> Caffeine Media is the post-production and film house of filmmaker Toby Jones in Blackpool, North West England: video editing, 2D-to-3D conversion, tape and film digitisation, screenwriting, drama production and live-streamed funerals.
+> Caffeine Media is the film, video and software studio of Toby Jones, filmmaker and software engineer in Blackpool, North West England. Film and video: video editing, 2D-to-3D conversion, tape and film digitisation, screenwriting, drama production and live-streamed funerals. Software: engineering in Swift (iPhone, iPad, Mac, Apple TV, Apple Vision Pro) and Java (Android, desktop, server).
 
 ## Casting
 
@@ -8,7 +8,7 @@
 
 ## Main site
 
-- [Home](https://thecaffeinemediacompany.com/): Services, credits and contact details.
+- [Home](https://thecaffeinemediacompany.com/): Film and video services, software engineering in Swift and Java, credits, apps and contact details.
 
 ## Mac apps
 

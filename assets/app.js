@@ -1,4 +1,4 @@
-// Caffeine Media: menu, apps dropdown, credits reel, copy-email, back-to-top.
+// Caffeine Media: menu, apps dropdown, reels, copy-email, back-to-top.
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,21 +27,23 @@
     });
   });
 
-  // Credits reel arrows
-  var track = $('#track'), prev = $('#prev'), next = $('#next');
-  if (track && prev && next) {
-    var step = function () { return track.firstElementChild.offsetWidth + 18; };
+  // Reel arrows (credits and apps)
+  document.querySelectorAll('.work').forEach(function (reel) {
+    var track = reel.querySelector('.reel__track');
+    var prev = reel.querySelector('[data-dir="-1"]'), next = reel.querySelector('[data-dir="1"]');
     var sync = function () {
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
     };
-    var go = function (dir) { track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' }); };
+    var go = function (dir) {
+      track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 18), behavior: reduced ? 'auto' : 'smooth' });
+    };
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
     track.addEventListener('scroll', sync, { passive: true });
     addEventListener('resize', sync);
     requestAnimationFrame(sync);
-  }
+  });
 
   // Copy email
   var flash = $('#flash'), timer;

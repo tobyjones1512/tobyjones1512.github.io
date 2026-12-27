@@ -38,6 +38,8 @@ Copy `index.html` and `assets/` into the `caffeinemedia` repo (which already has
   services section. `spec__cell--wide` spans two columns.
 - **Adding a credit** - copy any `<article class="frame">` in the credits reel.
   `frame--lit` is the yellow highlighted frame.
+- **Adding an app** - copy any `<a class="frame frame--app">` in the apps reel. The
+  "Apps on the App Store" tally in the about section is a hand count; update it too.
 - **Colours and type** are CSS variables at the top of `styles.css`. Each app
   page sets its own accent with `style="--field: #..."` on `<body>`.
 - **Images** - pages load the `.webp` copies; the original PNG/JPGs stay for
