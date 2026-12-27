@@ -342,6 +342,10 @@ code { font: .9em/1 ui-monospace, Menlo, monospace; background: color-mix(in srg
   .spec--code .spec__cell:nth-child(n) { grid-column: 1 / -1; }
 }
 
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.ask span { flex: 1 1 260px; max-width: 46ch; }
+.no-imessage a[href^="imessage:"] { display: none; }  /* only Apple devices can open these */
+
 /* ── Restoration ───────────────────────────────────── */
 .restore { background: var(--ink); color: var(--paper); }
 .restore .film { background-color: var(--paper); }

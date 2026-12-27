@@ -32,8 +32,8 @@ Copy `index.html` and `assets/` into the `caffeinemedia` repo (which already has
   the footer, and the JSON-LD block in `<head>`. Search for
   `thecaffeinemediacompany` to catch them all.
 - **The iMessage links** use `imessage://hello@thecaffeinemediacompany.com`. These
-  open Messages on iPhone, iPad and Mac. On Windows and Android nothing happens,
-  which is why the email option sits right beside it.
+  open Messages on iPhone, iPad and Mac. They are hidden on Windows and Android,
+  where only the email option shows.
 - **Adding a service** - copy any `<article class="spec__cell">` block in the
   services section. `spec__cell--wide` spans two columns.
 - **Adding a credit** - copy any `<article class="frame">` in the credits reel.
@@ -42,6 +42,8 @@ Copy `index.html` and `assets/` into the `caffeinemedia` repo (which already has
   "Apps on the App Store" tally in the about section is a hand count; update it too.
 - **Colours and type** are CSS variables at the top of `styles.css`. Each app
   page sets its own accent with `style="--field: #..."` on `<body>`.
+- **Enquiry tracking** - contact links on the studio pages send a GA4 `generate_lead`
+  event (see `app.js`). iMessage links are hidden on non-Apple devices.
 - **Images** - pages load the `.webp` copies; the original PNG/JPGs stay for
   app icons, Open Graph and as sources. Screenshots have a `-400.webp` copy for
   phones.
