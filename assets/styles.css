@@ -237,8 +237,8 @@ code { font: .9em/1 ui-monospace, Menlo, monospace; background: color-mix(in srg
   line-height: .84;
   font-weight: 850;
 }
-/* homepage: two equal halves, film on the field and software on ink */
-.hero__halves { display: grid; grid-template-columns: 1fr 1fr; font-size: clamp(4rem, 9.5vw, 9rem); }
+/* homepage: two equal halves, software on the field and film on ink */
+.hero__halves { display: grid; grid-template-columns: 1fr 1fr; font-size: min(7.2vw, 6.5rem); }
 .half {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
   padding: clamp(48px, 8vw, 104px) var(--gut) clamp(32px, 5vw, 60px);
@@ -251,8 +251,8 @@ code { font: .9em/1 ui-monospace, Menlo, monospace; background: color-mix(in srg
 .half:hover { background: var(--paper); color: var(--ink); }
 .half:focus-visible { outline-offset: -8px; }
 .half--ink:focus-visible { outline-color: var(--field); }
-@media (max-width: 600px) {
-  .hero__halves { grid-template-columns: 1fr; font-size: 5rem; }
+@media (max-width: 760px) {
+  .hero__halves { grid-template-columns: 1fr; font-size: min(17vw, 6rem); }
   .half, .half:first-child, .half:last-child { padding: 36px var(--gut) 28px; }
 }
 .hero__band { background: var(--red); color: #fff; padding-block: 32px; }

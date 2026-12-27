@@ -259,7 +259,7 @@ No form inputs exist. Contact is by iMessage and email links.
 - **App microsites:** same black bar with the app icon and in-page links; wraps under 640px.
 
 ### Split Hero (homepage)
-Two equal halves, film on the field colour and software on Carton Black, each a link to its chapter. Hover turns a half board white. They stack under 600px.
+Two equal halves, "Software engineer" on the field colour and "& filmmaker" on Carton Black, each a link to its chapter. Hover turns a half board white. They stack under 760px.
 
 ### Sprocket Film Edge (signature)
 A 26px strip of black with rounded-rect holes, tiled from an inline SVG, whose holes show the colour behind. It closes the hero, edges the credits reel top and bottom, opens the contact section and footer, and closes each app hero. Where scroll-driven animation is supported and motion is allowed, it slides horizontally as the page scrolls.
