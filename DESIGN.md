@@ -258,6 +258,9 @@ No form inputs exist. Contact is by iMessage and email links.
 - **Studio:** sticky 64px black bar; mark plus condensed brand at left; label-type links with a 2px field-coloured underline on hover; red call-to-action block that turns field-coloured on hover. An apps dropdown hangs as a black panel with a 2px field border and no top border. Under 900px a two-bar burger opens a full-height black sheet with 2.5rem condensed links.
 - **App microsites:** same black bar with the app icon and in-page links; wraps under 640px.
 
+### Split Hero (homepage)
+Two equal halves, film on the field colour and software on Carton Black, each a link to its chapter. Hover turns a half board white. They stack under 600px.
+
 ### Sprocket Film Edge (signature)
 A 26px strip of black with rounded-rect holes, tiled from an inline SVG, whose holes show the colour behind. It closes the hero, edges the credits reel top and bottom, opens the contact section and footer, and closes each app hero. Where scroll-driven animation is supported and motion is allowed, it slides horizontally as the page scrolls.
 

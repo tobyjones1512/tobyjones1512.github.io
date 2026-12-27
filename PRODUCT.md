@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- Prospective clients of Caffeine Media: brands, musicians, families and event organisers who need video edited, shot, written, restored or live-streamed. Many arrive with a specific job ("digitise grandad's cine reels", "stream a funeral for family abroad").
+- Prospective clients of Caffeine Media: brands, musicians, families and event organisers who need video edited, shot, written, restored or live-streamed, and people who need software built in Swift or Java. Many arrive with a specific job ("digitise grandad's cine reels", "stream a funeral for family abroad").
 - App Store visitors and existing users of Toby Jones's iOS/macOS apps (DoP Toolkit, Pill Blast, Chicken Nugget Tycoon, Remy, Revolution Disk Scrubber, Snooker Scoring, Ultimate Player, iFart) who need a product page, support answers or the privacy policy. Apple review also reads the support and privacy pages.
 
 ## Product Purpose
@@ -17,7 +17,7 @@ The homepage gets a client to message or email Toby about a project. Each app mi
 
 ## Positioning
 
-One filmmaker, Toby Jones in Blackpool, covers the whole pipeline from script to restored master, so a brief never passes between suppliers. Credits: New York Film Academy training, an original feature (*Vengeance*) listed on The Black List, and Sky News election-night work.
+One filmmaker, Toby Jones in Blackpool, is equally a filmmaker and a software engineer (Swift and Java). He covers the whole pipeline from script to restored master and from sketch to released app, so a brief never passes between suppliers. The homepage gives film and software equal billing (decision 2026-12-27): matching chapters of services panel, how-it-works section and reel. Credits: New York Film Academy training, an original feature (*Vengeance*) listed on The Black List, and Sky News election-night work.
 
 ## Operating Context
 
